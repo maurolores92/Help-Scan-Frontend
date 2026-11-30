@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { Dispatch } from 'redux'
 import apiConnector from 'src/services/api.service'
+import { ErpExportResult } from 'src/types/apps/erpTypes'
 
 export type DocumentSource = 'APP_UPLOAD' | 'FTP' | 'EMAIL' | 'WHATSAPP' | 'TELEGRAM'
 export type DocumentFiscalDirection = 'EMITTED' | 'RECEIVED' | 'UNKNOWN'
@@ -281,6 +282,9 @@ export interface DocumentItem {
   paymentStatus?: DocumentPaymentStatus
   paidAt?: string | null
   paymentReference?: string | null
+  erpExportedAt?: string | null
+  erpExportedSystem?: string | null
+  erpExportedByUserId?: number | null
   dueAlertSentAt?: string | null
   duplicateOfDocumentId?: number | null
   validationWarnings?: DocumentValidationWarning[] | null
@@ -540,6 +544,12 @@ export const updateDocumentPaymentStatus = createAsyncThunk(
   }
 )
 
+export const exportDocumentToErp = createAsyncThunk('documents/exportToErp', async (id: number) => {
+  const response: ErpExportResult = await apiConnector.post(`/documents/${id}/erp-export`, {})
+
+  return response
+})
+
 export const exportFilteredDocuments = async ({ format, ids, ...filters }: ExportDocumentsParams) => {
   const cleanParams: Record<string, any> = Object.fromEntries(
     Object.entries(filters).filter(([, v]) => v !== '' && v !== undefined && v !== null)
@@ -707,6 +717,17 @@ export const appDocumentsSlice = createSlice({
       .addCase(rejectDocument.rejected, (state, action) => {
         state.validating = false
         state.error = action.error.message || 'Error al rechazar documento'
+      })
+      .addCase(exportDocumentToErp.fulfilled, (state, action) => {
+        const { documentId, erpSystem, erpExportedAt, erpExportedByUserId } = action.payload
+        const markExported = (doc: DocumentItem): DocumentItem =>
+          doc.id === documentId
+            ? { ...doc, erpExportedAt, erpExportedSystem: erpSystem, erpExportedByUserId }
+            : doc
+        state.data = state.data.map(markExported)
+        if (state.selectedDocument) {
+          state.selectedDocument = markExported(state.selectedDocument)
+        }
       })
       .addCase(updateDocumentPaymentStatus.fulfilled, (state, action: any) => {
         const updatedDoc = action.payload?.document

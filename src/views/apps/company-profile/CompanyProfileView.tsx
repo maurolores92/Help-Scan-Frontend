@@ -20,6 +20,7 @@ import toast from 'react-hot-toast'
 import Icon from 'src/@core/components/icon'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import apiConnector from 'src/services/api.service'
+import CompanyErpSettingsCard from './CompanyErpSettingsCard'
 
 interface CompanyProfileData {
   id: number
@@ -419,6 +420,9 @@ const CompanyProfileView = () => {
             </Box>
           </CardContent>
         </Card>
+      </Grid>
+      <Grid item xs={12}>
+        <CompanyErpSettingsCard />
       </Grid>
     </Grid>
   )

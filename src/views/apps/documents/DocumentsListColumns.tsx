@@ -8,6 +8,7 @@ import { GridColDef } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
 import { DocumentItem } from 'src/store/apps/documents'
 import StatusChip from 'src/components/common/StatusChip'
+import DocumentActionsCell, { DocumentActionHandlers, DocumentErpExportOptions } from './DocumentActionsCell'
 
 const formatDocTypeUpper = (type?: string | null) => {
   if (!type) return null
@@ -36,11 +37,10 @@ const resolveDocumentTypeIcon = (type?: string | null) => {
   return 'tabler:file-type-pdf'
 }
 
-export const buildDocumentsColumns = (handlers: {
-  onPreview: (doc: DocumentItem) => void
-  onValidate: (doc: DocumentItem) => void
-  onDelete: (doc: DocumentItem) => void
-}): GridColDef[] => [
+export const buildDocumentsColumns = (
+  handlers: DocumentActionHandlers,
+  erpExport: DocumentErpExportOptions
+): GridColDef[] => [
     {
       field: 'documentDate',
       headerName: 'Fecha',
@@ -399,37 +399,10 @@ export const buildDocumentsColumns = (handlers: {
       field: 'actions',
       headerName: 'Acciones',
       flex: 0.1,
-      minWidth: 115,
+      minWidth: erpExport.enabled ? 150 : 115,
       sortable: false,
-      renderCell: ({ row }: { row: DocumentItem }) => {
-        const isPendingApproval = row.status === 'PENDING_APPROVAL'
-
-        return (
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}>
-            <Tooltip title={isPendingApproval ? 'Revisar y Validar Datos (Split-View)' : 'Editar / Validar Datos'}>
-              <IconButton
-                size='small'
-                color={isPendingApproval ? 'warning' : 'default'}
-                onClick={() => handlers.onValidate(row)}
-              >
-                <Icon
-                  icon={isPendingApproval ? 'tabler:clipboard-check' : 'tabler:edit'}
-                  fontSize={19}
-                />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title='Ver PDF y Ficha OCR'>
-              <IconButton size='small' color='primary' onClick={() => handlers.onPreview(row)}>
-                <Icon icon='tabler:eye' fontSize={19} />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title='Eliminar'>
-              <IconButton size='small' color='error' onClick={() => handlers.onDelete(row)}>
-                <Icon icon='tabler:trash' fontSize={19} />
-              </IconButton>
-            </Tooltip>
-          </Box>
-        )
-      }
+      renderCell: ({ row }: { row: DocumentItem }) => (
+        <DocumentActionsCell row={row} handlers={handlers} erpExport={erpExport} />
+      )
     }
   ]

@@ -1,3 +1,5 @@
+import { CompanyErpSystem } from 'src/types/apps/erpTypes'
+
 export type ErrCallbackType = (err: { [key: string]: string }) => void
 
 export type LoginParams = {
@@ -13,6 +15,7 @@ export type UserCompanyInfoType = {
   slug: string
   planId?: number | null
   enabledModules?: string[]
+  erpSystem?: CompanyErpSystem | null
   plan?: {
     id: number
     name: string

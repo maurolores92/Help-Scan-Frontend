@@ -23,6 +23,7 @@ const PLATFORM_ONLY_SUBJECTS = ['companies', 'plans', 'permissions', 'notificati
  */
 const TENANT_ONLY_SUBJECTS = [
   'documents',
+  'documents_erp',
   'clients',
   'channels_section',
   'ftp_devices',
@@ -158,6 +159,9 @@ const defineRulesFor = (
     if (permission === 'DELETE_CLIENT') {
       can('delete', 'clients')
     }
+    if (permission === 'EXPORT_DOCUMENT_ERP') {
+      can('export', 'documents_erp')
+    }
     if (permission === 'QUERY_AI_DOCUMENTS') {
       can('read', 'ai_queries')
     }
@@ -221,7 +225,7 @@ const defineRulesFor = (
     const hasMod = (modId: string) => enabledModules.includes(modId)
 
     if (!hasMod('documents')) {
-      restrictSubjects(cannot, ['documents', 'clients'])
+      restrictSubjects(cannot, ['documents', 'documents_erp', 'clients'])
     }
     if (!hasMod('sftp')) {
       restrictSubjects(cannot, ['ftp_devices'])

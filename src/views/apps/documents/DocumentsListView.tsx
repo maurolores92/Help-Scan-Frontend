@@ -17,6 +17,8 @@ import DocumentFilterToolbar from './DocumentFilterToolbar'
 import DocumentQuotaBanner from './DocumentQuotaBanner'
 import { buildDocumentsColumns } from './DocumentsListColumns'
 import { useDocumentsManager } from './hooks/useDocumentsManager'
+import { useErpExportFlow } from './hooks/useErpExportFlow'
+import ErpExportFlow from 'src/components/documents/erp-export/ErpExportFlow'
 
 export const DocumentsListView = () => {
   const {
@@ -79,15 +81,21 @@ export const DocumentsListView = () => {
     handleReject,
     handleExport
   } = useDocumentsManager()
+  const erpFlow = useErpExportFlow()
+  const { canExport, erpLabel, startExport } = erpFlow
 
   const columns = useMemo(
     () =>
-      buildDocumentsColumns({
-        onPreview: doc => setPreviewDoc(doc),
-        onValidate: doc => setValidatingDoc(doc),
-        onDelete: doc => setDocToDelete(doc)
-      }),
-    [setDocToDelete, setPreviewDoc, setValidatingDoc]
+      buildDocumentsColumns(
+        {
+          onPreview: doc => setPreviewDoc(doc),
+          onValidate: doc => setValidatingDoc(doc),
+          onDelete: doc => setDocToDelete(doc),
+          onExportToErp: startExport
+        },
+        { enabled: canExport, erpLabel }
+      ),
+    [canExport, erpLabel, setDocToDelete, setPreviewDoc, setValidatingDoc, startExport]
   )
 
   return (
@@ -281,6 +289,17 @@ export const DocumentsListView = () => {
         isValidating={validating}
         onReprocess={handleReprocess}
         reprocessing={Boolean(validatingDoc && reprocessingId === validatingDoc.id)}
+      />
+
+      <ErpExportFlow
+        target={erpFlow.target}
+        step={erpFlow.step}
+        erpLabel={erpLabel}
+        isSending={erpFlow.isSending}
+        onClose={erpFlow.closeFlow}
+        onContinue={erpFlow.goToConfirm}
+        onBack={erpFlow.backToPreview}
+        onConfirm={erpFlow.confirmExport}
       />
 
       {/* Diálogo de confirmación para eliminación individual */}
