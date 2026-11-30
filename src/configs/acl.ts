@@ -33,6 +33,7 @@ const TENANT_ONLY_SUBJECTS = [
   'users',
   'users_menu',
   'roles',
+  'company_profile',
   'admin_section',
   'ai_queries'
 ]
@@ -48,6 +49,10 @@ const restrictSubjects = (cannot: any, subjects: string[]) => {
 }
 
 const isPlatformOnlyPermission = (upperPerm: string): boolean => {
+  if (upperPerm === 'VIEW_COMPANY_PROFILE' || upperPerm === 'MANAGE_COMPANY_PROFILE') {
+    return false
+  }
+
   return (
     upperPerm.includes('COMPAN') ||
     upperPerm.includes('_PLAN') ||
@@ -198,6 +203,16 @@ const defineRulesFor = (
       can('read', 'telegram_inbox')
       can('manage', 'telegram_inbox')
       can('read', 'channels_section')
+    }
+    if (permission === 'VIEW_COMPANY_PROFILE') {
+      can('read', 'company_profile')
+      can('read', 'admin_section')
+    }
+    if (permission === 'MANAGE_COMPANY_PROFILE') {
+      can('read', 'company_profile')
+      can('manage', 'company_profile')
+      can('update', 'company_profile')
+      can('read', 'admin_section')
     }
   })
 

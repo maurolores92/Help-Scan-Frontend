@@ -52,6 +52,7 @@ export const useDocumentsManager = () => {
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
   const [status, setStatus] = useState('')
+  const [fiscalDirection, setFiscalDirection] = useState('')
   const [source, setSource] = useState('')
   const [userIdFilter, setUserIdFilter] = useState<number | ''>('')
   const [clientIdFilter, setClientIdFilter] = useState<number | undefined>(() => {
@@ -108,6 +109,7 @@ export const useDocumentsManager = () => {
         dateFrom,
         dateTo,
         status,
+        fiscalDirection: (fiscalDirection as any) || undefined,
         source,
         userId: userIdFilter || undefined,
         clientId: clientIdFilter
@@ -125,6 +127,7 @@ export const useDocumentsManager = () => {
     dateFrom,
     dateTo,
     status,
+    fiscalDirection,
     source,
     userIdFilter,
     clientIdFilter
@@ -254,6 +257,7 @@ export const useDocumentsManager = () => {
     setDateFrom('')
     setDateTo('')
     setStatus('')
+    setFiscalDirection('')
     setSource('')
     setUserIdFilter('')
     clearClientFilter()
@@ -272,6 +276,7 @@ export const useDocumentsManager = () => {
         dateFrom,
         dateTo,
         status,
+        fiscalDirection: (fiscalDirection as any) || undefined,
         source,
         userId: userIdFilter || undefined,
         clientId: clientIdFilter,
@@ -432,6 +437,7 @@ export const useDocumentsManager = () => {
       purchaseOrderNumber ||
       dateFrom ||
       dateTo ||
+      fiscalDirection ||
       source ||
       userIdFilter ||
       clientIdFilter
@@ -460,6 +466,8 @@ export const useDocumentsManager = () => {
     setDateFrom,
     dateTo,
     setDateTo,
+    fiscalDirection,
+    setFiscalDirection,
     status,
     setStatus,
     source,

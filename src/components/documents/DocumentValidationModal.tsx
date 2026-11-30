@@ -22,6 +22,7 @@ import EmailViewerDialog from 'src/views/apps/emails/EmailViewerDialog'
 import { AppDispatch, RootState } from 'src/store'
 import {
   DocumentArticleItem,
+  DocumentFiscalDirection,
   DocumentItem,
   DocumentTypeFormDefinition,
   fetchDocumentForms,
@@ -246,6 +247,7 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
   const [originEmailOpen, setOriginEmailOpen] = useState<boolean>(false)
 
   const [documentType, setDocumentType] = useState<string>('factura')
+  const [fiscalDirection, setFiscalDirection] = useState<DocumentFiscalDirection>('UNKNOWN')
   const [coreValues, setCoreValues] = useState<Record<string, any>>({})
   const [customValues, setCustomValues] = useState<Record<string, any>>({})
   const [items, setItems] = useState<DocumentArticleItem[]>([])
@@ -265,6 +267,7 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
     )
     const nextDocType = matchedSchema?.code || doc.documentType || 'documento_general'
     setDocumentType(nextDocType)
+    setFiscalDirection(doc.fiscalDirection || 'UNKNOWN')
 
     const rawResp = doc.responsiblePerson || ''
     const isCity = /^(mar del plata|buenos aires|cordoba|rosario|caba)$/i.test(rawResp.trim())
@@ -437,6 +440,7 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
     const payload: ValidateDocumentPayload = {
       id: doc.id,
       documentType,
+      fiscalDirection,
       documentNumber: optStr(coreValues.documentNumber),
       documentDate: optStr(coreValues.documentDate),
       dueDate: optStr(coreValues.dueDate),
@@ -671,7 +675,7 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
                 </Alert>
               )}
 
-              {/* Selector de Tipo de Documento / Plantilla */}
+              {/* Selector de Tipo de Documento / Plantilla + Operación Fiscal */}
               <Box
                 sx={{
                   p: 2,
@@ -682,27 +686,46 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
                   bgcolor: 'action.hover'
                 }}
               >
-                <TextField
-                  select
-                  fullWidth
-                  size='small'
-                  label='Tipo de Documento / Plantilla de Formulario'
-                  value={activeSchema?.code || documentType}
-                  onChange={e => handleDocumentTypeSwitch(e.target.value)}
-                  disabled={loadingForms && formSchemas.length === 0}
-                  helperText={activeSchema?.description || 'Podés cambiar el formulario si la clasificación difiere.'}
-                >
-                  {formSchemas.length === 0 && (
-                    <MenuItem value={activeSchema?.code || documentType}>
-                      {activeSchema?.code || documentType}
-                    </MenuItem>
-                  )}
-                  {formSchemas.map(schema => (
-                    <MenuItem key={schema.code} value={schema.code}>
-                      {schema.label}
-                    </MenuItem>
-                  ))}
-                </TextField>
+                <Grid container spacing={2}>
+                  <Grid item xs={12} sm={8}>
+                    <TextField
+                      select
+                      fullWidth
+                      size='small'
+                      label='Tipo de Documento / Plantilla de Formulario'
+                      value={activeSchema?.code || documentType}
+                      onChange={e => handleDocumentTypeSwitch(e.target.value)}
+                      disabled={loadingForms && formSchemas.length === 0}
+                      helperText={activeSchema?.description || 'Podés cambiar el formulario si la clasificación difiere.'}
+                    >
+                      {formSchemas.length === 0 && (
+                        <MenuItem value={activeSchema?.code || documentType}>
+                          {activeSchema?.code || documentType}
+                        </MenuItem>
+                      )}
+                      {formSchemas.map(schema => (
+                        <MenuItem key={schema.code} value={schema.code}>
+                          {schema.label}
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <TextField
+                      select
+                      fullWidth
+                      size='small'
+                      label='Operación'
+                      value={fiscalDirection}
+                      onChange={e => setFiscalDirection(e.target.value as DocumentFiscalDirection)}
+                      helperText='Emitido vs. Recibido'
+                    >
+                      <MenuItem value='EMITTED'>Emitido por mi empresa</MenuItem>
+                      <MenuItem value='RECEIVED'>Recibido (proveedor)</MenuItem>
+                      <MenuItem value='UNKNOWN'>Sin determinar</MenuItem>
+                    </TextField>
+                  </Grid>
+                </Grid>
               </Box>
 
               {loadingForms && !activeSchema ? (

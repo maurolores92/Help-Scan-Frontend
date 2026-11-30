@@ -148,6 +148,13 @@ const navigation = (): VerticalNavItemsType => {
       subject: 'roles'
     },
     {
+      title: 'Datos de la Empresa',
+      icon: 'tabler:building',
+      path: '/company-profile',
+      action: 'read',
+      subject: 'company_profile'
+    },
+    {
       title: 'Auditoría',
       icon: 'tabler:clipboard-list',
       path: '/audit',

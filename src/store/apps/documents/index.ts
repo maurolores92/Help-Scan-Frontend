@@ -3,6 +3,7 @@ import { Dispatch } from 'redux'
 import apiConnector from 'src/services/api.service'
 
 export type DocumentSource = 'APP_UPLOAD' | 'FTP' | 'EMAIL' | 'WHATSAPP' | 'TELEGRAM'
+export type DocumentFiscalDirection = 'EMITTED' | 'RECEIVED' | 'UNKNOWN'
 export type DocumentStatus =
   | 'PENDING'
   | 'PROCESSING'
@@ -255,6 +256,8 @@ export interface DocumentItem {
   validatedByUserId?: number | null
   validatedAt?: string | null
   validationNotes?: string | null
+  fiscalDirection?: DocumentFiscalDirection | null
+  fiscalDirectionManual?: boolean
   tags?: string[] | null
   items?: DocumentArticleItem[] | null
   extractedData?: DocumentExtractedData | null
@@ -340,6 +343,7 @@ export interface ValidateDocumentPayload {
   extractedData?: Record<string, any>
   formData?: Record<string, any>
   validationNotes?: string
+  fiscalDirection?: DocumentFiscalDirection
   paymentStatus?: DocumentPaymentStatus
   paidAt?: string
   paymentReference?: string
@@ -361,6 +365,7 @@ export interface FetchDocumentParams {
   page?: number
   limit?: number
   status?: string
+  fiscalDirection?: DocumentFiscalDirection | ''
   paymentStatus?: string
   dueFilter?: string
   source?: string

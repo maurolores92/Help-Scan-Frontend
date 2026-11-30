@@ -89,6 +89,65 @@ export const buildDocumentsColumns = (handlers: {
       }
     },
     {
+      field: 'fiscalDirection',
+      headerName: 'Operación',
+      width: 96,
+      minWidth: 92,
+      align: 'center',
+      headerAlign: 'center',
+      renderCell: ({ row }: { row: DocumentItem }) => {
+        if (row.fiscalDirection === 'EMITTED') {
+          return (
+            <Tooltip title='Comprobante emitido por tu empresa'>
+              <Chip
+                size='small'
+                color='info'
+                variant='outlined'
+                icon={<Icon icon='tabler:arrow-up-right' fontSize={13} />}
+                label='Emitido'
+                sx={{
+                  height: 22,
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  '& .MuiChip-label': { px: 0.7 },
+                  '& .MuiChip-icon': { ml: 0.5, mr: -0.25 }
+                }}
+              />
+            </Tooltip>
+          )
+        }
+
+        if (row.fiscalDirection === 'RECEIVED') {
+          return (
+            <Tooltip title='Comprobante recibido de un proveedor o tercero'>
+              <Chip
+                size='small'
+                color='warning'
+                variant='outlined'
+                icon={<Icon icon='tabler:arrow-down-left' fontSize={13} />}
+                label='Recibido'
+                sx={{
+                  height: 22,
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  '& .MuiChip-label': { px: 0.7 },
+                  '& .MuiChip-icon': { ml: 0.5, mr: -0.25 }
+                }}
+              />
+            </Tooltip>
+          )
+        }
+
+        return (
+          <Tooltip title='Sin determinar: completá Datos de la Empresa para clasificar'>
+            <Typography variant='caption' sx={{ color: 'text.disabled' }}>
+              —
+            </Typography>
+          </Tooltip>
+        )
+      }
+    },
+    {
       field: 'issuerName',
       headerName: 'Emisor / Responsable',
       flex: 0.17,

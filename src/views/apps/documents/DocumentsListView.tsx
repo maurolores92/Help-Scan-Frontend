@@ -40,6 +40,8 @@ export const DocumentsListView = () => {
     setDateFrom,
     dateTo,
     setDateTo,
+    fiscalDirection,
+    setFiscalDirection,
     source,
     setSource,
     userIdFilter,
@@ -130,6 +132,12 @@ export const DocumentsListView = () => {
           dateTo={dateTo}
           onDateToChange={val => {
             setDateTo(val)
+            setPage(0)
+            setSelectedRowIds([])
+          }}
+          fiscalDirection={fiscalDirection}
+          onFiscalDirectionChange={val => {
+            setFiscalDirection(val)
             setPage(0)
             setSelectedRowIds([])
           }}

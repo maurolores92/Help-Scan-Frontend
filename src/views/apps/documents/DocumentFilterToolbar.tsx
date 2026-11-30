@@ -33,6 +33,8 @@ interface DocumentFilterToolbarProps {
   onDateToChange: (value: string) => void
   status?: string
   onStatusChange?: (value: string) => void
+  fiscalDirection?: string
+  onFiscalDirectionChange?: (value: string) => void
   source: string
   onSourceChange: (value: string) => void
   userId?: number | ''
@@ -85,6 +87,8 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
   onDateFromChange,
   dateTo,
   onDateToChange,
+  fiscalDirection = '',
+  onFiscalDirectionChange,
   source,
   onSourceChange,
   userId = '',
@@ -326,6 +330,22 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             select
             fullWidth
             size='small'
+            label='Operación'
+            value={fiscalDirection}
+            onChange={e => onFiscalDirectionChange?.(e.target.value)}
+          >
+            <MenuItem value=''>Todas</MenuItem>
+            <MenuItem value='EMITTED'>Emitidos</MenuItem>
+            <MenuItem value='RECEIVED'>Recibidos</MenuItem>
+            <MenuItem value='UNKNOWN'>Sin definir</MenuItem>
+          </TextField>
+        </Grid>
+
+        <Grid item xs={12} sm={6} md={2}>
+          <TextField
+            select
+            fullWidth
+            size='small'
             label='Origen'
             value={source}
             onChange={e => onSourceChange(e.target.value)}
@@ -339,7 +359,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
           </TextField>
         </Grid>
 
-        <Grid item xs={12} sm={6} md={2.5}>
+        <Grid item xs={12} sm={6} md={2}>
           <InboxUserFilterSelect
             fullWidth
             adminOnly={false}
@@ -350,7 +370,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
           />
         </Grid>
 
-        <Grid item xs={6} sm={3} md={2}>
+        <Grid item xs={6} sm={3} md={1.5}>
           <TextField
             fullWidth
             size='small'
@@ -362,7 +382,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
           />
         </Grid>
 
-        <Grid item xs={6} sm={3} md={2}>
+        <Grid item xs={6} sm={3} md={1.5}>
           <TextField
             fullWidth
             size='small'
