@@ -1,6 +1,6 @@
 ---
 paths:
-  - "frontend/src/**/*.tsx"
+  - "src/**/*.tsx"
 ---
 
 # Catálogo de Componentes Disponibles
