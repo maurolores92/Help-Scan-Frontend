@@ -8,6 +8,7 @@ import {
   deleteDocument,
   deleteMultipleDocuments,
   DocumentExportFormat,
+  DocumentFiscalDirection,
   DocumentItem,
   exportFilteredDocuments,
   fetchDocumentById,
@@ -23,7 +24,10 @@ import {
 } from 'src/store/apps/documents'
 import { fetchMyCompanyQuota } from 'src/store/apps/plans'
 
-export const useDocumentsManager = () => {
+/**
+ * @param lockedFiscalDirection Operación fija de la vista (Compras / Ventas / Sin clasificar); no se puede limpiar.
+ */
+export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirection) => {
   const router = useRouter()
   const dispatch = useDispatch<AppDispatch>()
   const {
@@ -52,7 +56,7 @@ export const useDocumentsManager = () => {
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
   const [status, setStatus] = useState('')
-  const [fiscalDirection, setFiscalDirection] = useState('')
+  const [fiscalDirection, setFiscalDirection] = useState<string>(lockedFiscalDirection ?? '')
   const [source, setSource] = useState('')
   const [userIdFilter, setUserIdFilter] = useState<number | ''>('')
   const [clientIdFilter, setClientIdFilter] = useState<number | undefined>(() => {
@@ -257,7 +261,7 @@ export const useDocumentsManager = () => {
     setDateFrom('')
     setDateTo('')
     setStatus('')
-    setFiscalDirection('')
+    setFiscalDirection(lockedFiscalDirection ?? '')
     setSource('')
     setUserIdFilter('')
     clearClientFilter()
@@ -437,7 +441,7 @@ export const useDocumentsManager = () => {
       purchaseOrderNumber ||
       dateFrom ||
       dateTo ||
-      fiscalDirection ||
+      (fiscalDirection && !lockedFiscalDirection) ||
       source ||
       userIdFilter ||
       clientIdFilter

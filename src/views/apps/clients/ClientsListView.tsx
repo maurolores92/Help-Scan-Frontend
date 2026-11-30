@@ -29,9 +29,17 @@ import {
 } from 'src/store/apps/clients'
 import { ClientFormPayload, ClientItem } from 'src/types/apps/clientTypes'
 import ClientFormDialog from './ClientFormDialog'
+import { COUNTERPARTY_ROLES, CounterpartyRole } from './counterpartyRoles'
 import ClientDocumentsDialog from './ClientDocumentsDialog'
 
-export const ClientsListView = () => {
+/** `role`: cartera a mostrar (clientes o proveedores); misma entidad, distinta marca. */
+interface ClientsListViewProps {
+  role?: CounterpartyRole
+}
+
+export const ClientsListView = ({ role = 'customer' }: ClientsListViewProps) => {
+  const roleConfig = COUNTERPARTY_ROLES[role]
+  const singularCap = roleConfig.singular.charAt(0).toUpperCase() + roleConfig.singular.slice(1)
   const dispatch = useDispatch<AppDispatch>()
   const router = useRouter()
   const ability = useContext(AbilityContext)
@@ -72,10 +80,11 @@ export const ClientsListView = () => {
         page: page + 1,
         limit: pageSize,
         search: debouncedSearch,
-        isActive: statusFilter
+        isActive: statusFilter,
+        role
       })
     )
-  }, [dispatch, page, pageSize, debouncedSearch, statusFilter])
+  }, [dispatch, page, pageSize, debouncedSearch, statusFilter, role])
 
   useEffect(() => {
     loadClients()
@@ -98,22 +107,22 @@ export const ClientsListView = () => {
         const linked = res?.linkedDocumentsCount || 0
         toast.success(
           linked > 0
-            ? `Cliente actualizado y ${linked} documento(s) asociado(s) por CUIL`
-            : 'Cliente actualizado correctamente'
+            ? `${singularCap} actualizado y ${linked} documento(s) asociado(s) por CUIT`
+            : `${singularCap} actualizado correctamente`
         )
       } else {
         const res: any = await dispatch(createClient(payload)).unwrap()
         const linked = res?.linkedDocumentsCount || 0
         toast.success(
           linked > 0
-            ? `Cliente creado y ${linked} documento(s) asociado(s) automáticamente por CUIL`
-            : 'Cliente creado correctamente'
+            ? `${singularCap} creado y ${linked} documento(s) asociado(s) automáticamente por CUIT`
+            : `${singularCap} creado correctamente`
         )
       }
       setFormOpen(false)
       loadClients()
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || err?.message || 'Error al guardar cliente')
+      toast.error(err?.response?.data?.message || err?.message || `Error al guardar ${roleConfig.singular}`)
     }
   }
 
@@ -143,11 +152,11 @@ export const ClientsListView = () => {
     try {
       setIsDeleting(true)
       await dispatch(deleteClient(clientToDelete.id)).unwrap()
-      toast.success(`Cliente '${clientToDelete.name}' eliminado`)
+      toast.success(`${singularCap} '${clientToDelete.name}' eliminado`)
       setClientToDelete(null)
       loadClients()
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || err?.message || 'No se pudo eliminar el cliente')
+      toast.error(err?.response?.data?.message || err?.message || `No se pudo eliminar el ${roleConfig.singular}`)
     } finally {
       setIsDeleting(false)
     }
@@ -157,7 +166,7 @@ export const ClientsListView = () => {
     () => [
       {
         field: 'name',
-        headerName: 'Cliente / Razón Social',
+        headerName: `${singularCap} / Razón Social`,
         flex: 0.25,
         minWidth: 220,
         renderCell: ({ row }: { row: ClientItem }) => (
@@ -269,8 +278,8 @@ export const ClientsListView = () => {
         sortable: false,
         renderCell: ({ row }: { row: ClientItem }) => (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.4 }}>
-            <Tooltip title='Ver detalle del cliente'>
-              <IconButton size='small' color='primary' onClick={() => router.push(`/clients/${row.id}`)}>
+            <Tooltip title={`Ver detalle del ${roleConfig.singular}`}>
+              <IconButton size='small' color='primary' onClick={() => router.push(`${roleConfig.basePath}/${row.id}`)}>
                 <Icon icon='tabler:eye' fontSize={19} />
               </IconButton>
             </Tooltip>
@@ -287,14 +296,14 @@ export const ClientsListView = () => {
               </Tooltip>
             )}
             {canUpdate && (
-              <Tooltip title='Editar cliente'>
+              <Tooltip title={`Editar ${roleConfig.singular}`}>
                 <IconButton size='small' color='secondary' onClick={() => handleOpenEdit(row)}>
                   <Icon icon='tabler:edit' fontSize={19} />
                 </IconButton>
               </Tooltip>
             )}
             {canDelete && (
-              <Tooltip title='Eliminar cliente'>
+              <Tooltip title={`Eliminar ${roleConfig.singular}`}>
                 <IconButton size='small' color='error' onClick={() => setClientToDelete(row)}>
                   <Icon icon='tabler:trash' fontSize={19} />
                 </IconButton>
@@ -305,15 +314,15 @@ export const ClientsListView = () => {
       }
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [canUpdate, canDelete, syncingClientId]
+    [canUpdate, canDelete, syncingClientId, roleConfig, singularCap]
   )
 
   return (
     <Box>
       <Card>
         <CardHeader
-          title='Clientes'
-          subheader='Cartera de clientes por CUIT / CUIL con asociación automática de comprobantes'
+          title={roleConfig.title}
+          subheader={roleConfig.subheader}
           action={
             canCreate ? (
               <Button
@@ -322,7 +331,7 @@ export const ClientsListView = () => {
                 startIcon={<Icon icon='tabler:user-plus' />}
                 onClick={handleOpenCreate}
               >
-                Nuevo Cliente
+                Nuevo {singularCap}
               </Button>
             ) : undefined
           }
@@ -393,6 +402,7 @@ export const ClientsListView = () => {
         saving={saving}
         onClose={() => setFormOpen(false)}
         onSubmit={handleFormSubmit}
+        defaultRole={role}
       />
 
       <ClientDocumentsDialog
@@ -409,8 +419,8 @@ export const ClientsListView = () => {
 
       <ConfirmActionDialog
         open={Boolean(clientToDelete)}
-        title='¿Eliminar cliente?'
-        content={`¿Estás seguro de eliminar a "${clientToDelete?.name}" (${clientToDelete?.taxId})? Los comprobantes asociados no se eliminarán, únicamente quedarán sin cliente asignado.`}
+        title={`¿Eliminar ${roleConfig.singular}?`}
+        content={`¿Estás seguro de eliminar a "${clientToDelete?.name}" (${clientToDelete?.taxId})? Los comprobantes asociados no se eliminarán, únicamente quedarán sin ${roleConfig.singular} asignado.`}
         confirmText='Sí, eliminar'
         cancelText='Cancelar'
         color='error'

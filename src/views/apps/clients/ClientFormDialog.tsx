@@ -15,6 +15,7 @@ import Alert from '@mui/material/Alert'
 import Typography from '@mui/material/Typography'
 import Icon from 'src/@core/components/icon'
 import { ClientFormPayload, ClientItem } from 'src/types/apps/clientTypes'
+import { CounterpartyRole } from './counterpartyRoles'
 
 interface ClientFormDialogProps {
   open: boolean
@@ -22,6 +23,7 @@ interface ClientFormDialogProps {
   saving?: boolean
   onClose: () => void
   onSubmit: (payload: ClientFormPayload, id?: number) => Promise<void>
+  defaultRole?: CounterpartyRole
 }
 
 const TAX_ID_TYPES = ['CUIT', 'CUIL', 'DNI', 'CDI', 'Pasaporte']
@@ -85,7 +87,8 @@ export const ClientFormDialog: React.FC<ClientFormDialogProps> = ({
   client,
   saving = false,
   onClose,
-  onSubmit
+  onSubmit,
+  defaultRole = 'customer'
 }) => {
   const [name, setName] = useState('')
   const [tradeName, setTradeName] = useState('')
@@ -108,6 +111,8 @@ export const ClientFormDialog: React.FC<ClientFormDialogProps> = ({
   const [cbu, setCbu] = useState('')
   const [notes, setNotes] = useState('')
   const [isActive, setIsActive] = useState(true)
+  const [isCustomer, setIsCustomer] = useState(true)
+  const [isSupplier, setIsSupplier] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -135,6 +140,8 @@ export const ClientFormDialog: React.FC<ClientFormDialogProps> = ({
         setCbu(client.cbu || '')
         setNotes(client.notes || '')
         setIsActive(client.isActive !== false)
+        setIsCustomer(client.isCustomer !== false)
+        setIsSupplier(Boolean(client.isSupplier))
       } else {
         setName('')
         setTradeName('')
@@ -157,9 +164,11 @@ export const ClientFormDialog: React.FC<ClientFormDialogProps> = ({
         setCbu('')
         setNotes('')
         setIsActive(true)
+        setIsCustomer(defaultRole === 'customer')
+        setIsSupplier(defaultRole === 'supplier')
       }
     }
-  }, [open, client])
+  }, [open, client, defaultRole])
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -170,11 +179,18 @@ export const ClientFormDialog: React.FC<ClientFormDialogProps> = ({
     const digits = cleanTaxId.replace(/\D+/g, '')
     if (!cleanName) {
       setFormError('La razón social o nombre del cliente es obligatorio.')
-      return
+      
+return
+    }
+    if (!isCustomer && !isSupplier) {
+      setFormError('Marcá si la contraparte es cliente, proveedor o ambos.')
+      
+return
     }
     if (cleanTaxId && (digits.length < 7 || digits.length > 15)) {
       setFormError('Si cargás un CUIT / CUIL, debe tener entre 7 y 15 dígitos (ej: 20-30405060-7).')
-      return
+      
+return
     }
 
     const opt = (val: string) => {
@@ -205,7 +221,9 @@ export const ClientFormDialog: React.FC<ClientFormDialogProps> = ({
         paymentTerms: opt(paymentTerms),
         cbu: opt(cbu),
         notes: opt(notes),
-        isActive
+        isActive,
+        isCustomer,
+        isSupplier
       },
       client?.id
     )
@@ -492,6 +510,17 @@ export const ClientFormDialog: React.FC<ClientFormDialogProps> = ({
                 label='Observaciones internas'
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
+              />
+            </Grid>
+
+            <Grid item xs={12}>
+              <FormControlLabel
+                control={<Switch checked={isCustomer} onChange={e => setIsCustomer(e.target.checked)} />}
+                label='Es cliente (le emitimos comprobantes)'
+              />
+              <FormControlLabel
+                control={<Switch checked={isSupplier} onChange={e => setIsSupplier(e.target.checked)} />}
+                label='Es proveedor (nos emite comprobantes)'
               />
             </Grid>
 

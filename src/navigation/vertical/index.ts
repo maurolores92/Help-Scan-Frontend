@@ -30,9 +30,37 @@ const navigation = (): VerticalNavItemsType => {
       subject: 'documents'
     },
     {
+      title: 'Compras (Recibidos)',
+      icon: 'tabler:shopping-cart',
+      path: '/documents/purchases',
+      action: 'read',
+      subject: 'documents'
+    },
+    {
+      title: 'Ventas (Emitidos)',
+      icon: 'tabler:receipt',
+      path: '/documents/sales',
+      action: 'read',
+      subject: 'documents'
+    },
+    {
+      title: 'Sin Clasificar',
+      icon: 'tabler:help-hexagon',
+      path: '/documents/unclassified',
+      action: 'read',
+      subject: 'documents'
+    },
+    {
       title: 'Clientes',
       icon: 'tabler:address-book',
       path: '/clients',
+      action: 'read',
+      subject: 'clients'
+    },
+    {
+      title: 'Proveedores',
+      icon: 'tabler:building-store',
+      path: '/suppliers',
       action: 'read',
       subject: 'clients'
     },

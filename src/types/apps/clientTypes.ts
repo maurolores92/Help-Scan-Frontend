@@ -38,6 +38,8 @@ export interface ClientItem {
   cbu?: string | null
   notes?: string | null
   isActive: boolean
+  isCustomer?: boolean
+  isSupplier?: boolean
   documentsCount?: number
   documents?: ClientLinkedDocumentSummary[]
   createdAt: string
@@ -66,6 +68,8 @@ export interface ClientFormPayload {
   cbu?: string | null
   notes?: string | null
   isActive?: boolean
+  isCustomer?: boolean
+  isSupplier?: boolean
 }
 
 export interface FetchClientsParams {
@@ -73,6 +77,7 @@ export interface FetchClientsParams {
   limit?: number
   search?: string
   isActive?: string
+  role?: 'customer' | 'supplier'
 }
 
 export type ClientDocumentRole = 'issuer' | 'recipient' | 'both' | 'linked'

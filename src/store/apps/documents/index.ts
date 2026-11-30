@@ -218,6 +218,14 @@ export interface DocumentItem {
   issuerTaxId?: string | null
   recipientName?: string | null
   recipientTaxId?: string | null
+  supplierId?: number | null
+  supplier?: {
+    id: number
+    name: string
+    tradeName?: string | null
+    taxId?: string | null
+    erpCode?: string | null
+  } | null
   clientId?: number | null
   client?: {
     id: number

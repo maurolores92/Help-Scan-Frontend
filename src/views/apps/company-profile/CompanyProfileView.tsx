@@ -52,6 +52,7 @@ interface ReclassifyResult {
   emittedCount: number
   receivedCount: number
   unknownCount: number
+  deactivatedSelfClientsCount?: number
 }
 
 const TAX_CONDITION_OPTIONS = [
@@ -147,7 +148,8 @@ const CompanyProfileView = () => {
         updatedCount: res.updatedCount ?? 0,
         emittedCount: res.emittedCount ?? 0,
         receivedCount: res.receivedCount ?? 0,
-        unknownCount: res.unknownCount ?? 0
+        unknownCount: res.unknownCount ?? 0,
+        deactivatedSelfClientsCount: res.deactivatedSelfClientsCount ?? 0
       })
       toast.success(
         res.updatedCount > 0
@@ -373,6 +375,14 @@ const CompanyProfileView = () => {
                         <Chip size='small' color='info' label={`Emitidos: ${lastSummary.emittedCount}`} />
                         <Chip size='small' color='warning' label={`Recibidos: ${lastSummary.receivedCount}`} />
                         <Chip size='small' variant='outlined' label={`Sin definir: ${lastSummary.unknownCount}`} />
+                        {Boolean(lastSummary.deactivatedSelfClientsCount) && (
+                          <Chip
+                            size='small'
+                            color='secondary'
+                            variant='outlined'
+                            label={`Clientes que eran tu empresa desactivados: ${lastSummary.deactivatedSelfClientsCount}`}
+                          />
+                        )}
                       </Stack>
                     </Alert>
                   </Grid>

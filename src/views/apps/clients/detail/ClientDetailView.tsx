@@ -8,12 +8,7 @@ import CircularProgress from '@mui/material/CircularProgress'
 import toast from 'react-hot-toast'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import { AppDispatch, RootState } from 'src/store'
-import {
-  clearSelectedClient,
-  fetchClientDocuments,
-  syncClientDocuments,
-  updateClient
-} from 'src/store/apps/clients'
+import { clearSelectedClient, fetchClientDocuments, syncClientDocuments, updateClient } from 'src/store/apps/clients'
 import {
   DocumentItem,
   fetchDocumentById,
@@ -28,8 +23,11 @@ import DocumentValidationModal from 'src/components/documents/DocumentValidation
 import ClientFormDialog from '../ClientFormDialog'
 import ClientDetailHeaderCard from './ClientDetailHeaderCard'
 import ClientDetailDocumentsPanel from './ClientDetailDocumentsPanel'
+import { COUNTERPARTY_ROLES, CounterpartyRole } from '../counterpartyRoles'
 
-export const ClientDetailView = ({ clientId }: { clientId: number }) => {
+/** `role`: define la ruta de regreso y los textos (cliente o proveedor). */
+export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: number; role?: CounterpartyRole }) => {
+  const roleConfig = COUNTERPARTY_ROLES[role]
   const dispatch = useDispatch<AppDispatch>()
   const router = useRouter()
   const ability = useContext(AbilityContext)
@@ -151,7 +149,9 @@ export const ClientDetailView = ({ clientId }: { clientId: number }) => {
     try {
       await dispatch(reprocessDocument(doc.id)).unwrap()
       toast.success(`Reprocesamiento iniciado para '${doc.originalName}'`)
-      const refreshed = await dispatch(fetchDocumentById(doc.id)).unwrap().catch(() => null)
+      const refreshed = await dispatch(fetchDocumentById(doc.id))
+        .unwrap()
+        .catch(() => null)
       if (refreshed) setValidatingDoc(refreshed)
       loadClientDetail()
     } catch (err: any) {
@@ -172,12 +172,12 @@ export const ClientDetailView = ({ clientId }: { clientId: number }) => {
       <Alert
         severity='warning'
         action={
-          <Button color='inherit' size='small' onClick={() => router.push('/clients')}>
-            Volver a Clientes
+          <Button color='inherit' size='small' onClick={() => router.push(roleConfig.basePath)}>
+            Volver a {roleConfig.title}
           </Button>
         }
       >
-        No se encontró el cliente solicitado en tu compañía.
+        No se encontró el {roleConfig.singular} solicitado en tu compañía.
       </Alert>
     )
   }
@@ -189,7 +189,7 @@ export const ClientDetailView = ({ clientId }: { clientId: number }) => {
         summary={clientDocumentsSummary}
         canUpdate={canUpdate}
         syncing={syncing}
-        onBack={() => router.push('/clients')}
+        onBack={() => router.push(roleConfig.basePath)}
         onEdit={() => setEditOpen(true)}
         onSync={handleSync}
       />

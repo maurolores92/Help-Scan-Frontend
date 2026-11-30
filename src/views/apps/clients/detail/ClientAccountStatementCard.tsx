@@ -16,8 +16,7 @@ interface ClientAccountStatementCardProps {
   onFilterUnbilledRemitos: () => void
 }
 
-const fmtCurrency = (val: number) =>
-  `$ ${Number(val || 0).toLocaleString('es-AR', { minimumFractionDigits: 2 })}`
+const fmtCurrency = (val: number) => `$ ${Number(val || 0).toLocaleString('es-AR', { minimumFractionDigits: 2 })}`
 
 export const ClientAccountStatementCard: React.FC<ClientAccountStatementCardProps> = ({
   statement,
@@ -69,7 +68,16 @@ export const ClientAccountStatementCard: React.FC<ClientAccountStatementCardProp
   return (
     <Card sx={{ mb: 3 }}>
       <CardContent>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, flexWrap: 'wrap', gap: 1 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            mb: 2,
+            flexWrap: 'wrap',
+            gap: 1
+          }}
+        >
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <Icon icon='tabler:scale' fontSize={21} />
             <Typography variant='h6' sx={{ fontWeight: 700 }}>
@@ -142,7 +150,9 @@ export const ClientAccountStatementCard: React.FC<ClientAccountStatementCardProp
                 color='error'
                 variant='outlined'
                 icon={<Icon icon='tabler:clock-dollar' fontSize={15} />}
-                label={`${pendingOrPartialTotal} factura(s) con saldo (${fmtCurrency(statement.totalRemainingBalance)})`}
+                label={`${pendingOrPartialTotal} factura(s) con saldo (${fmtCurrency(
+                  statement.totalRemainingBalance
+                )})`}
                 onClick={onFilterPendingInvoices}
                 sx={{ cursor: 'pointer', fontWeight: 600 }}
               />

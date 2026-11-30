@@ -18,9 +18,15 @@ import DocumentQuotaBanner from './DocumentQuotaBanner'
 import { buildDocumentsColumns } from './DocumentsListColumns'
 import { useDocumentsManager } from './hooks/useDocumentsManager'
 import { useErpExportFlow } from './hooks/useErpExportFlow'
+import { DocumentDirectionView } from './documentDirectionViews'
 import ErpExportFlow from 'src/components/documents/erp-export/ErpExportFlow'
 
-export const DocumentsListView = () => {
+/** `view`: vista filtrada por Operación (Compras / Ventas / Sin clasificar). Sin valor: todos los documentos. */
+interface DocumentsListViewProps {
+  view?: DocumentDirectionView
+}
+
+export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
   const {
     data,
     facets,
@@ -80,7 +86,7 @@ export const DocumentsListView = () => {
     handleValidate,
     handleReject,
     handleExport
-  } = useDocumentsManager()
+  } = useDocumentsManager(view?.fiscalDirection)
   const erpFlow = useErpExportFlow()
   const { canExport, erpLabel, startExport } = erpFlow
 
@@ -105,8 +111,12 @@ export const DocumentsListView = () => {
 
       <Card>
         <CardHeader
-          title='Bóveda de Documentos PDF'
-          subheader='Detección automática en carpeta / SFTP, extracción OCR y búsqueda universal por cualquier dato'
+          title={view?.title ?? 'Bóveda de Documentos PDF'}
+          subheader={
+            view?.subheader ??
+            'Detección automática en carpeta / SFTP, extracción OCR y búsqueda universal por cualquier dato'
+          }
+          avatar={view ? <Icon icon={view.icon} fontSize={26} /> : undefined}
         />
 
         <Collapse in={showUpload}>
@@ -144,6 +154,7 @@ export const DocumentsListView = () => {
             setSelectedRowIds([])
           }}
           fiscalDirection={fiscalDirection}
+          fiscalDirectionLocked={Boolean(view)}
           onFiscalDirectionChange={val => {
             setFiscalDirection(val)
             setPage(0)

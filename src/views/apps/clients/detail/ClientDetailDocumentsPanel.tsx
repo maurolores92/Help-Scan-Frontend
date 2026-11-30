@@ -14,11 +14,7 @@ import Typography from '@mui/material/Typography'
 import { DataGrid, GridColDef } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
 import StatusChip from 'src/components/common/StatusChip'
-import {
-  ClientDocumentItem,
-  ClientDocumentRole,
-  ClientDocumentsSummary
-} from 'src/types/apps/clientTypes'
+import { ClientDocumentItem, ClientDocumentRole, ClientDocumentsSummary } from 'src/types/apps/clientTypes'
 
 const DOCUMENT_TYPE_TABS: Array<{ code: string; label: string; icon: string }> = [
   { code: 'all', label: 'Todos', icon: 'tabler:files' },
@@ -143,7 +139,11 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
       width: 150,
       renderCell: ({ row }: { row: ClientDocumentItem }) => {
         if (row.totalAmount === null || row.totalAmount === undefined) {
-          return <Typography variant='body2' color='text.disabled'>—</Typography>
+          return (
+            <Typography variant='body2' color='text.disabled'>
+              —
+            </Typography>
+          )
         }
         const curr = row.currency || '$'
 
@@ -190,12 +190,7 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
       />
 
       <Box sx={{ borderBottom: 1, borderColor: 'divider', px: 2 }}>
-        <Tabs
-          value={activeType}
-          onChange={(_e, val) => onTypeChange(val)}
-          variant='scrollable'
-          scrollButtons='auto'
-        >
+        <Tabs value={activeType} onChange={(_e, val) => onTypeChange(val)} variant='scrollable' scrollButtons='auto'>
           {DOCUMENT_TYPE_TABS.map(tab => {
             const count = tab.code === 'all' ? summary?.total ?? 0 : byType[tab.code] ?? 0
             if (tab.code !== 'all' && count === 0 && activeType !== tab.code) {

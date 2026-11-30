@@ -34,6 +34,7 @@ interface DocumentFilterToolbarProps {
   status?: string
   onStatusChange?: (value: string) => void
   fiscalDirection?: string
+  fiscalDirectionLocked?: boolean
   onFiscalDirectionChange?: (value: string) => void
   source: string
   onSourceChange: (value: string) => void
@@ -88,6 +89,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
   dateTo,
   onDateToChange,
   fiscalDirection = '',
+  fiscalDirectionLocked = false,
   onFiscalDirectionChange,
   source,
   onSourceChange,
@@ -332,6 +334,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             size='small'
             label='Operación'
             value={fiscalDirection}
+            disabled={fiscalDirectionLocked}
             onChange={e => onFiscalDirectionChange?.(e.target.value)}
           >
             <MenuItem value=''>Todas</MenuItem>

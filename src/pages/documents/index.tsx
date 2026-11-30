@@ -14,4 +14,3 @@ DocumentsPage.acl = {
 }
 
 export default DocumentsPage
-

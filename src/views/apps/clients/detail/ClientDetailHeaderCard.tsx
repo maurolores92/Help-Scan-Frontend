@@ -50,9 +50,7 @@ export const ClientDetailHeaderCard: React.FC<ClientDetailHeaderCardProps> = ({
   onEdit,
   onSync
 }) => {
-  const fullAddress = [client.address, client.city, client.province, client.postalCode]
-    .filter(Boolean)
-    .join(', ')
+  const fullAddress = [client.address, client.city, client.province, client.postalCode].filter(Boolean).join(', ')
 
   const kpis = [
     {
@@ -140,7 +138,12 @@ export const ClientDetailHeaderCard: React.FC<ClientDetailHeaderCardProps> = ({
             </Box>
 
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
-              <Button variant='outlined' color='secondary' startIcon={<Icon icon='tabler:arrow-left' />} onClick={onBack}>
+              <Button
+                variant='outlined'
+                color='secondary'
+                startIcon={<Icon icon='tabler:arrow-left' />}
+                onClick={onBack}
+              >
                 Volver
               </Button>
               {canUpdate && (

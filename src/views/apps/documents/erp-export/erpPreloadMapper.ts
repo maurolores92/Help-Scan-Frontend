@@ -26,7 +26,10 @@ export interface ErpPreloadData {
   items: DocumentArticleItem[]
 }
 
-const SUPPLIER_CODE_PLACEHOLDER = 'Se vinculará automáticamente por CUIT'
+const SUPPLIER_CODE_PLACEHOLDER = 'Sin código asignado (se vinculará por CUIT)'
+
+/** Código del proveedor en el ERP, cargado en la ficha del proveedor (Proveedores › Código ERP). */
+const resolveSupplierErpCode = (doc: DocumentItem): string => doc.supplier?.erpCode?.trim() || SUPPLIER_CODE_PLACEHOLDER
 
 const SECTION_SPECS: Record<ErpPreloadSectionId, { title: string; icon: string; fields: FieldSpec[] }> = {
   header: {
@@ -167,7 +170,7 @@ export const buildErpPreloadData = (doc: DocumentItem, config: ErpExportKindConf
         .filter(field => !isEmpty(resolveValue(field.key)))
         .map(field => ({ label: field.label, value: formatValue(resolveValue(field.key), field.format, currency) }))
       if (sectionId === 'supplier') {
-        rows.push({ label: 'Código de Proveedor en ERP', value: SUPPLIER_CODE_PLACEHOLDER })
+        rows.push({ label: 'Código de Proveedor en ERP', value: resolveSupplierErpCode(doc) })
       }
 
       return { id: sectionId, title: spec.title, icon: spec.icon, rows }
