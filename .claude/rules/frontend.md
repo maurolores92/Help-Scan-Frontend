@@ -1,11 +1,11 @@
 ---
 paths:
-  - "frontend/**"
+  - "src/**"
 ---
 
 # Reglas de Desarrollo Frontend (Next.js / React)
 
-Estas reglas establecen los estándares de desarrollo para todas las aplicaciones y paquetes del directorio `frontend/`.
+Estas reglas establecen los estándares de desarrollo para todas las aplicaciones y paquetes de este repositorio.
 
 ## 1. Validación de Formularios
 - **Yup + React Hook Form**: Todos los formularios deben implementar validaciones de forma obligatoria usando `react-hook-form` integrado con `yup` (a través de `@hookform/resolvers/yup`).
@@ -47,7 +47,7 @@ Estas reglas establecen los estándares de desarrollo para todas las aplicacione
    - Los archivos principales únicamente deben importar, distribuir y orquestar los componentes modulares.
 
 ## 6. Nomenclatura en Inglés Obligatoria (Páginas, Componentes y Variables)
-1. **RUTAS Y PÁGINAS EN INGLÉS (`frontend/src/pages/`)**:
+1. **RUTAS Y PÁGINAS EN INGLÉS (`src/pages/`)**:
    - Todas las rutas y nombres de archivos/carpetas en `pages/` deben nombrarse en **Inglés** (ej: `/clients`, `/machines`, `/service-orders`, `/service-orders/create`, `/service-orders/calendar`, `/products`, `/machine-types`, `/warehouse/*`).
    - Queda estrictamente prohibido crear páginas o rutas en español.
 2. **COMPONENTES Y VISTAS EN INGLÉS (PROHIBIDO NOMBRAR COMPONENTES EN ESPAÑOL)**:

@@ -1,7 +1,7 @@
 ---
 paths:
-  - "frontend/src/**/*.tsx"
-  - "frontend/src/@core/theme/**"
+  - "src/**/*.tsx"
+  - "src/@core/theme/**"
 ---
 
 # Design System (HC-SCAN admin)
