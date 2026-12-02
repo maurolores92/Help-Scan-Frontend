@@ -18,45 +18,62 @@ import apiConnector from 'src/services/api.service'
 import StatusChip from 'src/components/common/StatusChip'
 import { DocumentItem } from 'src/store/apps/documents'
 import DocumentExtractedDataPanel from './DocumentExtractedDataPanel'
+import DocumentLinksPanel from './DocumentLinksPanel'
 
 interface PdfViewerModalProps {
   open: boolean
   document: DocumentItem | null
+  initialTab?: 'pdf' | 'extracted' | 'links' | 'ocr'
   onClose: () => void
   onReprocess?: (doc: DocumentItem) => void
+  onLinksChanged?: () => void
   reprocessing?: boolean
 }
 
 export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
   open,
   document: doc,
+  initialTab = 'pdf',
   onClose,
   onReprocess,
+  onLinksChanged,
   reprocessing = false
 }) => {
   const [blobUrl, setBlobUrl] = useState<string | null>(null)
   const [loadingPdf, setLoadingPdf] = useState<boolean>(false)
   const [detailDoc, setDetailDoc] = useState<DocumentItem | null>(doc)
-  const [activeTab, setActiveTab] = useState<string>('pdf')
+  const [activeDocId, setActiveDocId] = useState<number | null>(doc?.id ?? null)
+  const [activeTab, setActiveTab] = useState<string>(initialTab)
+  const [linksCount, setLinksCount] = useState<number>(doc?.linkedCount ?? 0)
 
   useEffect(() => {
     setDetailDoc(doc)
+    setActiveDocId(doc?.id ?? null)
+    setLinksCount(doc?.linkedCount ?? 0)
   }, [doc])
+
+  useEffect(() => {
+    if (open) {
+      setActiveTab(initialTab)
+    }
+  }, [open, initialTab, doc?.id])
 
   useEffect(() => {
     let currentUrl: string | null = null
 
-    if (open && doc?.id) {
+    if (open && activeDocId) {
       setLoadingPdf(true)
-      setActiveTab('pdf')
 
       apiConnector
-        .get<DocumentItem>(`/documents/${doc.id}`)
-        .then(full => setDetailDoc(full))
+        .get<DocumentItem>(`/documents/${activeDocId}`)
+        .then(full => {
+          setDetailDoc(full)
+          if (typeof full?.linkedCount === 'number') setLinksCount(full.linkedCount)
+        })
         .catch(() => undefined)
 
       apiConnector
-        .getFileBlob(`/documents/${doc.id}/file`)
+        .getFileBlob(`/documents/${activeDocId}/file`)
         .then((blob: Blob) => {
           currentUrl = URL.createObjectURL(blob)
           setBlobUrl(currentUrl)
@@ -75,7 +92,7 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
       }
       setBlobUrl(null)
     }
-  }, [open, doc?.id])
+  }, [open, activeDocId])
 
   const activeDoc = detailDoc || doc
   const hashValue = activeDoc?.fileHash || activeDoc?.sha256Hash
@@ -148,6 +165,12 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
           <TabList onChange={(_, value) => setActiveTab(value)}>
             <Tab label='Visualizador PDF' value='pdf' icon={<Icon icon='tabler:eye' />} iconPosition='start' />
             <Tab label='Ficha OCR' value='extracted' icon={<Icon icon='tabler:file-text' />} iconPosition='start' />
+            <Tab
+              label={`Asociaciones (${linksCount})`}
+              value='links'
+              icon={<Icon icon='tabler:link' />}
+              iconPosition='start'
+            />
             <Tab label='Texto Completo (OCR)' value='ocr' icon={<Icon icon='tabler:align-justified' />} iconPosition='start' />
           </TabList>
         </Box>
@@ -177,6 +200,20 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
                 document={activeDoc}
                 onReprocess={onReprocess}
                 reprocessing={reprocessing}
+              />
+            )}
+          </TabPanel>
+
+          <TabPanel value='links' sx={{ p: 3, flex: 1, overflow: 'auto' }}>
+            {activeDoc && (
+              <DocumentLinksPanel
+                document={activeDoc}
+                onLinksChanged={onLinksChanged}
+                onCountChange={setLinksCount}
+                onOpenDocument={relatedId => {
+                  setActiveDocId(relatedId)
+                  setActiveTab('pdf')
+                }}
               />
             )}
           </TabPanel>

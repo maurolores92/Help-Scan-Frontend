@@ -52,6 +52,7 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
   const [editOpen, setEditOpen] = useState(false)
   const [syncing, setSyncing] = useState(false)
   const [previewDoc, setPreviewDoc] = useState<DocumentItem | null>(null)
+  const [previewInitialTab, setPreviewInitialTab] = useState<'pdf' | 'extracted' | 'links' | 'ocr'>('pdf')
   const [validatingDoc, setValidatingDoc] = useState<DocumentItem | null>(null)
 
   const canUpdate = ability.can('update', 'clients')
@@ -113,11 +114,18 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
     }
   }
 
-  const openFullDocument = async (row: ClientDocumentItem, mode: 'preview' | 'validate') => {
+  const openFullDocument = async (row: ClientDocumentItem, mode: 'preview' | 'links' | 'validate') => {
     try {
       const fullDoc = await dispatch(fetchDocumentById(row.id)).unwrap()
-      if (mode === 'preview') setPreviewDoc(fullDoc)
-      else setValidatingDoc(fullDoc)
+      if (mode === 'preview') {
+        setPreviewInitialTab('pdf')
+        setPreviewDoc(fullDoc)
+      } else if (mode === 'links') {
+        setPreviewInitialTab('links')
+        setPreviewDoc(fullDoc)
+      } else {
+        setValidatingDoc(fullDoc)
+      }
     } catch {
       toast.error('No se pudo cargar el detalle completo del comprobante')
     }
@@ -218,6 +226,7 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
           setPageSize(nextPageSize)
         }}
         onPreviewPdf={doc => openFullDocument(doc, 'preview')}
+        onViewLinks={doc => openFullDocument(doc, 'links')}
         onOpenValidation={doc => openFullDocument(doc, 'validate')}
       />
 
@@ -232,8 +241,10 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
       <PdfViewerModal
         open={Boolean(previewDoc)}
         document={previewDoc}
+        initialTab={previewInitialTab}
         onClose={() => setPreviewDoc(null)}
         onReprocess={handleReprocess}
+        onLinksChanged={loadClientDetail}
         reprocessing={Boolean(previewDoc && reprocessingId === previewDoc.id)}
       />
 
@@ -245,6 +256,7 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
         onReject={handleReject}
         isValidating={validating}
         onReprocess={handleReprocess}
+        onLinksChanged={loadClientDetail}
         reprocessing={Boolean(validatingDoc && reprocessingId === validatingDoc.id)}
       />
     </Box>

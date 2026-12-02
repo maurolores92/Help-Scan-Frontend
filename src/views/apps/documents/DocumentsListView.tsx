@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
@@ -89,12 +89,20 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
   } = useDocumentsManager(view?.fiscalDirection)
   const erpFlow = useErpExportFlow()
   const { canExport, erpLabel, startExport } = erpFlow
+  const [previewInitialTab, setPreviewInitialTab] = useState<'pdf' | 'extracted' | 'links' | 'ocr'>('pdf')
 
   const columns = useMemo(
     () =>
       buildDocumentsColumns(
         {
-          onPreview: doc => setPreviewDoc(doc),
+          onPreview: doc => {
+            setPreviewInitialTab('pdf')
+            setPreviewDoc(doc)
+          },
+          onViewLinks: doc => {
+            setPreviewInitialTab('links')
+            setPreviewDoc(doc)
+          },
           onValidate: doc => setValidatingDoc(doc),
           onDelete: doc => setDocToDelete(doc),
           onExportToErp: startExport
@@ -286,8 +294,10 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
       <PdfViewerModal
         open={Boolean(previewDoc)}
         document={previewDoc}
+        initialTab={previewInitialTab}
         onClose={() => setPreviewDoc(null)}
         onReprocess={handleReprocess}
+        onLinksChanged={loadData}
         reprocessing={Boolean(previewDoc && reprocessingId === previewDoc.id)}
       />
 
@@ -299,6 +309,7 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
         onReject={handleReject}
         isValidating={validating}
         onReprocess={handleReprocess}
+        onLinksChanged={loadData}
         reprocessing={Boolean(validatingDoc && reprocessingId === validatingDoc.id)}
       />
 

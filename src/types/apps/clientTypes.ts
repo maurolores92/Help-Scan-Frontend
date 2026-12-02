@@ -1,4 +1,4 @@
-import { DocumentBalanceSummary, SourceImputationSummary } from 'src/store/apps/documents'
+import { CompactLinkedDocSummary, DocumentBalanceSummary, SourceImputationSummary } from 'src/store/apps/documents'
 
 export interface ClientLinkedDocumentSummary {
   id: number
@@ -110,6 +110,7 @@ export interface ClientDocumentItem {
   summary?: string | null
   clientRole: ClientDocumentRole
   linkedCount?: number
+  linkedSummary?: CompactLinkedDocSummary[]
   balanceSummary?: DocumentBalanceSummary
   imputationSummary?: SourceImputationSummary
   createdAt: string

@@ -14,6 +14,8 @@ import CircularProgress from '@mui/material/CircularProgress'
 import IconButton from '@mui/material/IconButton'
 import Alert from '@mui/material/Alert'
 import Chip from '@mui/material/Chip'
+import Tab from '@mui/material/Tab'
+import Tabs from '@mui/material/Tabs'
 import Icon from 'src/@core/components/icon'
 import toast from 'react-hot-toast'
 import apiConnector from 'src/services/api.service'
@@ -29,6 +31,7 @@ import {
   ValidateDocumentPayload
 } from 'src/store/apps/documents'
 import DynamicDocumentForm from './DynamicDocumentForm'
+import DocumentLinksPanel from './DocumentLinksPanel'
 
 interface DocumentValidationModalProps {
   open: boolean
@@ -38,6 +41,7 @@ interface DocumentValidationModalProps {
   onReject: (id: number, reason: string) => Promise<void>
   isValidating?: boolean
   onReprocess?: (doc: DocumentItem) => Promise<void>
+  onLinksChanged?: () => void
   reprocessing?: boolean
 }
 
@@ -235,6 +239,7 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
   onReject,
   isValidating = false,
   onReprocess,
+  onLinksChanged,
   reprocessing = false
 }) => {
   const dispatch = useDispatch<AppDispatch>()
@@ -245,6 +250,8 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
   const [rejecting, setRejecting] = useState<boolean>(false)
   const [rejectReason, setRejectReason] = useState<string>('')
   const [originEmailOpen, setOriginEmailOpen] = useState<boolean>(false)
+  const [rightTab, setRightTab] = useState<'form' | 'links'>('form')
+  const [linksCount, setLinksCount] = useState<number>(doc?.linkedCount ?? 0)
 
   const [documentType, setDocumentType] = useState<string>('factura')
   const [fiscalDirection, setFiscalDirection] = useState<DocumentFiscalDirection>('UNKNOWN')
@@ -314,6 +321,8 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
     setCustomValues(hydrateCustomValues(matchedSchema, doc, {}))
     setRejecting(false)
     setRejectReason('')
+    setRightTab('form')
+    setLinksCount(doc.linkedCount ?? 0)
 
     const docItems = doc.items && Array.isArray(doc.items) && doc.items.length > 0 ? doc.items : null
     const extractedDocItems =
@@ -621,6 +630,34 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
               md={6}
               sx={{ height: '100%', overflowY: 'auto', p: 3, backgroundColor: 'background.paper' }}
             >
+              <Tabs
+                value={rightTab}
+                onChange={(_, val) => setRightTab(val)}
+                sx={{ borderBottom: 1, borderColor: 'divider', mb: 2.5 }}
+              >
+                <Tab
+                  value='form'
+                  label='Formulario de Validación'
+                  icon={<Icon icon='tabler:forms' fontSize={17} />}
+                  iconPosition='start'
+                  sx={{ textTransform: 'none', minHeight: 42 }}
+                />
+                <Tab
+                  value='links'
+                  label={`Asociaciones (${linksCount})`}
+                  icon={<Icon icon='tabler:link' fontSize={17} />}
+                  iconPosition='start'
+                  sx={{ textTransform: 'none', minHeight: 42 }}
+                />
+              </Tabs>
+
+              {rightTab === 'links' ? (
+                <DocumentLinksPanel
+                  document={doc}
+                  onLinksChanged={onLinksChanged}
+                  onCountChange={setLinksCount}
+                />
+              ) : (
               <>
                 {rejecting ? (
                 <Alert severity='error' sx={{ mb: 2.5 }}>
@@ -750,6 +787,7 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
                 </Alert>
               )}
               </>
+              )}
             </Grid>
           </Grid>
         </DialogContent>

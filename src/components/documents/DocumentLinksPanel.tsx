@@ -8,16 +8,13 @@ import Divider from '@mui/material/Divider'
 import IconButton from '@mui/material/IconButton'
 import Paper from '@mui/material/Paper'
 import Stack from '@mui/material/Stack'
-import TextField from '@mui/material/TextField'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import toast from 'react-hot-toast'
 import Icon from 'src/@core/components/icon'
-import StatusChip from 'src/components/common/StatusChip'
 import { documentLinksApi } from 'src/services/documentLinks.service'
 import {
   DocumentItem,
-  DocumentLinkItem,
   DocumentLinksResponse,
   DocumentLinkSuggestion
 } from 'src/store/apps/documents'
@@ -27,6 +24,7 @@ interface DocumentLinksPanelProps {
   document: DocumentItem
   onLinksChanged?: () => void
   onCountChange?: (count: number) => void
+  onOpenDocument?: (documentId: number) => void
 }
 
 const MATCH_SOURCE_LABELS: Record<string, { label: string; color: 'success' | 'info' | 'default' }> = {
@@ -35,19 +33,20 @@ const MATCH_SOURCE_LABELS: Record<string, { label: string; color: 'success' | 'i
   MANUAL: { label: 'Manual', color: 'default' }
 }
 
-const fmtMoney = (val: number | null | undefined, currency?: string | null) =>
-  `${currency || '$'} ${Number(val || 0).toLocaleString('es-AR', { minimumFractionDigits: 2 })}`
+const DIRECTION_LABEL: Record<string, string> = {
+  EMITTED: 'Emitido',
+  RECEIVED: 'Recibido'
+}
 
 export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
   document: doc,
   onLinksChanged,
-  onCountChange
+  onCountChange,
+  onOpenDocument
 }) => {
   const [data, setData] = useState<DocumentLinksResponse | null>(null)
   const [loading, setLoading] = useState(false)
   const [busyId, setBusyId] = useState<number | string | null>(null)
-  const [editingLinkId, setEditingLinkId] = useState<number | null>(null)
-  const [editingAmount, setEditingAmount] = useState('')
   const [manualOpen, setManualOpen] = useState(false)
 
   const loadLinks = useCallback(async () => {
@@ -58,7 +57,7 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
       setData(res)
       onCountChange?.(res.links?.length || 0)
     } catch {
-      toast.error('No se pudieron cargar los vínculos del documento')
+      toast.error('No se pudieron cargar las asociaciones del documento')
     } finally {
       setLoading(false)
     }
@@ -74,16 +73,16 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
       const res = await documentLinksApi.createLink(doc.id, {
         targetDocumentId: suggestion.targetDocumentId,
         linkType: suggestion.linkType,
-        appliedAmount: suggestion.suggestedAppliedAmount,
+        appliedAmount: null,
         matchSource: 'SUGGESTED_ACCEPTED',
         swapDirection: suggestion.swapDirection
       })
-      toast.success('Vínculo confirmado')
+      toast.success('Comprobante asociado correctamente')
       if (res.warnings?.length) toast(res.warnings[0], { icon: '⚠️' })
       await loadLinks()
       onLinksChanged?.()
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'No se pudo vincular la sugerencia')
+      toast.error(err?.response?.data?.message || 'No se pudo asociar la sugerencia')
     } finally {
       setBusyId(null)
     }
@@ -94,11 +93,11 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
     try {
       const res = await documentLinksApi.runAutoMatch(doc.id)
       if (res.autoMatchedCount > 0) {
-        toast.success(`Se vincularon ${res.autoMatchedCount} comprobante(s) automáticamente`)
+        toast.success(`Se asociaron ${res.autoMatchedCount} comprobante(s) automáticamente`)
         await loadLinks()
         onLinksChanged?.()
       } else {
-        toast('No hubo coincidencias exactas inequívocas; revisá las sugerencias o vinculá manualmente.', {
+        toast('No hubo coincidencias exactas inequívocas; revisá las sugerencias o asociá manualmente.', {
           icon: 'ℹ️'
         })
       }
@@ -109,38 +108,20 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
     }
   }
 
-  const handleSaveAmount = async (link: DocumentLinkItem) => {
-    setBusyId(`save-${link.id}`)
-    try {
-      const parsed = editingAmount !== '' ? Number(editingAmount) : null
-      await documentLinksApi.updateLink(doc.id, link.id, { appliedAmount: parsed })
-      setEditingLinkId(null)
-      toast.success('Monto imputado actualizado')
-      await loadLinks()
-      onLinksChanged?.()
-    } catch {
-      toast.error('No se pudo actualizar el vínculo')
-    } finally {
-      setBusyId(null)
-    }
-  }
-
   const handleRemoveLink = async (linkId: number) => {
     setBusyId(`del-${linkId}`)
     try {
       await documentLinksApi.removeLink(doc.id, linkId)
-      toast.success('Vínculo eliminado')
+      toast.success('Asociación eliminada')
       await loadLinks()
       onLinksChanged?.()
     } catch {
-      toast.error('No se pudo eliminar el vínculo')
+      toast.error('No se pudo eliminar la asociación')
     } finally {
       setBusyId(null)
     }
   }
 
-  const balance = data?.balanceSummary
-  const sourceImputation = data?.sourceImputationSummary
   const links = data?.links || []
   const suggestions = data?.suggestions || []
   const alreadyLinkedIds = links.map(l => l.relatedDocument?.id).filter(Boolean) as number[]
@@ -148,9 +129,14 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
   return (
     <Stack spacing={2.5}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
-        <Typography variant='subtitle1' sx={{ fontWeight: 700 }}>
-          Conciliación y Trazabilidad Documental
-        </Typography>
+        <Box>
+          <Typography variant='subtitle1' sx={{ fontWeight: 700 }}>
+            Asociación y Trazabilidad Documental
+          </Typography>
+          <Typography variant='caption' color='text.secondary'>
+            Órdenes de compra, facturas, remitos y comprobantes relacionados
+          </Typography>
+        </Box>
         <Box sx={{ display: 'flex', gap: 1 }}>
           <Button
             size='small'
@@ -167,91 +153,10 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
             onClick={() => setManualOpen(true)}
             startIcon={<Icon icon='tabler:link-plus' fontSize={16} />}
           >
-            Vincular Comprobante
+            Asociar Comprobante
           </Button>
         </Box>
       </Box>
-
-      {balance?.isTrackable && (
-        <Paper variant='outlined' sx={{ p: 2, bgcolor: 'action.hover' }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5, flexWrap: 'wrap', gap: 1 }}>
-            <Typography variant='subtitle2' sx={{ fontWeight: 700 }}>
-              Resumen de Saldo del Comprobante
-            </Typography>
-            <StatusChip variantType='payment' status={balance.derivedPaymentStatus} />
-          </Box>
-          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 1.5 }}>
-            <Box>
-              <Typography variant='caption' color='text.secondary'>Total Original</Typography>
-              <Typography variant='body2' sx={{ fontWeight: 600 }}>{fmtMoney(balance.totalAmount, doc.currency)}</Typography>
-            </Box>
-            {balance.creditedAmount > 0 && (
-              <Box>
-                <Typography variant='caption' color='text.secondary'>Notas de Crédito</Typography>
-                <Typography variant='body2' color='success.main' sx={{ fontWeight: 600 }}>-{fmtMoney(balance.creditedAmount, doc.currency)}</Typography>
-              </Box>
-            )}
-            {balance.debitedAmount > 0 && (
-              <Box>
-                <Typography variant='caption' color='text.secondary'>Notas de Débito</Typography>
-                <Typography variant='body2' color='warning.main' sx={{ fontWeight: 600 }}>+{fmtMoney(balance.debitedAmount, doc.currency)}</Typography>
-              </Box>
-            )}
-            <Box>
-              <Typography variant='caption' color='text.secondary'>Pagado / Imputado</Typography>
-              <Typography variant='body2' sx={{ fontWeight: 600 }}>{fmtMoney(balance.paidAmount, doc.currency)}</Typography>
-            </Box>
-            <Box>
-              <Typography variant='caption' color='text.secondary'>Saldo Pendiente</Typography>
-              <Typography
-                variant='body2'
-                sx={{ fontWeight: 700, color: balance.remainingBalance > 0 ? 'error.main' : 'success.main' }}
-              >
-                {fmtMoney(balance.remainingBalance, doc.currency)}
-              </Typography>
-            </Box>
-          </Box>
-          {balance.overpaidAmount > 0 && (
-            <Alert severity='warning' sx={{ mt: 1.5, py: 0.25 }}>
-              Imputación excedida en {fmtMoney(balance.overpaidAmount, doc.currency)} sobre el total neto del comprobante.
-            </Alert>
-          )}
-        </Paper>
-      )}
-
-      {sourceImputation?.isPaymentSource && (
-        <Paper variant='outlined' sx={{ p: 2, bgcolor: 'action.hover' }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5, flexWrap: 'wrap', gap: 1 }}>
-            <Typography variant='subtitle2' sx={{ fontWeight: 700 }}>
-              Saldo de Imputación del Pago / Ajuste
-            </Typography>
-            <Chip
-              size='small'
-              color={sourceImputation.unappliedAmount > 1 ? 'warning' : 'success'}
-              label={sourceImputation.unappliedAmount > 1 ? 'Con saldo sin imputar' : 'Totalmente imputado'}
-            />
-          </Box>
-          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1.5 }}>
-            <Box>
-              <Typography variant='caption' color='text.secondary'>Total Comprobante</Typography>
-              <Typography variant='body2' sx={{ fontWeight: 600 }}>{fmtMoney(sourceImputation.totalAmount, doc.currency)}</Typography>
-            </Box>
-            <Box>
-              <Typography variant='caption' color='text.secondary'>Ya Imputado</Typography>
-              <Typography variant='body2' color='success.main' sx={{ fontWeight: 600 }}>{fmtMoney(sourceImputation.imputedAmount, doc.currency)}</Typography>
-            </Box>
-            <Box>
-              <Typography variant='caption' color='text.secondary'>Falta Imputar</Typography>
-              <Typography
-                variant='body2'
-                sx={{ fontWeight: 700, color: sourceImputation.unappliedAmount > 1 ? 'warning.main' : 'success.main' }}
-              >
-                {fmtMoney(sourceImputation.unappliedAmount, doc.currency)}
-              </Typography>
-            </Box>
-          </Box>
-        </Paper>
-      )}
 
       {loading ? (
         <Box sx={{ py: 4, display: 'flex', justifyContent: 'center' }}>
@@ -261,7 +166,7 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
         <>
           <Box>
             <Typography variant='subtitle2' sx={{ fontWeight: 700, mb: 1 }}>
-              Comprobantes Vinculados ({links.length})
+              Documentos Asociados ({links.length})
             </Typography>
             {links.length === 0 ? (
               <Alert severity='info'>
@@ -272,61 +177,39 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
                 {links.map(link => {
                   const rel = link.relatedDocument
                   const badge = MATCH_SOURCE_LABELS[link.matchSource] || MATCH_SOURCE_LABELS.MANUAL
-                  const isEditing = editingLinkId === link.id
-                  const isMoney =
-                    link.linkType === 'PAYMENT_IMPUTATION' ||
-                    link.linkType === 'CREDIT_NOTE_ADJUSTMENT' ||
-                    link.linkType === 'DEBIT_NOTE_ADJUSTMENT'
+                  const dirLabel = rel?.fiscalDirection ? DIRECTION_LABEL[String(rel.fiscalDirection)] : null
 
                   return (
                     <Paper key={link.id} variant='outlined' sx={{ p: 1.5 }}>
-                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 1 }}>
+                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
                         <Box sx={{ minWidth: 0, flex: 1 }}>
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexWrap: 'wrap' }}>
                             <Typography variant='body2' sx={{ fontWeight: 700 }}>
                               {(rel?.documentType || 'DOC').replace(/_/g, ' ').toUpperCase()}{' '}
+                              {rel?.documentLetter ? `(${rel.documentLetter}) ` : ''}
                               {rel?.documentNumber ? `N° ${rel.documentNumber}` : `#${rel?.id}`}
                             </Typography>
                             <Chip size='small' label={link.linkTypeLabel} variant='outlined' sx={{ height: 20 }} />
                             <Chip size='small' label={badge.label} color={badge.color} sx={{ height: 20 }} />
+                            {dirLabel && (
+                              <Chip size='small' label={dirLabel} variant='outlined' sx={{ height: 20 }} />
+                            )}
                           </Box>
-                          <Typography variant='caption' color='text.secondary' display='block'>
-                            {rel?.issuerName || '—'} · {rel?.documentDate || 'Sin fecha'}
-                            {rel?.totalAmount !== null && rel?.totalAmount !== undefined
-                              ? ` · Total: ${fmtMoney(rel.totalAmount, rel.currency)}`
-                              : ''}
+                          <Typography variant='caption' color='text.secondary' display='block' sx={{ mt: 0.25 }}>
+                            {rel?.issuerName || '—'}
+                            {rel?.recipientName ? ` → ${rel.recipientName}` : ''}
+                            {` · ${rel?.documentDate || 'Sin fecha'}`}
+                            {rel?.originalName ? ` · ${rel.originalName}` : ''}
                           </Typography>
                         </Box>
 
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                          {isMoney && !isEditing && (
-                            <Chip
-                              size='small'
-                              color='primary'
-                              variant='outlined'
-                              label={`Imputado: ${fmtMoney(link.appliedAmount ?? 0, doc.currency)}`}
-                              onClick={() => {
-                                setEditingLinkId(link.id)
-                                setEditingAmount(link.appliedAmount !== null ? String(link.appliedAmount) : '')
-                              }}
-                            />
-                          )}
-                          {isEditing && (
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                              <TextField
-                                size='small'
-                                type='number'
-                                value={editingAmount}
-                                onChange={e => setEditingAmount(e.target.value)}
-                                sx={{ width: 120 }}
-                              />
-                              <IconButton size='small' color='success' onClick={() => handleSaveAmount(link)}>
-                                <Icon icon='tabler:check' fontSize={17} />
+                          {onOpenDocument && rel?.id && (
+                            <Tooltip title='Abrir documento asociado'>
+                              <IconButton size='small' color='primary' onClick={() => onOpenDocument(rel.id)}>
+                                <Icon icon='tabler:external-link' fontSize={18} />
                               </IconButton>
-                              <IconButton size='small' onClick={() => setEditingLinkId(null)}>
-                                <Icon icon='tabler:x' fontSize={17} />
-                              </IconButton>
-                            </Box>
+                            </Tooltip>
                           )}
                           <Tooltip title='Desvincular'>
                             <IconButton
@@ -366,18 +249,12 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
                                 {(rel?.documentType || 'DOC').replace(/_/g, ' ').toUpperCase()}{' '}
                                 {rel?.documentNumber ? `N° ${rel.documentNumber}` : `#${sug.targetDocumentId}`}
                               </Typography>
+                              <Chip size='small' label={sug.linkTypeLabel} variant='outlined' sx={{ height: 20 }} />
                               <Chip size='small' color='info' label={`${sug.score}% coincidencia`} sx={{ height: 20 }} />
-                              {sug.suggestedAppliedAmount !== null && (
-                                <Chip
-                                  size='small'
-                                  variant='outlined'
-                                  label={`Imputar ${fmtMoney(sug.suggestedAppliedAmount, doc.currency)}`}
-                                  sx={{ height: 20 }}
-                                />
-                              )}
                             </Box>
-                            <Typography variant='caption' color='text.secondary' display='block'>
+                            <Typography variant='caption' color='text.secondary' display='block' sx={{ mt: 0.25 }}>
                               {sug.reasons.join(' · ')}
+                              {rel?.documentDate ? ` · Fecha: ${rel.documentDate}` : ''}
                             </Typography>
                           </Box>
 
@@ -389,7 +266,7 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
                             onClick={() => handleAcceptSuggestion(sug)}
                             startIcon={<Icon icon='tabler:check' fontSize={15} />}
                           >
-                            Confirmar
+                            Asociar
                           </Button>
                         </Box>
                       </Paper>
@@ -407,7 +284,6 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
         sourceDocument={doc}
         clientId={doc.clientId}
         alreadyLinkedIds={alreadyLinkedIds}
-        sourceImputationSummary={sourceImputation}
         onClose={() => setManualOpen(false)}
         onLinked={() => {
           loadLinks()

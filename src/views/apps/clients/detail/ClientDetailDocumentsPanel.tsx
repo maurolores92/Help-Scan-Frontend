@@ -14,6 +14,7 @@ import Typography from '@mui/material/Typography'
 import { DataGrid, GridColDef } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
 import StatusChip from 'src/components/common/StatusChip'
+import DocumentLinkedChips from 'src/components/documents/DocumentLinkedChips'
 import { ClientDocumentItem, ClientDocumentRole, ClientDocumentsSummary } from 'src/types/apps/clientTypes'
 
 const DOCUMENT_TYPE_TABS: Array<{ code: string; label: string; icon: string }> = [
@@ -58,6 +59,7 @@ interface ClientDetailDocumentsPanelProps {
   onSearchChange: (val: string) => void
   onPageChange: (nextPage: number, nextPageSize: number) => void
   onPreviewPdf: (doc: ClientDocumentItem) => void
+  onViewLinks?: (doc: ClientDocumentItem) => void
   onOpenValidation: (doc: ClientDocumentItem) => void
 }
 
@@ -76,6 +78,7 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
   onSearchChange,
   onPageChange,
   onPreviewPdf,
+  onViewLinks,
   onOpenValidation
 }) => {
   const byType = summary?.byType || {}
@@ -161,9 +164,27 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
       renderCell: ({ row }: { row: ClientDocumentItem }) => <StatusChip status={row.status} />
     },
     {
+      field: 'linkedSummary',
+      headerName: 'Asociado',
+      width: 90,
+      minWidth: 85,
+      align: 'center',
+      headerAlign: 'center',
+      sortable: false,
+      renderCell: ({ row }: { row: ClientDocumentItem }) => (
+        <DocumentLinkedChips
+          documentType={row.normalizedDocumentType || row.documentType}
+          purchaseOrderNumber={row.purchaseOrderNumber}
+          linkedSummary={row.linkedSummary}
+          linkedCount={row.linkedCount}
+          onClick={() => (onViewLinks ? onViewLinks(row) : onPreviewPdf(row))}
+        />
+      )
+    },
+    {
       field: 'actions',
       headerName: 'Acciones',
-      width: 110,
+      width: 135,
       sortable: false,
       renderCell: ({ row }: { row: ClientDocumentItem }) => (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}>
@@ -172,6 +193,17 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
               <Icon icon='tabler:file-type-pdf' fontSize={19} />
             </IconButton>
           </Tooltip>
+          {onViewLinks && (
+            <Tooltip title='Asociar / Ver comprobantes vinculados'>
+              <IconButton
+                size='small'
+                color={(row.linkedCount ?? 0) > 0 ? 'success' : 'default'}
+                onClick={() => onViewLinks(row)}
+              >
+                <Icon icon='tabler:link' fontSize={19} />
+              </IconButton>
+            </Tooltip>
+          )}
           <Tooltip title='Abrir formulario y validar'>
             <IconButton size='small' color='primary' onClick={() => onOpenValidation(row)}>
               <Icon icon='tabler:forms' fontSize={19} />

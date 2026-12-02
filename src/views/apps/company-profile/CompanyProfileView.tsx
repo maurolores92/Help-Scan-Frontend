@@ -52,6 +52,9 @@ interface ReclassifyResult {
   emittedCount: number
   receivedCount: number
   unknownCount: number
+  linkedClientsCount?: number
+  linkedSuppliersCount?: number
+  autoLinkedDocumentsCount?: number
   deactivatedSelfClientsCount?: number
 }
 
@@ -149,6 +152,9 @@ const CompanyProfileView = () => {
         emittedCount: res.emittedCount ?? 0,
         receivedCount: res.receivedCount ?? 0,
         unknownCount: res.unknownCount ?? 0,
+        linkedClientsCount: res.linkedClientsCount ?? 0,
+        linkedSuppliersCount: res.linkedSuppliersCount ?? 0,
+        autoLinkedDocumentsCount: res.autoLinkedDocumentsCount ?? 0,
         deactivatedSelfClientsCount: res.deactivatedSelfClientsCount ?? 0
       })
       toast.success(
@@ -375,6 +381,30 @@ const CompanyProfileView = () => {
                         <Chip size='small' color='info' label={`Emitidos: ${lastSummary.emittedCount}`} />
                         <Chip size='small' color='warning' label={`Recibidos: ${lastSummary.receivedCount}`} />
                         <Chip size='small' variant='outlined' label={`Sin definir: ${lastSummary.unknownCount}`} />
+                        {Boolean(lastSummary.linkedClientsCount) && (
+                          <Chip
+                            size='small'
+                            color='success'
+                            variant='outlined'
+                            label={`Clientes vinculados: ${lastSummary.linkedClientsCount}`}
+                          />
+                        )}
+                        {Boolean(lastSummary.linkedSuppliersCount) && (
+                          <Chip
+                            size='small'
+                            color='success'
+                            variant='outlined'
+                            label={`Proveedores vinculados: ${lastSummary.linkedSuppliersCount}`}
+                          />
+                        )}
+                        {Boolean(lastSummary.autoLinkedDocumentsCount) && (
+                          <Chip
+                            size='small'
+                            color='primary'
+                            variant='outlined'
+                            label={`Asociaciones OC/Facturas: ${lastSummary.autoLinkedDocumentsCount}`}
+                          />
+                        )}
                         {Boolean(lastSummary.deactivatedSelfClientsCount) && (
                           <Chip
                             size='small'

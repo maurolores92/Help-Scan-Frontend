@@ -42,11 +42,29 @@ export interface DocumentBalanceSummary {
   derivedPaymentStatus: DocumentPaymentStatus
 }
 
+export interface CompactLinkedDocSummary {
+  id: number
+  linkType: string
+  matchSource: string
+  direction: 'outgoing' | 'incoming'
+  relatedDocument: {
+    id: number
+    documentType?: string | null
+    normalizedDocumentType: string
+    documentLetter?: string | null
+    documentNumber?: string | null
+    documentDate?: string | null
+    originalName: string
+    fiscalDirection?: DocumentFiscalDirection | string | null
+  } | null
+}
+
 export interface LinkedDocumentSummary {
   id: number
   originalName: string
   documentType?: string | null
   documentLetter?: string | null
+  fiscalDirection?: DocumentFiscalDirection | string | null
   pointOfSale?: string | null
   documentNumber?: string | null
   documentDate?: string | null
@@ -300,6 +318,7 @@ export interface DocumentItem {
   balanceSummary?: DocumentBalanceSummary
   imputationSummary?: SourceImputationSummary
   linkedCount?: number
+  linkedSummary?: CompactLinkedDocSummary[]
   createdAt: string
   updatedAt: string
 }

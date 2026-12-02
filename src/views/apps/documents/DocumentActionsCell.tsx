@@ -9,6 +9,7 @@ import { getErpExportConfig } from './erp-export/erpExportConfig'
 
 export interface DocumentActionHandlers {
   onPreview: (doc: DocumentItem) => void
+  onViewLinks?: (doc: DocumentItem) => void
   onValidate: (doc: DocumentItem) => void
   onDelete: (doc: DocumentItem) => void
   onExportToErp: (doc: DocumentItem) => void
@@ -47,6 +48,17 @@ export const DocumentActionsCell = ({ row, handlers, erpExport }: DocumentAction
           <Icon icon='tabler:eye' fontSize={19} />
         </IconButton>
       </Tooltip>
+      {handlers.onViewLinks && (
+        <Tooltip title='Asociar / Ver comprobantes vinculados (OC / Facturas)'>
+          <IconButton
+            size='small'
+            color={(row.linkedCount ?? 0) > 0 ? 'success' : 'secondary'}
+            onClick={() => handlers.onViewLinks?.(row)}
+          >
+            <Icon icon='tabler:link' fontSize={19} />
+          </IconButton>
+        </Tooltip>
+      )}
       {erpConfig && (
         <ErpExportButton doc={row} config={erpConfig} erpLabel={erpExport.erpLabel} onExport={handlers.onExportToErp} />
       )}

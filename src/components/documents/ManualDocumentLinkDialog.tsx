@@ -19,8 +19,6 @@ import toast from 'react-hot-toast'
 import Icon from 'src/@core/components/icon'
 import apiConnector from 'src/services/api.service'
 import { documentLinksApi } from 'src/services/documentLinks.service'
-import { SourceImputationSummary } from 'src/store/apps/documents'
-import StatusChip from 'src/components/common/StatusChip'
 
 export interface LinkableDocumentCandidate {
   id: number
@@ -29,19 +27,13 @@ export interface LinkableDocumentCandidate {
   documentType?: string | null
   normalizedDocumentType?: string | null
   documentLetter?: string | null
+  fiscalDirection?: string | null
   documentNumber?: string | null
+  purchaseOrderNumber?: string | null
   documentDate?: string | null
   issuerName?: string | null
   recipientName?: string | null
-  currency?: string | null
-  totalAmount?: number | string | null
-  paymentStatus?: string | null
   linkedCount?: number
-  balanceSummary?: {
-    isTrackable: boolean
-    remainingBalance: number
-    derivedPaymentStatus?: string
-  } | null
 }
 
 interface ManualDocumentLinkDialogProps {
@@ -49,35 +41,31 @@ interface ManualDocumentLinkDialogProps {
   sourceDocument: LinkableDocumentCandidate | null
   clientId?: number | null
   alreadyLinkedIds?: number[]
-  sourceImputationSummary?: SourceImputationSummary | null
   onClose: () => void
   onLinked: () => void
 }
 
 const LINK_TYPE_OPTIONS = [
   { value: '', label: 'Detectar automáticamente según tipo de comprobante' },
-  { value: 'PAYMENT_IMPUTATION', label: 'Imputación de Pago / Cobro (Recibo / OP / Transf. → Factura)' },
+  { value: 'ORDER_FULFILLMENT', label: 'Cumplimiento de Orden / Presupuesto (Factura / Remito → OC)' },
+  { value: 'BILLING_FROM_DELIVERY', label: 'Facturación de Remito (Factura → Remito)' },
   { value: 'CREDIT_NOTE_ADJUSTMENT', label: 'Nota de Crédito → Factura' },
   { value: 'DEBIT_NOTE_ADJUSTMENT', label: 'Nota de Débito → Factura' },
-  { value: 'BILLING_FROM_DELIVERY', label: 'Facturación de Remito (Factura → Remito)' },
-  { value: 'ORDER_FULFILLMENT', label: 'Cumplimiento de Orden / Presupuesto' },
+  { value: 'PAYMENT_IMPUTATION', label: 'Imputación de Pago / Cobro (Recibo / OP → Factura)' },
   { value: 'PAYMENT_EXECUTION', label: 'Medio de Pago de Orden / Recibo' },
   { value: 'GENERAL_RELATED', label: 'Relación Documental General' }
 ]
 
-const MONETARY_SOURCE_TYPES = new Set([
-  'recibo',
-  'orden_pago',
-  'transferencia_pago',
-  'certificado_retencion',
-  'nota_credito',
-  'nota_debito'
-])
-
-const TRACKABLE_TYPES = new Set(['factura', 'ticket_fiscal', 'nota_debito'])
+const CANDIDATE_TYPE_FILTERS = [
+  { value: 'all', label: 'Todos los tipos' },
+  { value: 'orden_compra', label: 'Órdenes de Compra' },
+  { value: 'factura', label: 'Facturas / Tickets' },
+  { value: 'remito', label: 'Remitos' }
+]
 
 function normalizeDocBucket(raw?: string | null): string {
-  const val = String(raw || '').toLowerCase().trim()
+  const val = String(raw || '').toLowerCase().trim().replace(/[\s-]+/g, '_')
+  if (val.includes('orden_compra') || val === 'purchase_order' || val === 'oc') return 'orden_compra'
   if (val.includes('nota_cred')) return 'nota_credito'
   if (val.includes('nota_deb')) return 'nota_debito'
   if (val.includes('orden_pago')) return 'orden_pago'
@@ -87,7 +75,25 @@ function normalizeDocBucket(raw?: string | null): string {
   if (val.includes('factura')) return 'factura'
   if (val.includes('remito')) return 'remito'
   if (val.includes('recibo')) return 'recibo'
+  if (val.includes('presupuesto') || val.includes('cotiz')) return 'presupuesto'
+  if (val.includes('nota_pedido')) return 'nota_pedido'
   return val
+}
+
+function getCandidatePriority(sourceBucket: string, candidateBucket: string): number {
+  if (sourceBucket === 'factura' || sourceBucket === 'ticket_fiscal') {
+    if (candidateBucket === 'orden_compra') return 0
+    if (candidateBucket === 'remito') return 1
+    if (candidateBucket === 'presupuesto' || candidateBucket === 'nota_pedido') return 2
+  }
+  if (sourceBucket === 'orden_compra' || sourceBucket === 'nota_pedido' || sourceBucket === 'presupuesto') {
+    if (candidateBucket === 'factura' || candidateBucket === 'ticket_fiscal') return 0
+    if (candidateBucket === 'remito') return 1
+  }
+  if (sourceBucket === 'remito') {
+    if (candidateBucket === 'factura' || candidateBucket === 'orden_compra') return 0
+  }
+  return 5
 }
 
 export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> = ({
@@ -95,7 +101,6 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
   sourceDocument,
   clientId,
   alreadyLinkedIds = [],
-  sourceImputationSummary,
   onClose,
   onLinked
 }) => {
@@ -104,41 +109,36 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
   const [saving, setSaving] = useState(false)
   const [search, setSearch] = useState('')
   const [companyScope, setCompanyScope] = useState(false)
-  const [onlyPending, setOnlyPending] = useState(true)
+  const [typeFilter, setTypeFilter] = useState('all')
   const [linkType, setLinkType] = useState('')
-  const [selectedAmounts, setSelectedAmounts] = useState<Record<number, string>>({})
+  const [selectedIds, setSelectedIds] = useState<number[]>([])
   const [liveLinkedIds, setLiveLinkedIds] = useState<number[]>(alreadyLinkedIds)
-  const [liveImputation, setLiveImputation] = useState<SourceImputationSummary | null>(
-    sourceImputationSummary || null
-  )
 
   const effectiveClientId = clientId || sourceDocument?.clientId || null
+  const sourceBucket = normalizeDocBucket(sourceDocument?.normalizedDocumentType || sourceDocument?.documentType)
 
   useEffect(() => {
     if (!open || !sourceDocument) return
-    setSelectedAmounts({})
+    setSelectedIds([])
     setLinkType('')
     setSearch('')
-    setOnlyPending(true)
     setCompanyScope(!effectiveClientId)
     setLiveLinkedIds(alreadyLinkedIds)
-    setLiveImputation(sourceImputationSummary || null)
 
-    if (!sourceImputationSummary || alreadyLinkedIds.length === 0) {
-      documentLinksApi
-        .getDocumentLinks(sourceDocument.id)
-        .then(res => {
-          const linked = (res.links || [])
-            .map(l => l.relatedDocument?.id)
-            .filter(Boolean) as number[]
-          setLiveLinkedIds(linked)
-          if (res.sourceImputationSummary) {
-            setLiveImputation(res.sourceImputationSummary)
-          }
-        })
-        .catch(() => null)
-    }
-  }, [open, sourceDocument, effectiveClientId, alreadyLinkedIds, sourceImputationSummary])
+    if (sourceBucket === 'orden_compra') setTypeFilter('factura')
+    else if (sourceBucket === 'factura' || sourceBucket === 'ticket_fiscal') setTypeFilter('orden_compra')
+    else setTypeFilter('all')
+
+    documentLinksApi
+      .getDocumentLinks(sourceDocument.id)
+      .then(res => {
+        const linked = (res.links || [])
+          .map(l => l.relatedDocument?.id)
+          .filter(Boolean) as number[]
+        setLiveLinkedIds(linked)
+      })
+      .catch(() => null)
+  }, [open, sourceDocument, effectiveClientId, alreadyLinkedIds, sourceBucket])
 
   useEffect(() => {
     if (!open || !sourceDocument) return
@@ -154,7 +154,7 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
           })
           if (active) setCandidates(Array.isArray(res?.data) ? res.data : [])
         } else {
-          const rows = await documentLinksApi.searchCompanyDocuments(search, 50)
+          const rows = await documentLinksApi.searchCompanyDocuments(search, 60)
           if (active) setCandidates(rows as unknown as LinkableDocumentCandidate[])
         }
       } catch {
@@ -171,30 +171,19 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
     }
   }, [open, sourceDocument, effectiveClientId, companyScope, search])
 
-  const sourceBucket = normalizeDocBucket(sourceDocument?.normalizedDocumentType || sourceDocument?.documentType)
-  const isMonetaryContext = useMemo(() => {
-    if (linkType === 'PAYMENT_IMPUTATION' || linkType === 'CREDIT_NOTE_ADJUSTMENT' || linkType === 'DEBIT_NOTE_ADJUSTMENT') {
-      return true
-    }
-    return MONETARY_SOURCE_TYPES.has(sourceBucket) || TRACKABLE_TYPES.has(sourceBucket)
-  }, [linkType, sourceBucket])
-
   const filteredCandidates = useMemo(() => {
     const excluded = new Set([sourceDocument?.id, ...liveLinkedIds].filter(Boolean) as number[])
     const q = search.trim().toLowerCase()
 
     const list = candidates.filter(c => {
       if (excluded.has(c.id)) return false
-      if (onlyPending) {
-        const payStat = c.balanceSummary?.isTrackable
-          ? c.balanceSummary.derivedPaymentStatus
-          : c.paymentStatus
-        if (payStat === 'PAID') return false
-        const bucket = normalizeDocBucket(c.normalizedDocumentType || c.documentType)
-        if (bucket === 'remito' && (c.linkedCount ?? 0) > 0) return false
-      }
+      const bucket = normalizeDocBucket(c.normalizedDocumentType || c.documentType)
+      if (typeFilter === 'orden_compra' && bucket !== 'orden_compra') return false
+      if (typeFilter === 'factura' && bucket !== 'factura' && bucket !== 'ticket_fiscal') return false
+      if (typeFilter === 'remito' && bucket !== 'remito') return false
+
       if (!q) return true
-      const text = [c.documentType, c.documentNumber, c.originalName, c.issuerName, c.recipientName]
+      const text = [c.documentType, c.documentNumber, c.purchaseOrderNumber, c.originalName, c.issuerName, c.recipientName]
         .filter(Boolean)
         .join(' ')
         .toLowerCase()
@@ -202,79 +191,36 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
     })
 
     return [...list].sort((a, b) => {
-      const aRemain = a.balanceSummary?.isTrackable ? a.balanceSummary.remainingBalance : 0
-      const bRemain = b.balanceSummary?.isTrackable ? b.balanceSummary.remainingBalance : 0
-      if (aRemain > 0 && bRemain === 0) return -1
-      if (bRemain > 0 && aRemain === 0) return 1
-      return 0
+      const pA = getCandidatePriority(sourceBucket, normalizeDocBucket(a.normalizedDocumentType || a.documentType))
+      const pB = getCandidatePriority(sourceBucket, normalizeDocBucket(b.normalizedDocumentType || b.documentType))
+      if (pA !== pB) return pA - pB
+      return (b.documentDate || '').localeCompare(a.documentDate || '')
     })
-  }, [candidates, sourceDocument?.id, liveLinkedIds, search, onlyPending])
+  }, [candidates, sourceDocument?.id, liveLinkedIds, search, typeFilter, sourceBucket])
 
-  const selectedIds = useMemo(() => Object.keys(selectedAmounts).map(Number), [selectedAmounts])
-
-  const totalImputed = useMemo(
-    () =>
-      selectedIds.reduce((sum, id) => {
-        const val = Number(selectedAmounts[id])
-        return sum + (Number.isFinite(val) && val > 0 ? val : 0)
-      }, 0),
-    [selectedIds, selectedAmounts]
-  )
-
-  const initialSourcePool = useMemo(() => {
-    if (liveImputation?.isPaymentSource) return liveImputation.unappliedAmount
-    return Number(sourceDocument?.totalAmount || 0)
-  }, [liveImputation, sourceDocument?.totalAmount])
-
-  const toggleCandidate = (candidate: LinkableDocumentCandidate) => {
-    setSelectedAmounts(prev => {
-      const next = { ...prev }
-      if (next[candidate.id] !== undefined) {
-        delete next[candidate.id]
-      } else {
-        const alreadyCheckedSum = Object.values(next).reduce((acc, v) => acc + (Number(v) || 0), 0)
-        const remainingPool = Math.max(0, initialSourcePool - alreadyCheckedSum)
-        const candRemain = candidate.balanceSummary?.isTrackable
-          ? candidate.balanceSummary.remainingBalance
-          : Number(candidate.totalAmount || 0)
-
-        let defaultAmt: number | '' = ''
-        if (isMonetaryContext) {
-          if (candRemain > 0 && MONETARY_SOURCE_TYPES.has(sourceBucket)) {
-            defaultAmt = remainingPool > 0 ? Math.min(remainingPool, candRemain) : candRemain
-          } else if (candRemain > 0) {
-            defaultAmt = candRemain
-          } else if (remainingPool > 0) {
-            defaultAmt = remainingPool
-          }
-        }
-        next[candidate.id] = defaultAmt !== '' && defaultAmt > 0 ? String(Math.round(defaultAmt * 100) / 100) : ''
-      }
-      return next
-    })
+  const toggleCandidate = (candidateId: number) => {
+    setSelectedIds(prev =>
+      prev.includes(candidateId) ? prev.filter(id => id !== candidateId) : [...prev, candidateId]
+    )
   }
 
   const handleConfirm = async () => {
     if (!sourceDocument || selectedIds.length === 0) return
     setSaving(true)
     try {
-      const entries = selectedIds.map(targetId => {
-        const rawAmt = selectedAmounts[targetId]
-        const parsedAmt = rawAmt !== '' && rawAmt !== undefined ? Number(rawAmt) : null
-        return {
-          sourceDocumentId: sourceDocument.id,
-          targetDocumentId: targetId,
-          linkType: linkType || undefined,
-          appliedAmount: parsedAmt !== null && Number.isFinite(parsedAmt) ? parsedAmt : null
-        }
-      })
+      const entries = selectedIds.map(targetId => ({
+        sourceDocumentId: sourceDocument.id,
+        targetDocumentId: targetId,
+        linkType: linkType || undefined,
+        appliedAmount: null
+      }))
 
       const res = await documentLinksApi.createBatchLinks(entries)
       if (res.createdCount > 0) {
         toast.success(
           res.createdCount === 1
-            ? 'Comprobante vinculado correctamente'
-            : `${res.createdCount} comprobantes vinculados correctamente`
+            ? 'Comprobante asociado correctamente'
+            : `${res.createdCount} comprobantes asociados correctamente`
         )
       }
       if (res.warnings?.length) {
@@ -286,7 +232,7 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
       onLinked()
       onClose()
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || err?.message || 'Error al vincular comprobantes')
+      toast.error(err?.response?.data?.message || err?.message || 'Error al asociar comprobantes')
     } finally {
       setSaving(false)
     }
@@ -300,36 +246,23 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
         <Icon icon='tabler:link-plus' fontSize={22} />
         <Box>
           <Typography variant='h6' sx={{ fontWeight: 700, lineHeight: 1.2 }}>
-            Vincular Comprobantes Manualmente
+            Asociar Comprobantes Manualmente
           </Typography>
           <Typography variant='caption' color='text.secondary'>
             Origen: {(sourceDocument.documentType || 'DOCUMENTO').replace(/_/g, ' ').toUpperCase()}{' '}
             {sourceDocument.documentNumber ? `N° ${sourceDocument.documentNumber}` : sourceDocument.originalName}
-            {sourceDocument.totalAmount ? ` · Total ${sourceDocument.currency || '$'} ${Number(sourceDocument.totalAmount).toLocaleString('es-AR')}` : ''}
+            {sourceDocument.documentDate ? ` · ${sourceDocument.documentDate}` : ''}
           </Typography>
         </Box>
       </DialogTitle>
 
       <DialogContent dividers>
         <Stack spacing={2}>
-          {liveImputation?.isPaymentSource && (
-            <Alert severity={liveImputation.unappliedAmount > 1 ? 'info' : 'success'} sx={{ py: 0.5 }}>
-              <Typography variant='body2'>
-                <strong>Total comprobante:</strong> {sourceDocument.currency || '$'}{' '}
-                {liveImputation.totalAmount.toLocaleString('es-AR', { minimumFractionDigits: 2 })} ·{' '}
-                <strong>Ya imputado:</strong> {sourceDocument.currency || '$'}{' '}
-                {liveImputation.imputedAmount.toLocaleString('es-AR', { minimumFractionDigits: 2 })} ·{' '}
-                <strong>Disponible para aplicar:</strong> {sourceDocument.currency || '$'}{' '}
-                {liveImputation.unappliedAmount.toLocaleString('es-AR', { minimumFractionDigits: 2 })}
-              </Typography>
-            </Alert>
-          )}
-
           <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', alignItems: 'center' }}>
             <TextField
               size='small'
-              sx={{ flex: 1, minWidth: 220 }}
-              placeholder='Buscar por N° comprobante, emisor, receptor o archivo...'
+              sx={{ flex: 1, minWidth: 200 }}
+              placeholder='Buscar por N° comprobante, N° OC, emisor, receptor...'
               value={search}
               onChange={e => setSearch(e.target.value)}
               InputProps={{
@@ -344,7 +277,22 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
             <TextField
               select
               size='small'
-              sx={{ minWidth: 260 }}
+              sx={{ minWidth: 185 }}
+              label='Filtrar tipo'
+              value={typeFilter}
+              onChange={e => setTypeFilter(e.target.value)}
+            >
+              {CANDIDATE_TYPE_FILTERS.map(opt => (
+                <MenuItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </MenuItem>
+              ))}
+            </TextField>
+
+            <TextField
+              select
+              size='small'
+              sx={{ minWidth: 235 }}
               label='Tipo de Relación'
               value={linkType}
               onChange={e => setLinkType(e.target.value)}
@@ -355,16 +303,6 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
                 </MenuItem>
               ))}
             </TextField>
-
-            <Button
-              size='small'
-              variant={onlyPending ? 'contained' : 'outlined'}
-              color='info'
-              onClick={() => setOnlyPending(prev => !prev)}
-              startIcon={<Icon icon='tabler:filter' fontSize={16} />}
-            >
-              {onlyPending ? 'Solo pendientes' : 'Incluyendo pagados'}
-            </Button>
 
             {effectiveClientId && (
               <Button
@@ -385,13 +323,12 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
             </Box>
           ) : filteredCandidates.length === 0 ? (
             <Alert severity='info'>
-              No se encontraron comprobantes disponibles para vincular con este filtro.
+              No se encontraron comprobantes disponibles para asociar con este filtro. Probá cambiar el filtro de tipo a &ldquo;Todos los tipos&rdquo; o buscar en toda la compañía.
             </Alert>
           ) : (
-            <Box sx={{ maxHeight: 340, overflowY: 'auto', border: 1, borderColor: 'divider', borderRadius: 1 }}>
+            <Box sx={{ maxHeight: 350, overflowY: 'auto', border: 1, borderColor: 'divider', borderRadius: 1 }}>
               {filteredCandidates.map((cand, idx) => {
-                const checked = selectedAmounts[cand.id] !== undefined
-                const remain = cand.balanceSummary?.isTrackable ? cand.balanceSummary.remainingBalance : null
+                const checked = selectedIds.includes(cand.id)
                 const candTypeLabel = (cand.normalizedDocumentType || cand.documentType || 'DOCUMENTO')
                   .replace(/_/g, ' ')
                   .toUpperCase()
@@ -400,93 +337,60 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
                   <React.Fragment key={cand.id}>
                     {idx > 0 && <Divider />}
                     <Box
+                      onClick={() => toggleCandidate(cand.id)}
                       sx={{
                         p: 1.5,
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: 1.5,
-                        bgcolor: checked ? 'action.selected' : 'transparent'
+                        gap: 1,
+                        cursor: 'pointer',
+                        bgcolor: checked ? 'action.selected' : 'transparent',
+                        '&:hover': { bgcolor: checked ? 'action.selected' : 'action.hover' }
                       }}
                     >
-                      <Box
-                        sx={{ display: 'flex', alignItems: 'center', gap: 1, flex: 1, minWidth: 0, cursor: 'pointer' }}
-                        onClick={() => toggleCandidate(cand)}
-                      >
-                        <Checkbox checked={checked} size='small' />
-                        <Box sx={{ minWidth: 0 }}>
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexWrap: 'wrap' }}>
-                            <Typography variant='body2' sx={{ fontWeight: 700 }} noWrap>
-                              {candTypeLabel} {cand.documentLetter ? `(${cand.documentLetter})` : ''}
-                            </Typography>
-                            {cand.documentNumber && (
-                              <Chip size='small' label={`N° ${cand.documentNumber}`} sx={{ height: 20 }} />
-                            )}
-                            {cand.documentDate && (
-                              <Typography variant='caption' color='text.secondary'>
-                                {cand.documentDate}
-                              </Typography>
-                            )}
-                            {cand.balanceSummary?.isTrackable && cand.balanceSummary.derivedPaymentStatus && (
-                              <StatusChip
-                                variantType='payment'
-                                status={cand.balanceSummary.derivedPaymentStatus}
-                                sx={{ height: 18, fontSize: '0.62rem' }}
-                              />
-                            )}
-                          </Box>
-                          <Typography variant='caption' color='text.secondary' display='block' noWrap>
-                            {cand.issuerName || '—'} → {cand.recipientName || '—'}
-                            {cand.totalAmount !== null && cand.totalAmount !== undefined
-                              ? ` · Total ${cand.currency || '$'} ${Number(cand.totalAmount).toLocaleString('es-AR', { minimumFractionDigits: 2 })}`
-                              : ''}
-                            {remain !== null
-                              ? ` · Saldo pend.: $${remain.toLocaleString('es-AR', { minimumFractionDigits: 2 })}`
-                              : ''}
+                      <Checkbox checked={checked} size='small' />
+                      <Box sx={{ minWidth: 0, flex: 1 }}>
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexWrap: 'wrap' }}>
+                          <Typography variant='body2' sx={{ fontWeight: 700 }} noWrap>
+                            {candTypeLabel} {cand.documentLetter ? `(${cand.documentLetter})` : ''}
                           </Typography>
+                          {cand.documentNumber && (
+                            <Chip size='small' label={`N° ${cand.documentNumber}`} sx={{ height: 20 }} />
+                          )}
+                          {cand.purchaseOrderNumber && (
+                            <Chip size='small' variant='outlined' label={`Ref OC: ${cand.purchaseOrderNumber}`} sx={{ height: 20 }} />
+                          )}
+                          {cand.fiscalDirection === 'EMITTED' && (
+                            <Chip size='small' color='info' variant='outlined' label='Emitido' sx={{ height: 20 }} />
+                          )}
+                          {cand.fiscalDirection === 'RECEIVED' && (
+                            <Chip size='small' color='warning' variant='outlined' label='Recibido' sx={{ height: 20 }} />
+                          )}
+                          {cand.documentDate && (
+                            <Typography variant='caption' color='text.secondary'>
+                              {cand.documentDate}
+                            </Typography>
+                          )}
                         </Box>
+                        <Typography variant='caption' color='text.secondary' display='block' noWrap>
+                          {cand.issuerName || '—'} → {cand.recipientName || '—'}
+                          {cand.originalName ? ` · ${cand.originalName}` : ''}
+                        </Typography>
                       </Box>
-
-                      {checked && isMonetaryContext && (
-                        <TextField
-                          size='small'
-                          type='number'
-                          label='Monto imputado'
-                          value={selectedAmounts[cand.id]}
-                          onChange={e =>
-                            setSelectedAmounts(prev => ({
-                              ...prev,
-                              [cand.id]: e.target.value
-                            }))
-                          }
-                          sx={{ width: 155 }}
-                          inputProps={{ step: '0.01', min: '0' }}
-                        />
-                      )}
                     </Box>
                   </React.Fragment>
                 )
               })}
             </Box>
           )}
-
-          {selectedIds.length > 0 &&
-            MONETARY_SOURCE_TYPES.has(sourceBucket) &&
-            initialSourcePool > 0 &&
-            totalImputed > initialSourcePool + 1 && (
-              <Alert severity='warning'>
-                La suma imputada (${totalImputed.toLocaleString('es-AR', { minimumFractionDigits: 2 })}) supera el disponible de este comprobante ($
-                {initialSourcePool.toLocaleString('es-AR', { minimumFractionDigits: 2 })}). Podés continuar si corresponde a intereses o ajustes.
-              </Alert>
-            )}
         </Stack>
       </DialogContent>
 
       <DialogActions sx={{ px: 3, py: 2, justifyContent: 'space-between' }}>
         <Typography variant='caption' color='text.secondary'>
           {selectedIds.length > 0
-            ? `${selectedIds.length} seleccionado(s)${totalImputed > 0 ? ` · Total imputado: $${totalImputed.toLocaleString('es-AR', { minimumFractionDigits: 2 })}` : ''}`
-            : 'Seleccioná uno o más comprobantes'}
+            ? `${selectedIds.length} comprobante(s) seleccionado(s)`
+            : 'Seleccioná uno o más comprobantes para asociar'}
         </Typography>
         <Box sx={{ display: 'flex', gap: 1 }}>
           <Button variant='outlined' color='secondary' onClick={onClose} disabled={saving}>
@@ -498,7 +402,7 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
             disabled={saving || selectedIds.length === 0}
             startIcon={saving ? <CircularProgress size={16} color='inherit' /> : <Icon icon='tabler:check' />}
           >
-            {saving ? 'Vinculando...' : `Vincular (${selectedIds.length})`}
+            {saving ? 'Asociando...' : `Asociar (${selectedIds.length})`}
           </Button>
         </Box>
       </DialogActions>

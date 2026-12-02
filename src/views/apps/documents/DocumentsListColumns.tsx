@@ -8,6 +8,7 @@ import { GridColDef } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
 import { DocumentItem } from 'src/store/apps/documents'
 import StatusChip from 'src/components/common/StatusChip'
+import DocumentLinkedChips from 'src/components/documents/DocumentLinkedChips'
 import DocumentActionsCell, { DocumentActionHandlers, DocumentErpExportOptions } from './DocumentActionsCell'
 
 const formatDocTypeUpper = (type?: string | null) => {
@@ -146,6 +147,24 @@ export const buildDocumentsColumns = (
           </Tooltip>
         )
       }
+    },
+    {
+      field: 'linkedSummary',
+      headerName: 'Asociado',
+      width: 90,
+      minWidth: 85,
+      align: 'center',
+      headerAlign: 'center',
+      sortable: false,
+      renderCell: ({ row }: { row: DocumentItem }) => (
+        <DocumentLinkedChips
+          documentType={row.documentType}
+          purchaseOrderNumber={row.purchaseOrderNumber}
+          linkedSummary={row.linkedSummary}
+          linkedCount={row.linkedCount}
+          onClick={() => handlers.onViewLinks?.(row)}
+        />
+      )
     },
     {
       field: 'issuerName',
@@ -398,8 +417,8 @@ export const buildDocumentsColumns = (
     {
       field: 'actions',
       headerName: 'Acciones',
-      flex: 0.1,
-      minWidth: erpExport.enabled ? 150 : 115,
+      flex: 0.12,
+      minWidth: erpExport.enabled ? 180 : 145,
       sortable: false,
       renderCell: ({ row }: { row: DocumentItem }) => (
         <DocumentActionsCell row={row} handlers={handlers} erpExport={erpExport} />
