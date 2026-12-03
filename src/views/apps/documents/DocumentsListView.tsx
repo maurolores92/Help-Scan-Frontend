@@ -93,7 +93,7 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
   const erpFlow = useErpExportFlow()
   const { canExport, erpLabel, startExport } = erpFlow
   const [previewInitialTab, setPreviewInitialTab] = useState<'pdf' | 'extracted' | 'links' | 'ocr'>('pdf')
-  const isPurchasesView = view?.key === 'purchases'
+  const showConciliation = view?.key !== 'unclassified'
 
   const columns = useMemo(
     () =>
@@ -112,9 +112,9 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
           onExportToErp: startExport
         },
         { enabled: canExport, erpLabel },
-        { showPurchaseCircuitColumn: isPurchasesView }
+        { showPurchaseCircuitColumn: showConciliation }
       ),
-    [canExport, erpLabel, isPurchasesView, setDocToDelete, setPreviewDoc, setValidatingDoc, startExport]
+    [canExport, erpLabel, showConciliation, setDocToDelete, setPreviewDoc, setValidatingDoc, startExport]
   )
 
   return (
@@ -148,7 +148,7 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
             setSelectedRowIds([])
           }}
           facets={facets}
-          showPurchaseCircuitFilter={isPurchasesView}
+          showPurchaseCircuitFilter={showConciliation}
           circuitSummary={circuitSummary}
           circuitStatus={circuitStatus}
           onCircuitStatusChange={val => {

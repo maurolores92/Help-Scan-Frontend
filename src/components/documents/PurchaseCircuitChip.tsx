@@ -88,7 +88,7 @@ export const PurchaseCircuitChip: React.FC<PurchaseCircuitChipProps> = ({ circui
           color='success'
           variant='outlined'
           icon={<Icon icon='tabler:circle-check' fontSize={13} />}
-          label='Completo'
+          label='Completa'
           onClick={handleClick}
           sx={{
             height: 22,

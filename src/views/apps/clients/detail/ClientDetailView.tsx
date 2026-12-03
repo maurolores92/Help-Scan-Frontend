@@ -80,7 +80,7 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
         id: clientId,
         documentType: activeType,
         role: roleFilter,
-        circuitStatus: role === 'supplier' ? circuitStatus : undefined,
+        circuitStatus,
         search: debouncedSearch,
         page: page + 1,
         limit: pageSize

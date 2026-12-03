@@ -172,7 +172,7 @@ export const buildDocumentsColumns = (
       ? [
           {
             field: 'purchaseCircuit',
-            headerName: 'Circuito',
+            headerName: 'Conciliación',
             width: 126,
             minWidth: 118,
             align: 'center' as const,

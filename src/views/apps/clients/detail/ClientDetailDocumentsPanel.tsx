@@ -19,9 +19,9 @@ import PurchaseCircuitChip from 'src/components/documents/PurchaseCircuitChip'
 import { ClientDocumentItem, ClientDocumentRole, ClientDocumentsSummary } from 'src/types/apps/clientTypes'
 import { CounterpartyRole } from '../counterpartyRoles'
 
-const SUPPLIER_CIRCUIT_TAB = {
+const CONCILIATION_COMPLETE_TAB = {
   code: 'circuito_completo',
-  label: 'Circuito Completo',
+  label: 'Conciliación Completa',
   icon: 'tabler:circle-check'
 }
 
@@ -97,9 +97,7 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
 }) => {
   const isSupplier = role === 'supplier'
   const byType = summary?.byType || {}
-  const tabsToRender = isSupplier
-    ? [DOCUMENT_TYPE_TABS[0], SUPPLIER_CIRCUIT_TAB, ...DOCUMENT_TYPE_TABS.slice(1)]
-    : DOCUMENT_TYPE_TABS
+  const tabsToRender = [DOCUMENT_TYPE_TABS[0], CONCILIATION_COMPLETE_TAB, ...DOCUMENT_TYPE_TABS.slice(1)]
 
   const columns: GridColDef[] = [
     {
@@ -199,25 +197,21 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
         />
       )
     },
-    ...(isSupplier
-      ? [
-          {
-            field: 'purchaseCircuit',
-            headerName: 'Circuito',
-            width: 126,
-            minWidth: 118,
-            align: 'center' as const,
-            headerAlign: 'center' as const,
-            sortable: false,
-            renderCell: ({ row }: { row: ClientDocumentItem }) => (
-              <PurchaseCircuitChip
-                circuit={row.purchaseCircuit}
-                onClick={() => (onViewLinks ? onViewLinks(row) : onPreviewPdf(row))}
-              />
-            )
-          }
-        ]
-      : []),
+    {
+      field: 'purchaseCircuit',
+      headerName: 'Conciliación',
+      width: 126,
+      minWidth: 118,
+      align: 'center' as const,
+      headerAlign: 'center' as const,
+      sortable: false,
+      renderCell: ({ row }: { row: ClientDocumentItem }) => (
+        <PurchaseCircuitChip
+          circuit={row.purchaseCircuit}
+          onClick={() => (onViewLinks ? onViewLinks(row) : onPreviewPdf(row))}
+        />
+      )
+    },
     {
       field: 'actions',
       headerName: 'Acciones',
@@ -254,19 +248,15 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
   return (
     <Card>
       <CardHeader
-        title={isSupplier ? 'Comprobantes y Circuito del Proveedor' : 'Comprobantes y Documentos del Cliente'}
-        subheader={
-          isSupplier
-            ? 'Seguimiento de Órdenes de Compra, Remitos y Facturas del proveedor (circuito 3-vías y documentos asociados)'
-            : 'Visualización segmentada por tipo de documento y rol (emitidos por el cliente o dirigidos al cliente)'
-        }
+        title={isSupplier ? 'Comprobantes y Conciliación del Proveedor' : 'Comprobantes y Conciliación del Cliente'}
+        subheader='Seguimiento de Órdenes de Compra, Remitos y Facturas (conciliación 3-vías y documentos asociados)'
       />
 
       <Box sx={{ borderBottom: 1, borderColor: 'divider', px: 2 }}>
         <Tabs value={activeType} onChange={(_e, val) => onTypeChange(val)} variant='scrollable' scrollButtons='auto'>
           {tabsToRender.map(tab => {
             const count = tab.code === 'all' ? summary?.total ?? 0 : byType[tab.code] ?? 0
-            const alwaysVisible = tab.code === 'all' || (isSupplier && tab.code === 'circuito_completo')
+            const alwaysVisible = tab.code === 'all' || tab.code === 'circuito_completo'
             if (!alwaysVisible && count === 0 && activeType !== tab.code) {
               return null
             }
@@ -327,21 +317,21 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
           <MenuItem value='linked'>Asociado ({summary?.byRole?.linked ?? 0})</MenuItem>
         </TextField>
 
-        {isSupplier && onCircuitStatusChange && (
+        {onCircuitStatusChange && (
           <TextField
             select
             size='small'
-            sx={{ minWidth: 215 }}
-            label='Estado Circuito (OC/Rem/FC)'
+            sx={{ minWidth: 230 }}
+            label='Estado Conciliación (OC/Rem/FC)'
             value={circuitStatus}
             onChange={e => onCircuitStatusChange(e.target.value as any)}
           >
             <MenuItem value='all'>Todos</MenuItem>
             <MenuItem value='COMPLETE'>
-              Circuito Completo ({summary?.circuitSummary?.complete ?? 0})
+              Conciliación Completa ({summary?.circuitSummary?.complete ?? 0})
             </MenuItem>
             <MenuItem value='INCOMPLETE'>
-              Incompletos / Pendientes ({summary?.circuitSummary?.incomplete ?? 0})
+              Conciliación Incompleta ({summary?.circuitSummary?.incomplete ?? 0})
             </MenuItem>
           </TextField>
         )}

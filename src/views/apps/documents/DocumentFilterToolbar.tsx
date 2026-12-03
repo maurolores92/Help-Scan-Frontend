@@ -178,7 +178,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
                   }}
                   startIcon={<Icon icon='tabler:circle-check' fontSize={16} />}
                 >
-                  Circuito Completo ({circuitSummary?.complete ?? 0})
+                  Conciliación Completa ({circuitSummary?.complete ?? 0})
                 </Button>
 
                 <Button
@@ -194,7 +194,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
                   }}
                   startIcon={<Icon icon='tabler:clock-exclamation' fontSize={16} />}
                 >
-                  Circuito Incompleto ({circuitSummary?.incomplete ?? 0})
+                  Conciliación Incompleta ({circuitSummary?.incomplete ?? 0})
                 </Button>
               </>
             )}
