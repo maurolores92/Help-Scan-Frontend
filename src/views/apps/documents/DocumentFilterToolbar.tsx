@@ -165,40 +165,6 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
               Todos ({totalCount})
             </Button>
 
-            {showPurchaseCircuitFilter && (
-              <>
-                <Button
-                  size='small'
-                  variant={documentType === 'circuito_completo' ? 'contained' : 'outlined'}
-                  color='success'
-                  onClick={() => {
-                    const nextSelected = documentType !== 'circuito_completo'
-                    onDocumentTypeChange(nextSelected ? 'circuito_completo' : '')
-                    onCircuitStatusChange?.('')
-                  }}
-                  startIcon={<Icon icon='tabler:circle-check' fontSize={16} />}
-                >
-                  Conciliación Completa ({circuitSummary?.complete ?? 0})
-                </Button>
-
-                <Button
-                  size='small'
-                  variant={circuitStatus === 'INCOMPLETE' ? 'contained' : 'outlined'}
-                  color='warning'
-                  onClick={() => {
-                    const nextIncomplete = circuitStatus !== 'INCOMPLETE'
-                    if (documentType === 'circuito_completo') {
-                      onDocumentTypeChange('')
-                    }
-                    onCircuitStatusChange?.(nextIncomplete ? 'INCOMPLETE' : '')
-                  }}
-                  startIcon={<Icon icon='tabler:clock-exclamation' fontSize={16} />}
-                >
-                  Conciliación Incompleta ({circuitSummary?.incomplete ?? 0})
-                </Button>
-              </>
-            )}
-
             {availableTypes.map(facet => {
               const isSelected = documentType?.toLowerCase() === facet.value.toLowerCase()
               const icon = TYPE_ICONS[facet.value.toLowerCase()] || 'tabler:file-text'
@@ -209,13 +175,32 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
                   size='small'
                   variant={isSelected ? 'contained' : 'outlined'}
                   color={isSelected ? 'primary' : 'secondary'}
-                  onClick={() => onDocumentTypeChange(isSelected ? '' : facet.value)}
+                  onClick={() => {
+                    onCircuitStatusChange?.('')
+                    onDocumentTypeChange(isSelected ? '' : facet.value)
+                  }}
                   startIcon={<Icon icon={icon} fontSize={16} />}
                 >
                   {formatDocumentTypeLabel(facet.value)} ({facet.count})
                 </Button>
               )
             })}
+
+            {showPurchaseCircuitFilter && (
+              <Button
+                size='small'
+                variant={documentType === 'circuito_completo' ? 'contained' : 'outlined'}
+                color='success'
+                onClick={() => {
+                  const nextSelected = documentType !== 'circuito_completo'
+                  onDocumentTypeChange(nextSelected ? 'circuito_completo' : '')
+                  onCircuitStatusChange?.('')
+                }}
+                startIcon={<Icon icon='tabler:circle-check' fontSize={16} />}
+              >
+                Conciliación Completa ({circuitSummary?.complete ?? 0})
+              </Button>
+            )}
           </Box>
         </Box>
       )}

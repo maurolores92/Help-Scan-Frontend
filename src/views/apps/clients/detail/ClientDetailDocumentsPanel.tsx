@@ -14,8 +14,7 @@ import Typography from '@mui/material/Typography'
 import { DataGrid, GridColDef } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
 import StatusChip from 'src/components/common/StatusChip'
-import DocumentLinkedChips from 'src/components/documents/DocumentLinkedChips'
-import PurchaseCircuitChip from 'src/components/documents/PurchaseCircuitChip'
+import DocumentConciliationCell from 'src/components/documents/DocumentConciliationCell'
 import { ClientDocumentItem, ClientDocumentRole, ClientDocumentsSummary } from 'src/types/apps/clientTypes'
 import { CounterpartyRole } from '../counterpartyRoles'
 
@@ -97,7 +96,7 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
 }) => {
   const isSupplier = role === 'supplier'
   const byType = summary?.byType || {}
-  const tabsToRender = [DOCUMENT_TYPE_TABS[0], CONCILIATION_COMPLETE_TAB, ...DOCUMENT_TYPE_TABS.slice(1)]
+  const tabsToRender = [...DOCUMENT_TYPE_TABS, CONCILIATION_COMPLETE_TAB]
 
   const columns: GridColDef[] = [
     {
@@ -180,34 +179,21 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
       renderCell: ({ row }: { row: ClientDocumentItem }) => <StatusChip status={row.status} />
     },
     {
-      field: 'linkedSummary',
-      headerName: 'Asociado',
-      width: 90,
-      minWidth: 85,
-      align: 'center',
-      headerAlign: 'center',
-      sortable: false,
-      renderCell: ({ row }: { row: ClientDocumentItem }) => (
-        <DocumentLinkedChips
-          documentType={row.normalizedDocumentType || row.documentType}
-          purchaseOrderNumber={row.purchaseOrderNumber}
-          linkedSummary={row.linkedSummary}
-          linkedCount={row.linkedCount}
-          onClick={() => (onViewLinks ? onViewLinks(row) : onPreviewPdf(row))}
-        />
-      )
-    },
-    {
       field: 'purchaseCircuit',
       headerName: 'Conciliación',
-      width: 126,
-      minWidth: 118,
+      width: 152,
+      minWidth: 140,
       align: 'center' as const,
       headerAlign: 'center' as const,
       sortable: false,
       renderCell: ({ row }: { row: ClientDocumentItem }) => (
-        <PurchaseCircuitChip
-          circuit={row.purchaseCircuit}
+        <DocumentConciliationCell
+          documentType={row.normalizedDocumentType || row.documentType}
+          purchaseOrderNumber={row.purchaseOrderNumber}
+          linkedSummary={row.linkedSummary}
+          linkedCount={row.linkedCount}
+          purchaseCircuit={row.purchaseCircuit}
+          showCircuitStatus
           onClick={() => (onViewLinks ? onViewLinks(row) : onPreviewPdf(row))}
         />
       )
@@ -316,25 +302,6 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
           <MenuItem value='issuer'>Emisor ({summary?.byRole?.issuer ?? 0})</MenuItem>
           <MenuItem value='linked'>Asociado ({summary?.byRole?.linked ?? 0})</MenuItem>
         </TextField>
-
-        {onCircuitStatusChange && (
-          <TextField
-            select
-            size='small'
-            sx={{ minWidth: 230 }}
-            label='Estado Conciliación (OC/Rem/FC)'
-            value={circuitStatus}
-            onChange={e => onCircuitStatusChange(e.target.value as any)}
-          >
-            <MenuItem value='all'>Todos</MenuItem>
-            <MenuItem value='COMPLETE'>
-              Conciliación Completa ({summary?.circuitSummary?.complete ?? 0})
-            </MenuItem>
-            <MenuItem value='INCOMPLETE'>
-              Conciliación Incompleta ({summary?.circuitSummary?.incomplete ?? 0})
-            </MenuItem>
-          </TextField>
-        )}
       </Box>
 
       <DataGrid
