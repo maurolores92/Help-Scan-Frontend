@@ -111,25 +111,28 @@ export const useDocumentsManager = (
     dispatch(fetchDocumentUploaders())
   }, [dispatch])
 
+  const isCompleteConciliationView =
+    circuitStatus === 'COMPLETE' || documentType === 'circuito_completo'
+
   const loadData = useCallback(() => {
     const queryParams = {
       page: page + 1,
       limit: pageSize,
       search: debouncedSearch,
-      documentType,
+      documentType: isCompleteConciliationView ? undefined : documentType,
       purchaseOrderNumber,
       dateFrom,
       dateTo,
       status,
       fiscalDirection: circuitScope ? undefined : ((fiscalDirection as any) || undefined),
       circuitScope,
-      circuitStatus: circuitStatus || undefined,
+      circuitStatus: isCompleteConciliationView ? undefined : circuitStatus || undefined,
       source,
       userId: userIdFilter || undefined,
       clientId: clientIdFilter
     }
 
-    if (circuitStatus === 'COMPLETE') {
+    if (isCompleteConciliationView) {
       dispatch(fetchCompleteConciliations(queryParams))
     } else {
       dispatch(fetchDocuments(queryParams))
@@ -142,6 +145,7 @@ export const useDocumentsManager = (
     pageSize,
     debouncedSearch,
     documentType,
+    isCompleteConciliationView,
     purchaseOrderNumber,
     dateFrom,
     dateTo,

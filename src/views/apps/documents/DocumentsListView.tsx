@@ -98,6 +98,8 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
   const { canExport, erpLabel, startExport } = erpFlow
   const [previewInitialTab, setPreviewInitialTab] = useState<'pdf' | 'extracted' | 'links' | 'ocr'>('pdf')
   const showConciliation = view?.key !== 'unclassified'
+  const isCompleteConciliationView =
+    circuitStatus === 'COMPLETE' || documentType === 'circuito_completo'
 
   const columns = useMemo(
     () =>
@@ -222,7 +224,7 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
         )}
 
         {/* Barra de acción cuando hay documentos seleccionados */}
-        {circuitStatus !== 'COMPLETE' && selectedRowIds.length > 0 && (
+        {!isCompleteConciliationView && selectedRowIds.length > 0 && (
           <Box
             sx={{
               mx: 4,
@@ -278,7 +280,7 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
           </Box>
         )}
 
-        {circuitStatus === 'COMPLETE' ? (
+        {isCompleteConciliationView ? (
           <ConciliatedCircuitsTable
             groups={conciliations}
             total={conciliationsTotal}
