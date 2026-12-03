@@ -15,6 +15,8 @@ import { DataGrid, GridColDef } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
 import StatusChip from 'src/components/common/StatusChip'
 import DocumentConciliationCell from 'src/components/documents/DocumentConciliationCell'
+import ConciliatedCircuitsTable from 'src/components/documents/ConciliatedCircuitsTable'
+import { ConciliationGroupItem, DocumentItem } from 'src/store/apps/documents'
 import { ClientDocumentItem, ClientDocumentRole, ClientDocumentsSummary } from 'src/types/apps/clientTypes'
 import { CounterpartyRole } from '../counterpartyRoles'
 
@@ -57,6 +59,9 @@ interface ClientDetailDocumentsPanelProps {
   total: number
   summary: ClientDocumentsSummary | null
   loading: boolean
+  conciliations?: ConciliationGroupItem[]
+  conciliationsTotal?: number
+  loadingConciliations?: boolean
   activeType: string
   roleFilter: 'all' | 'issuer' | 'recipient' | 'linked'
   circuitStatus?: 'all' | 'COMPLETE' | 'INCOMPLETE'
@@ -68,9 +73,9 @@ interface ClientDetailDocumentsPanelProps {
   onCircuitStatusChange?: (nextStatus: 'all' | 'COMPLETE' | 'INCOMPLETE') => void
   onSearchChange: (val: string) => void
   onPageChange: (nextPage: number, nextPageSize: number) => void
-  onPreviewPdf: (doc: ClientDocumentItem) => void
-  onViewLinks?: (doc: ClientDocumentItem) => void
-  onOpenValidation: (doc: ClientDocumentItem) => void
+  onPreviewPdf: (doc: ClientDocumentItem | DocumentItem) => void
+  onViewLinks?: (doc: ClientDocumentItem | DocumentItem) => void
+  onOpenValidation: (doc: ClientDocumentItem | DocumentItem) => void
 }
 
 export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProps> = ({
@@ -79,6 +84,9 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
   total,
   summary,
   loading,
+  conciliations = [],
+  conciliationsTotal = 0,
+  loadingConciliations = false,
   activeType,
   roleFilter,
   circuitStatus = 'all',
@@ -289,35 +297,52 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
           }}
         />
 
-        <TextField
-          select
-          size='small'
-          sx={{ minWidth: 210 }}
-          label={isSupplier ? 'Rol del Proveedor' : 'Rol del Cliente'}
-          value={roleFilter}
-          onChange={e => onRoleChange(e.target.value as any)}
-        >
-          <MenuItem value='all'>Todos ({summary?.byRole?.all ?? 0})</MenuItem>
-          <MenuItem value='recipient'>Destinatario ({summary?.byRole?.recipient ?? 0})</MenuItem>
-          <MenuItem value='issuer'>Emisor ({summary?.byRole?.issuer ?? 0})</MenuItem>
-          <MenuItem value='linked'>Asociado ({summary?.byRole?.linked ?? 0})</MenuItem>
-        </TextField>
+        {activeType !== 'circuito_completo' && (
+          <TextField
+            select
+            size='small'
+            sx={{ minWidth: 210 }}
+            label={isSupplier ? 'Rol del Proveedor' : 'Rol del Cliente'}
+            value={roleFilter}
+            onChange={e => onRoleChange(e.target.value as any)}
+          >
+            <MenuItem value='all'>Todos ({summary?.byRole?.all ?? 0})</MenuItem>
+            <MenuItem value='recipient'>Destinatario ({summary?.byRole?.recipient ?? 0})</MenuItem>
+            <MenuItem value='issuer'>Emisor ({summary?.byRole?.issuer ?? 0})</MenuItem>
+            <MenuItem value='linked'>Asociado ({summary?.byRole?.linked ?? 0})</MenuItem>
+          </TextField>
+        )}
       </Box>
 
-      <DataGrid
-        autoHeight
-        rowHeight={56}
-        columnHeaderHeight={44}
-        rows={documents}
-        rowCount={total}
-        columns={columns}
-        loading={loading}
-        paginationMode='server'
-        paginationModel={{ page, pageSize }}
-        onPaginationModelChange={model => onPageChange(model.page, model.pageSize)}
-        pageSizeOptions={[10, 15, 25, 50]}
-        disableRowSelectionOnClick
-      />
+      {activeType === 'circuito_completo' ? (
+        <ConciliatedCircuitsTable
+          groups={conciliations}
+          total={conciliationsTotal}
+          loading={loadingConciliations}
+          page={page}
+          pageSize={pageSize}
+          rowsPerPageOptions={[10, 15, 25, 50]}
+          onPageChange={onPageChange}
+          onPreviewDoc={doc => onPreviewPdf(doc)}
+          onViewLinks={onViewLinks ? doc => onViewLinks(doc) : undefined}
+          onValidateDoc={doc => onOpenValidation(doc)}
+        />
+      ) : (
+        <DataGrid
+          autoHeight
+          rowHeight={56}
+          columnHeaderHeight={44}
+          rows={documents}
+          rowCount={total}
+          columns={columns}
+          loading={loading}
+          paginationMode='server'
+          paginationModel={{ page, pageSize }}
+          onPaginationModelChange={model => onPageChange(model.page, model.pageSize)}
+          pageSizeOptions={[10, 15, 25, 50]}
+          disableRowSelectionOnClick
+        />
+      )}
     </Card>
   )
 }

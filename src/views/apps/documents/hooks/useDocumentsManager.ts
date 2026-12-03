@@ -11,6 +11,7 @@ import {
   DocumentFiscalDirection,
   DocumentItem,
   exportFilteredDocuments,
+  fetchCompleteConciliations,
   fetchDocumentById,
   fetchDocumentFacets,
   fetchDocuments,
@@ -35,6 +36,9 @@ export const useDocumentsManager = (
   const dispatch = useDispatch<AppDispatch>()
   const {
     data,
+    conciliations,
+    conciliationsTotal,
+    conciliationsLoading,
     facets,
     statusFacets,
     departmentFacets,
@@ -108,24 +112,28 @@ export const useDocumentsManager = (
   }, [dispatch])
 
   const loadData = useCallback(() => {
-    dispatch(
-      fetchDocuments({
-        page: page + 1,
-        limit: pageSize,
-        search: debouncedSearch,
-        documentType,
-        purchaseOrderNumber,
-        dateFrom,
-        dateTo,
-        status,
-        fiscalDirection: circuitScope ? undefined : ((fiscalDirection as any) || undefined),
-        circuitScope,
-        circuitStatus: circuitStatus || undefined,
-        source,
-        userId: userIdFilter || undefined,
-        clientId: clientIdFilter
-      })
-    )
+    const queryParams = {
+      page: page + 1,
+      limit: pageSize,
+      search: debouncedSearch,
+      documentType,
+      purchaseOrderNumber,
+      dateFrom,
+      dateTo,
+      status,
+      fiscalDirection: circuitScope ? undefined : ((fiscalDirection as any) || undefined),
+      circuitScope,
+      circuitStatus: circuitStatus || undefined,
+      source,
+      userId: userIdFilter || undefined,
+      clientId: clientIdFilter
+    }
+
+    if (circuitStatus === 'COMPLETE') {
+      dispatch(fetchCompleteConciliations(queryParams))
+    } else {
+      dispatch(fetchDocuments(queryParams))
+    }
     dispatch(fetchDocumentFacets(circuitScope ? { circuitScope } : undefined))
     dispatch(fetchMyCompanyQuota())
   }, [
@@ -469,6 +477,9 @@ export const useDocumentsManager = (
     uploaders,
     total,
     loading,
+    conciliations,
+    conciliationsTotal,
+    conciliationsLoading,
     uploading,
     syncingFtp,
     validating,

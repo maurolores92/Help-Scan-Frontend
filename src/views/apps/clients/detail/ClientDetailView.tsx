@@ -10,6 +10,7 @@ import { AbilityContext } from 'src/layouts/components/acl/Can'
 import { AppDispatch, RootState } from 'src/store'
 import { clearSelectedClient, fetchClientDocuments, syncClientDocuments, updateClient } from 'src/store/apps/clients'
 import {
+  ConciliationGroupItem,
   DocumentItem,
   fetchDocumentById,
   rejectDocument,
@@ -17,6 +18,7 @@ import {
   validateDocument,
   ValidateDocumentPayload
 } from 'src/store/apps/documents'
+import apiConnector from 'src/services/api.service'
 import { ClientDocumentItem, ClientFormPayload } from 'src/types/apps/clientTypes'
 import PdfViewerModal from 'src/components/documents/PdfViewerModal'
 import DocumentValidationModal from 'src/components/documents/DocumentValidationModal'
@@ -55,6 +57,9 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
   const [previewDoc, setPreviewDoc] = useState<DocumentItem | null>(null)
   const [previewInitialTab, setPreviewInitialTab] = useState<'pdf' | 'extracted' | 'links' | 'ocr'>('pdf')
   const [validatingDoc, setValidatingDoc] = useState<DocumentItem | null>(null)
+  const [clientConciliations, setClientConciliations] = useState<ConciliationGroupItem[]>([])
+  const [clientConciliationsTotal, setClientConciliationsTotal] = useState(0)
+  const [loadingClientConciliations, setLoadingClientConciliations] = useState(false)
 
   const canUpdate = ability.can('update', 'clients')
 
@@ -86,6 +91,26 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
         limit: pageSize
       })
     )
+    if (activeType === 'circuito_completo') {
+      setLoadingClientConciliations(true)
+      apiConnector
+        .get<{ data: ConciliationGroupItem[]; meta: { totalItems: number } }>(`/clients/${clientId}/conciliations`, {
+          search: debouncedSearch || undefined,
+          page: page + 1,
+          limit: pageSize
+        })
+        .then(res => {
+          setClientConciliations(res?.data || [])
+          setClientConciliationsTotal(res?.meta?.totalItems || 0)
+        })
+        .catch(() => {
+          setClientConciliations([])
+          setClientConciliationsTotal(0)
+        })
+        .finally(() => {
+          setLoadingClientConciliations(false)
+        })
+    }
   }, [dispatch, clientId, role, activeType, roleFilter, circuitStatus, debouncedSearch, page, pageSize])
 
   useEffect(() => {
@@ -116,7 +141,7 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
     }
   }
 
-  const openFullDocument = async (row: ClientDocumentItem, mode: 'preview' | 'links' | 'validate') => {
+  const openFullDocument = async (row: { id: number }, mode: 'preview' | 'links' | 'validate') => {
     try {
       const fullDoc = await dispatch(fetchDocumentById(row.id)).unwrap()
       if (mode === 'preview') {
@@ -210,6 +235,9 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
         total={clientDocumentsTotal}
         summary={clientDocumentsSummary}
         loading={loadingClientDocuments}
+        conciliations={clientConciliations}
+        conciliationsTotal={clientConciliationsTotal}
+        loadingConciliations={loadingClientConciliations}
         activeType={activeType}
         roleFilter={roleFilter}
         circuitStatus={circuitStatus}

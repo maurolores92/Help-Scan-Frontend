@@ -343,6 +343,51 @@ export interface DocumentItem {
   updatedAt: string
 }
 
+export interface ConciliationLegDocRef {
+  id: number
+  documentType?: string | null
+  documentLetter?: string | null
+  documentNumber: string | null
+  documentDate: string | null
+  totalAmount?: number | null
+  currency?: string | null
+}
+
+export interface ConciliationSourceInfo {
+  source: string
+  uploaderLabel: string | null
+  ftpDeviceName: string | null
+}
+
+export interface ConciliationGroupItem {
+  circuitKey: string
+  primaryDocumentId: number
+  conciliationDate: string | null
+  issuerName: string | null
+  issuerTaxId: string | null
+  recipientName: string | null
+  recipientTaxId: string | null
+  fiscalDirection: string | null
+  currency: string
+  totalInvoicedAmount: number | null
+  documentsCount: number
+  extraDocsCount: number
+  validatedCount: number
+  totalCount: number
+  allValidated: boolean
+  latestValidatedAt: string | null
+  warningsCount: number
+  hasDuplicateWarning: boolean
+  sources: ConciliationSourceInfo[]
+  legs: {
+    orders: ConciliationLegDocRef[]
+    deliveries: ConciliationLegDocRef[]
+    invoices: ConciliationLegDocRef[]
+    extras: ConciliationLegDocRef[]
+  }
+  documents: DocumentItem[]
+}
+
 export interface DocumentTypeFacet {
   value: string
   count: number
@@ -456,6 +501,18 @@ export const fetchDocuments = createAsyncThunk(
       Object.entries(params).filter(([, v]) => v !== '' && v !== undefined && v !== null)
     )
     const response: any = await apiConnector.get('/documents', cleanParams)
+
+    return response
+  }
+)
+
+export const fetchCompleteConciliations = createAsyncThunk(
+  'documents/fetchCompleteConciliations',
+  async (params: FetchDocumentParams = {}) => {
+    const cleanParams = Object.fromEntries(
+      Object.entries(params).filter(([, v]) => v !== '' && v !== undefined && v !== null)
+    )
+    const response: any = await apiConnector.get('/documents/conciliations', cleanParams)
 
     return response
   }
@@ -625,6 +682,9 @@ export const appDocumentsSlice = createSlice({
   name: 'documents',
   initialState: {
     data: [] as DocumentItem[],
+    conciliations: [] as ConciliationGroupItem[],
+    conciliationsTotal: 0,
+    conciliationsLoading: false,
     facets: [] as DocumentTypeFacet[],
     statusFacets: [] as DocumentTypeFacet[],
     departmentFacets: [] as DocumentTypeFacet[],
@@ -683,6 +743,19 @@ export const appDocumentsSlice = createSlice({
       .addCase(fetchDocuments.rejected, (state, action) => {
         state.loading = false
         state.error = action.error.message || 'Error al cargar documentos'
+      })
+      .addCase(fetchCompleteConciliations.pending, state => {
+        state.conciliationsLoading = true
+        state.error = null
+      })
+      .addCase(fetchCompleteConciliations.fulfilled, (state, action: any) => {
+        state.conciliationsLoading = false
+        state.conciliations = action.payload?.data || []
+        state.conciliationsTotal = action.payload?.meta?.totalItems || 0
+      })
+      .addCase(fetchCompleteConciliations.rejected, (state, action) => {
+        state.conciliationsLoading = false
+        state.error = action.error.message || 'Error al cargar conciliaciones completas'
       })
       .addCase(fetchDocumentFacets.fulfilled, (state, action: any) => {
         state.facets = action.payload?.documentTypes || []

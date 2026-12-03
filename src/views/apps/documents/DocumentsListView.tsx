@@ -12,6 +12,7 @@ import ConfirmActionDialog from 'src/components/common/ConfirmActionDialog'
 import DocumentDropzone from 'src/components/documents/DocumentDropzone'
 import PdfViewerModal from 'src/components/documents/PdfViewerModal'
 import DocumentValidationModal from 'src/components/documents/DocumentValidationModal'
+import ConciliatedCircuitsTable from 'src/components/documents/ConciliatedCircuitsTable'
 import DocumentStatsHeader from './DocumentStatsHeader'
 import DocumentFilterToolbar from './DocumentFilterToolbar'
 import DocumentQuotaBanner from './DocumentQuotaBanner'
@@ -34,6 +35,9 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
     uploaders,
     total,
     loading,
+    conciliations,
+    conciliationsTotal,
+    conciliationsLoading,
     uploading,
     syncingFtp,
     validating,
@@ -218,7 +222,7 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
         )}
 
         {/* Barra de acción cuando hay documentos seleccionados */}
-        {selectedRowIds.length > 0 && (
+        {circuitStatus !== 'COMPLETE' && selectedRowIds.length > 0 && (
           <Box
             sx={{
               mx: 4,
@@ -274,34 +278,61 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
           </Box>
         )}
 
-        <DataGrid
-          autoHeight
-          rowHeight={54}
-          columnHeaderHeight={44}
-          rows={data}
-          rowCount={total}
-          columns={columns}
-          loading={loading}
-          paginationMode='server'
-          paginationModel={{ page, pageSize }}
-          onPaginationModelChange={model => {
-            setPage(model.page)
-            setPageSize(model.pageSize)
-            setSelectedRowIds([])
-          }}
-          pageSizeOptions={[10, 25, 50]}
-          checkboxSelection
-          rowSelectionModel={selectedRowIds}
-          onRowSelectionModelChange={newSelection => {
-            setSelectedRowIds(newSelection as number[])
-          }}
-          disableRowSelectionOnClick
-          sx={{
-            '& .MuiDataGrid-cell': {
-              py: 0.5
-            }
-          }}
-        />
+        {circuitStatus === 'COMPLETE' ? (
+          <ConciliatedCircuitsTable
+            groups={conciliations}
+            total={conciliationsTotal}
+            loading={conciliationsLoading}
+            page={page}
+            pageSize={pageSize}
+            rowsPerPageOptions={[10, 25, 50]}
+            onPageChange={(nextPage, nextPageSize) => {
+              setPage(nextPage)
+              setPageSize(nextPageSize)
+            }}
+            onPreviewDoc={doc => {
+              setPreviewInitialTab('pdf')
+              setPreviewDoc(doc)
+            }}
+            onViewLinks={doc => {
+              setPreviewInitialTab('links')
+              setPreviewDoc(doc)
+            }}
+            onValidateDoc={doc => setValidatingDoc(doc)}
+            onDeleteDoc={doc => setDocToDelete(doc)}
+            onExportToErp={startExport}
+            erpExport={{ enabled: canExport, erpLabel }}
+          />
+        ) : (
+          <DataGrid
+            autoHeight
+            rowHeight={54}
+            columnHeaderHeight={44}
+            rows={data}
+            rowCount={total}
+            columns={columns}
+            loading={loading}
+            paginationMode='server'
+            paginationModel={{ page, pageSize }}
+            onPaginationModelChange={model => {
+              setPage(model.page)
+              setPageSize(model.pageSize)
+              setSelectedRowIds([])
+            }}
+            pageSizeOptions={[10, 25, 50]}
+            checkboxSelection
+            rowSelectionModel={selectedRowIds}
+            onRowSelectionModelChange={newSelection => {
+              setSelectedRowIds(newSelection as number[])
+            }}
+            disableRowSelectionOnClick
+            sx={{
+              '& .MuiDataGrid-cell': {
+                py: 0.5
+              }
+            }}
+          />
+        )}
       </Card>
 
       <PdfViewerModal
