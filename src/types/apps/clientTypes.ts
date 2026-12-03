@@ -1,4 +1,9 @@
-import { CompactLinkedDocSummary, DocumentBalanceSummary, SourceImputationSummary } from 'src/store/apps/documents'
+import {
+  CompactLinkedDocSummary,
+  DocumentBalanceSummary,
+  PurchaseCircuitSummary,
+  SourceImputationSummary
+} from 'src/store/apps/documents'
 
 export interface ClientLinkedDocumentSummary {
   id: number
@@ -111,6 +116,7 @@ export interface ClientDocumentItem {
   clientRole: ClientDocumentRole
   linkedCount?: number
   linkedSummary?: CompactLinkedDocSummary[]
+  purchaseCircuit?: PurchaseCircuitSummary
   balanceSummary?: DocumentBalanceSummary
   imputationSummary?: SourceImputationSummary
   createdAt: string
@@ -158,6 +164,10 @@ export interface ClientDocumentsSummary {
   }
   byType: Record<string, number>
   typeCounts: Array<{ documentType: string; count: number }>
+  circuitSummary?: {
+    complete: number
+    incomplete: number
+  }
   accountStatement?: ClientAccountStatement
 }
 
@@ -168,6 +178,7 @@ export interface FetchClientDocumentsParams {
   status?: string
   paymentStatus?: string
   linkState?: 'all' | 'linked' | 'unlinked'
+  circuitStatus?: 'all' | 'COMPLETE' | 'INCOMPLETE'
   search?: string
   page?: number
   limit?: number

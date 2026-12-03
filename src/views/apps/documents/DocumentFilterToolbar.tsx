@@ -25,6 +25,10 @@ interface DocumentFilterToolbarProps {
   documentType: string
   onDocumentTypeChange: (value: string) => void
   facets: DocumentTypeFacet[]
+  showPurchaseCircuitFilter?: boolean
+  circuitSummary?: { complete: number; incomplete: number }
+  circuitStatus?: '' | 'COMPLETE' | 'INCOMPLETE'
+  onCircuitStatusChange?: (value: '' | 'COMPLETE' | 'INCOMPLETE') => void
   purchaseOrderNumber?: string
   onPurchaseOrderNumberChange?: (value: string) => void
   dateFrom: string
@@ -82,6 +86,10 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
   documentType,
   onDocumentTypeChange,
   facets,
+  showPurchaseCircuitFilter = false,
+  circuitSummary,
+  circuitStatus = '',
+  onCircuitStatusChange,
   purchaseOrderNumber = '',
   onPurchaseOrderNumberChange,
   dateFrom,
@@ -127,7 +135,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
   return (
     <Box sx={{ p: 4, borderTop: 1, borderColor: 'divider' }}>
       {/* Botones de Categorías: Solo se muestran si existen tipos de documentos en la base de datos */}
-      {availableTypes.length > 0 && (
+      {(availableTypes.length > 0 || showPurchaseCircuitFilter) && (
         <Box sx={{ mb: 3.5 }}>
           <Typography
             variant='caption'
@@ -146,13 +154,50 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
             <Button
               size='small'
-              variant={!documentType ? 'contained' : 'outlined'}
-              color={!documentType ? 'primary' : 'secondary'}
-              onClick={() => onDocumentTypeChange('')}
+              variant={!documentType && !circuitStatus ? 'contained' : 'outlined'}
+              color={!documentType && !circuitStatus ? 'primary' : 'secondary'}
+              onClick={() => {
+                onDocumentTypeChange('')
+                onCircuitStatusChange?.('')
+              }}
               startIcon={<Icon icon='tabler:layout-grid' fontSize={16} />}
             >
               Todos ({totalCount})
             </Button>
+
+            {showPurchaseCircuitFilter && (
+              <>
+                <Button
+                  size='small'
+                  variant={documentType === 'circuito_completo' ? 'contained' : 'outlined'}
+                  color='success'
+                  onClick={() => {
+                    const nextSelected = documentType !== 'circuito_completo'
+                    onDocumentTypeChange(nextSelected ? 'circuito_completo' : '')
+                    onCircuitStatusChange?.('')
+                  }}
+                  startIcon={<Icon icon='tabler:circle-check' fontSize={16} />}
+                >
+                  Circuito Completo ({circuitSummary?.complete ?? 0})
+                </Button>
+
+                <Button
+                  size='small'
+                  variant={circuitStatus === 'INCOMPLETE' ? 'contained' : 'outlined'}
+                  color='warning'
+                  onClick={() => {
+                    const nextIncomplete = circuitStatus !== 'INCOMPLETE'
+                    if (documentType === 'circuito_completo') {
+                      onDocumentTypeChange('')
+                    }
+                    onCircuitStatusChange?.(nextIncomplete ? 'INCOMPLETE' : '')
+                  }}
+                  startIcon={<Icon icon='tabler:clock-exclamation' fontSize={16} />}
+                >
+                  Circuito Incompleto ({circuitSummary?.incomplete ?? 0})
+                </Button>
+              </>
+            )}
 
             {availableTypes.map(facet => {
               const isSelected = documentType?.toLowerCase() === facet.value.toLowerCase()

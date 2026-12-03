@@ -42,6 +42,25 @@ export interface DocumentBalanceSummary {
   derivedPaymentStatus: DocumentPaymentStatus
 }
 
+export type PurchaseCircuitRole = 'orden_compra' | 'remito' | 'factura'
+export type PurchaseCircuitStatus = 'COMPLETE' | 'INCOMPLETE' | 'NOT_APPLICABLE'
+
+export interface PurchaseCircuitDocRef {
+  id: number
+  role: PurchaseCircuitRole
+  documentNumber?: string | null
+  documentDate?: string | null
+}
+
+export interface PurchaseCircuitSummary {
+  status: PurchaseCircuitStatus
+  hasOrder: boolean
+  hasDelivery: boolean
+  hasInvoice: boolean
+  missing: PurchaseCircuitRole[]
+  circuitDocs: PurchaseCircuitDocRef[]
+}
+
 export interface CompactLinkedDocSummary {
   id: number
   linkType: string
@@ -319,6 +338,7 @@ export interface DocumentItem {
   imputationSummary?: SourceImputationSummary
   linkedCount?: number
   linkedSummary?: CompactLinkedDocSummary[]
+  purchaseCircuit?: PurchaseCircuitSummary
   createdAt: string
   updatedAt: string
 }
@@ -332,6 +352,10 @@ export interface DocumentFacets {
   documentTypes: DocumentTypeFacet[]
   statuses: DocumentTypeFacet[]
   departments: DocumentTypeFacet[]
+  circuitSummary?: {
+    complete: number
+    incomplete: number
+  }
 }
 
 export interface ValidateDocumentPayload {
@@ -397,6 +421,8 @@ export interface FetchDocumentParams {
   limit?: number
   status?: string
   fiscalDirection?: DocumentFiscalDirection | ''
+  circuitScope?: 'purchases' | 'sales'
+  circuitStatus?: 'COMPLETE' | 'INCOMPLETE' | ''
   paymentStatus?: string
   dueFilter?: string
   source?: string
@@ -437,8 +463,14 @@ export const fetchDocuments = createAsyncThunk(
 
 export const fetchDocumentFacets = createAsyncThunk(
   'documents/fetchDocumentFacets',
-  async (companyId?: number) => {
-    const params = companyId ? { companyId } : {}
+  async (arg?: number | { companyId?: number; circuitScope?: 'purchases' | 'sales' }) => {
+    const params: Record<string, any> = {}
+    if (typeof arg === 'number') {
+      params.companyId = arg
+    } else if (arg && typeof arg === 'object') {
+      if (arg.companyId) params.companyId = arg.companyId
+      if (arg.circuitScope) params.circuitScope = arg.circuitScope
+    }
     const response: any = await apiConnector.get('/documents/facets', params)
 
     return response
@@ -596,6 +628,7 @@ export const appDocumentsSlice = createSlice({
     facets: [] as DocumentTypeFacet[],
     statusFacets: [] as DocumentTypeFacet[],
     departmentFacets: [] as DocumentTypeFacet[],
+    circuitSummary: { complete: 0, incomplete: 0 },
     uploaders: [] as Array<{
       id: number
       name?: string | null
@@ -655,6 +688,7 @@ export const appDocumentsSlice = createSlice({
         state.facets = action.payload?.documentTypes || []
         state.statusFacets = action.payload?.statuses || []
         state.departmentFacets = action.payload?.departments || []
+        state.circuitSummary = action.payload?.circuitSummary || { complete: 0, incomplete: 0 }
       })
       .addCase(fetchDocumentUploaders.fulfilled, (state, action: any) => {
         state.uploaders = Array.isArray(action.payload) ? action.payload : []

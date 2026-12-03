@@ -30,6 +30,7 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
   const {
     data,
     facets,
+    circuitSummary,
     uploaders,
     total,
     loading,
@@ -42,6 +43,8 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
     setSearchInput,
     documentType,
     setDocumentType,
+    circuitStatus,
+    setCircuitStatus,
     purchaseOrderNumber,
     setPurchaseOrderNumber,
     dateFrom,
@@ -86,10 +89,11 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
     handleValidate,
     handleReject,
     handleExport
-  } = useDocumentsManager(view?.fiscalDirection)
+  } = useDocumentsManager(view?.fiscalDirection, view?.circuitScope)
   const erpFlow = useErpExportFlow()
   const { canExport, erpLabel, startExport } = erpFlow
   const [previewInitialTab, setPreviewInitialTab] = useState<'pdf' | 'extracted' | 'links' | 'ocr'>('pdf')
+  const isPurchasesView = view?.key === 'purchases'
 
   const columns = useMemo(
     () =>
@@ -107,9 +111,10 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
           onDelete: doc => setDocToDelete(doc),
           onExportToErp: startExport
         },
-        { enabled: canExport, erpLabel }
+        { enabled: canExport, erpLabel },
+        { showPurchaseCircuitColumn: isPurchasesView }
       ),
-    [canExport, erpLabel, setDocToDelete, setPreviewDoc, setValidatingDoc, startExport]
+    [canExport, erpLabel, isPurchasesView, setDocToDelete, setPreviewDoc, setValidatingDoc, startExport]
   )
 
   return (
@@ -143,6 +148,14 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
             setSelectedRowIds([])
           }}
           facets={facets}
+          showPurchaseCircuitFilter={isPurchasesView}
+          circuitSummary={circuitSummary}
+          circuitStatus={circuitStatus}
+          onCircuitStatusChange={val => {
+            setCircuitStatus(val)
+            setPage(0)
+            setSelectedRowIds([])
+          }}
           purchaseOrderNumber={purchaseOrderNumber}
           onPurchaseOrderNumberChange={val => {
             setPurchaseOrderNumber(val)

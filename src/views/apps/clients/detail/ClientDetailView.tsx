@@ -44,6 +44,7 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
 
   const [activeType, setActiveType] = useState('all')
   const [roleFilter, setRoleFilter] = useState<'all' | 'issuer' | 'recipient' | 'linked'>('all')
+  const [circuitStatus, setCircuitStatus] = useState<'all' | 'COMPLETE' | 'INCOMPLETE'>('all')
   const [searchInput, setSearchInput] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [page, setPage] = useState(0)
@@ -79,12 +80,13 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
         id: clientId,
         documentType: activeType,
         role: roleFilter,
+        circuitStatus: role === 'supplier' ? circuitStatus : undefined,
         search: debouncedSearch,
         page: page + 1,
         limit: pageSize
       })
     )
-  }, [dispatch, clientId, activeType, roleFilter, debouncedSearch, page, pageSize])
+  }, [dispatch, clientId, role, activeType, roleFilter, circuitStatus, debouncedSearch, page, pageSize])
 
   useEffect(() => {
     loadClientDetail()
@@ -203,21 +205,33 @@ export const ClientDetailView = ({ clientId, role = 'customer' }: { clientId: nu
       />
 
       <ClientDetailDocumentsPanel
+        role={role}
         documents={clientDocuments}
         total={clientDocumentsTotal}
         summary={clientDocumentsSummary}
         loading={loadingClientDocuments}
         activeType={activeType}
         roleFilter={roleFilter}
+        circuitStatus={circuitStatus}
         searchInput={searchInput}
         page={page}
         pageSize={pageSize}
         onTypeChange={nextType => {
           setActiveType(nextType)
+          if (nextType === 'circuito_completo') {
+            setCircuitStatus('all')
+          }
           setPage(0)
         }}
         onRoleChange={nextRole => {
           setRoleFilter(nextRole)
+          setPage(0)
+        }}
+        onCircuitStatusChange={nextStatus => {
+          setCircuitStatus(nextStatus)
+          if (nextStatus !== 'all' && activeType === 'circuito_completo') {
+            setActiveType('all')
+          }
           setPage(0)
         }}
         onSearchChange={val => setSearchInput(val)}

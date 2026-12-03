@@ -9,6 +9,7 @@ import Icon from 'src/@core/components/icon'
 import { DocumentItem } from 'src/store/apps/documents'
 import StatusChip from 'src/components/common/StatusChip'
 import DocumentLinkedChips from 'src/components/documents/DocumentLinkedChips'
+import PurchaseCircuitChip from 'src/components/documents/PurchaseCircuitChip'
 import DocumentActionsCell, { DocumentActionHandlers, DocumentErpExportOptions } from './DocumentActionsCell'
 
 const formatDocTypeUpper = (type?: string | null) => {
@@ -40,7 +41,8 @@ const resolveDocumentTypeIcon = (type?: string | null) => {
 
 export const buildDocumentsColumns = (
   handlers: DocumentActionHandlers,
-  erpExport: DocumentErpExportOptions
+  erpExport: DocumentErpExportOptions,
+  options?: { showPurchaseCircuitColumn?: boolean }
 ): GridColDef[] => [
     {
       field: 'documentDate',
@@ -166,6 +168,25 @@ export const buildDocumentsColumns = (
         />
       )
     },
+    ...(options?.showPurchaseCircuitColumn
+      ? [
+          {
+            field: 'purchaseCircuit',
+            headerName: 'Circuito',
+            width: 126,
+            minWidth: 118,
+            align: 'center' as const,
+            headerAlign: 'center' as const,
+            sortable: false,
+            renderCell: ({ row }: { row: DocumentItem }) => (
+              <PurchaseCircuitChip
+                circuit={row.purchaseCircuit}
+                onClick={() => handlers.onViewLinks?.(row)}
+              />
+            )
+          }
+        ]
+      : []),
     {
       field: 'issuerName',
       headerName: 'Emisor / Responsable',

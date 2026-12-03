@@ -27,7 +27,10 @@ import { fetchMyCompanyQuota } from 'src/store/apps/plans'
 /**
  * @param lockedFiscalDirection Operación fija de la vista (Compras / Ventas / Sin clasificar); no se puede limpiar.
  */
-export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirection) => {
+export const useDocumentsManager = (
+  lockedFiscalDirection?: DocumentFiscalDirection,
+  circuitScope?: 'purchases' | 'sales'
+) => {
   const router = useRouter()
   const dispatch = useDispatch<AppDispatch>()
   const {
@@ -35,6 +38,7 @@ export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirect
     facets,
     statusFacets,
     departmentFacets,
+    circuitSummary,
     uploaders,
     total,
     loading,
@@ -52,6 +56,7 @@ export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirect
   const [searchInput, setSearchInput] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [documentType, setDocumentType] = useState('')
+  const [circuitStatus, setCircuitStatus] = useState<'' | 'COMPLETE' | 'INCOMPLETE'>('')
   const [purchaseOrderNumber, setPurchaseOrderNumber] = useState('')
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
@@ -113,13 +118,15 @@ export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirect
         dateFrom,
         dateTo,
         status,
-        fiscalDirection: (fiscalDirection as any) || undefined,
+        fiscalDirection: circuitScope ? undefined : ((fiscalDirection as any) || undefined),
+        circuitScope,
+        circuitStatus: circuitStatus || undefined,
         source,
         userId: userIdFilter || undefined,
         clientId: clientIdFilter
       })
     )
-    dispatch(fetchDocumentFacets(undefined))
+    dispatch(fetchDocumentFacets(circuitScope ? { circuitScope } : undefined))
     dispatch(fetchMyCompanyQuota())
   }, [
     dispatch,
@@ -132,6 +139,8 @@ export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirect
     dateTo,
     status,
     fiscalDirection,
+    circuitScope,
+    circuitStatus,
     source,
     userIdFilter,
     clientIdFilter
@@ -257,6 +266,7 @@ export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirect
     setSearchInput('')
     setDebouncedSearch('')
     setDocumentType('')
+    setCircuitStatus('')
     setPurchaseOrderNumber('')
     setDateFrom('')
     setDateTo('')
@@ -280,7 +290,9 @@ export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirect
         dateFrom,
         dateTo,
         status,
-        fiscalDirection: (fiscalDirection as any) || undefined,
+        fiscalDirection: circuitScope ? undefined : ((fiscalDirection as any) || undefined),
+        circuitScope,
+        circuitStatus: circuitStatus || undefined,
         source,
         userId: userIdFilter || undefined,
         clientId: clientIdFilter,
@@ -438,6 +450,7 @@ export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirect
   const hasActiveFilters = Boolean(
     searchInput ||
       documentType ||
+      circuitStatus ||
       purchaseOrderNumber ||
       dateFrom ||
       dateTo ||
@@ -452,6 +465,7 @@ export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirect
     facets,
     statusFacets,
     departmentFacets,
+    circuitSummary,
     uploaders,
     total,
     loading,
@@ -464,6 +478,8 @@ export const useDocumentsManager = (lockedFiscalDirection?: DocumentFiscalDirect
     setSearchInput,
     documentType,
     setDocumentType,
+    circuitStatus,
+    setCircuitStatus,
     purchaseOrderNumber,
     setPurchaseOrderNumber,
     dateFrom,

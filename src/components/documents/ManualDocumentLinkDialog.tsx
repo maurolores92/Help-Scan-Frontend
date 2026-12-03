@@ -124,10 +124,7 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
     setSearch('')
     setCompanyScope(!effectiveClientId)
     setLiveLinkedIds(alreadyLinkedIds)
-
-    if (sourceBucket === 'orden_compra') setTypeFilter('factura')
-    else if (sourceBucket === 'factura' || sourceBucket === 'ticket_fiscal') setTypeFilter('orden_compra')
-    else setTypeFilter('all')
+    setTypeFilter('all')
 
     documentLinksApi
       .getDocumentLinks(sourceDocument.id)

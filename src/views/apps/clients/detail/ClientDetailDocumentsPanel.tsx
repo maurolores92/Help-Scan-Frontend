@@ -15,7 +15,15 @@ import { DataGrid, GridColDef } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
 import StatusChip from 'src/components/common/StatusChip'
 import DocumentLinkedChips from 'src/components/documents/DocumentLinkedChips'
+import PurchaseCircuitChip from 'src/components/documents/PurchaseCircuitChip'
 import { ClientDocumentItem, ClientDocumentRole, ClientDocumentsSummary } from 'src/types/apps/clientTypes'
+import { CounterpartyRole } from '../counterpartyRoles'
+
+const SUPPLIER_CIRCUIT_TAB = {
+  code: 'circuito_completo',
+  label: 'Circuito Completo',
+  icon: 'tabler:circle-check'
+}
 
 const DOCUMENT_TYPE_TABS: Array<{ code: string; label: string; icon: string }> = [
   { code: 'all', label: 'Todos', icon: 'tabler:files' },
@@ -45,17 +53,20 @@ const ROLE_CONFIG: Record<ClientDocumentRole, { label: string; color: 'success' 
 }
 
 interface ClientDetailDocumentsPanelProps {
+  role?: CounterpartyRole
   documents: ClientDocumentItem[]
   total: number
   summary: ClientDocumentsSummary | null
   loading: boolean
   activeType: string
   roleFilter: 'all' | 'issuer' | 'recipient' | 'linked'
+  circuitStatus?: 'all' | 'COMPLETE' | 'INCOMPLETE'
   searchInput: string
   page: number
   pageSize: number
   onTypeChange: (nextType: string) => void
   onRoleChange: (nextRole: 'all' | 'issuer' | 'recipient' | 'linked') => void
+  onCircuitStatusChange?: (nextStatus: 'all' | 'COMPLETE' | 'INCOMPLETE') => void
   onSearchChange: (val: string) => void
   onPageChange: (nextPage: number, nextPageSize: number) => void
   onPreviewPdf: (doc: ClientDocumentItem) => void
@@ -64,24 +75,31 @@ interface ClientDetailDocumentsPanelProps {
 }
 
 export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProps> = ({
+  role = 'customer',
   documents,
   total,
   summary,
   loading,
   activeType,
   roleFilter,
+  circuitStatus = 'all',
   searchInput,
   page,
   pageSize,
   onTypeChange,
   onRoleChange,
+  onCircuitStatusChange,
   onSearchChange,
   onPageChange,
   onPreviewPdf,
   onViewLinks,
   onOpenValidation
 }) => {
+  const isSupplier = role === 'supplier'
   const byType = summary?.byType || {}
+  const tabsToRender = isSupplier
+    ? [DOCUMENT_TYPE_TABS[0], SUPPLIER_CIRCUIT_TAB, ...DOCUMENT_TYPE_TABS.slice(1)]
+    : DOCUMENT_TYPE_TABS
 
   const columns: GridColDef[] = [
     {
@@ -181,6 +199,25 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
         />
       )
     },
+    ...(isSupplier
+      ? [
+          {
+            field: 'purchaseCircuit',
+            headerName: 'Circuito',
+            width: 126,
+            minWidth: 118,
+            align: 'center' as const,
+            headerAlign: 'center' as const,
+            sortable: false,
+            renderCell: ({ row }: { row: ClientDocumentItem }) => (
+              <PurchaseCircuitChip
+                circuit={row.purchaseCircuit}
+                onClick={() => (onViewLinks ? onViewLinks(row) : onPreviewPdf(row))}
+              />
+            )
+          }
+        ]
+      : []),
     {
       field: 'actions',
       headerName: 'Acciones',
@@ -217,15 +254,20 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
   return (
     <Card>
       <CardHeader
-        title='Comprobantes y Documentos del Cliente'
-        subheader='Visualización segmentada por tipo de documento y rol (emitidos por el cliente o dirigidos al cliente)'
+        title={isSupplier ? 'Comprobantes y Circuito del Proveedor' : 'Comprobantes y Documentos del Cliente'}
+        subheader={
+          isSupplier
+            ? 'Seguimiento de Órdenes de Compra, Remitos y Facturas del proveedor (circuito 3-vías y documentos asociados)'
+            : 'Visualización segmentada por tipo de documento y rol (emitidos por el cliente o dirigidos al cliente)'
+        }
       />
 
       <Box sx={{ borderBottom: 1, borderColor: 'divider', px: 2 }}>
         <Tabs value={activeType} onChange={(_e, val) => onTypeChange(val)} variant='scrollable' scrollButtons='auto'>
-          {DOCUMENT_TYPE_TABS.map(tab => {
+          {tabsToRender.map(tab => {
             const count = tab.code === 'all' ? summary?.total ?? 0 : byType[tab.code] ?? 0
-            if (tab.code !== 'all' && count === 0 && activeType !== tab.code) {
+            const alwaysVisible = tab.code === 'all' || (isSupplier && tab.code === 'circuito_completo')
+            if (!alwaysVisible && count === 0 && activeType !== tab.code) {
               return null
             }
 
@@ -236,7 +278,12 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
                 icon={<Icon icon={tab.icon} fontSize={17} />}
                 iconPosition='start'
                 label={`${tab.label} (${count})`}
-                sx={{ minHeight: 46, textTransform: 'none', fontWeight: 600 }}
+                sx={{
+                  minHeight: 46,
+                  textTransform: 'none',
+                  fontWeight: 600,
+                  ...(tab.code === 'circuito_completo' ? { color: 'success.main' } : {})
+                }}
               />
             )
           })}
@@ -270,15 +317,34 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
           select
           size='small'
           sx={{ minWidth: 210 }}
-          label='Rol del Cliente'
+          label={isSupplier ? 'Rol del Proveedor' : 'Rol del Cliente'}
           value={roleFilter}
           onChange={e => onRoleChange(e.target.value as any)}
         >
           <MenuItem value='all'>Todos ({summary?.byRole?.all ?? 0})</MenuItem>
-          <MenuItem value='recipient'>Cliente / Destinatario ({summary?.byRole?.recipient ?? 0})</MenuItem>
-          <MenuItem value='issuer'>Emitidos por el Cliente ({summary?.byRole?.issuer ?? 0})</MenuItem>
-          <MenuItem value='linked'>Asociado al Cliente ({summary?.byRole?.linked ?? 0})</MenuItem>
+          <MenuItem value='recipient'>Destinatario ({summary?.byRole?.recipient ?? 0})</MenuItem>
+          <MenuItem value='issuer'>Emisor ({summary?.byRole?.issuer ?? 0})</MenuItem>
+          <MenuItem value='linked'>Asociado ({summary?.byRole?.linked ?? 0})</MenuItem>
         </TextField>
+
+        {isSupplier && onCircuitStatusChange && (
+          <TextField
+            select
+            size='small'
+            sx={{ minWidth: 215 }}
+            label='Estado Circuito (OC/Rem/FC)'
+            value={circuitStatus}
+            onChange={e => onCircuitStatusChange(e.target.value as any)}
+          >
+            <MenuItem value='all'>Todos</MenuItem>
+            <MenuItem value='COMPLETE'>
+              Circuito Completo ({summary?.circuitSummary?.complete ?? 0})
+            </MenuItem>
+            <MenuItem value='INCOMPLETE'>
+              Incompletos / Pendientes ({summary?.circuitSummary?.incomplete ?? 0})
+            </MenuItem>
+          </TextField>
+        )}
       </Box>
 
       <DataGrid
