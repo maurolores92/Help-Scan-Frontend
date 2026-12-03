@@ -87,6 +87,9 @@ export const DocumentBundleDownloadDialog: React.FC<DocumentBundleDownloadDialog
       onClose={isBusy ? undefined : onClose}
       fullWidth
       maxWidth='sm'
+      PaperProps={{
+        sx: { borderRadius: 2 }
+      }}
     >
       <DialogTitle
         sx={{
@@ -100,8 +103,8 @@ export const DocumentBundleDownloadDialog: React.FC<DocumentBundleDownloadDialog
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0 }}>
           <Box
             sx={theme => ({
-              width: 38,
-              height: 38,
+              width: 40,
+              height: 40,
               borderRadius: 1.5,
               display: 'flex',
               alignItems: 'center',
@@ -129,7 +132,7 @@ export const DocumentBundleDownloadDialog: React.FC<DocumentBundleDownloadDialog
                 />
               )}
               <Typography variant='caption' sx={{ color: 'text.secondary' }}>
-                {bundleInfo?.totalDocuments || 0} archivos en el circuito ({associatedCount}{' '}
+                {bundleInfo?.totalDocuments || 0} comprobantes en el circuito ({associatedCount}{' '}
                 {associatedCount === 1 ? 'asociado' : 'asociados'})
               </Typography>
             </Box>
@@ -144,85 +147,99 @@ export const DocumentBundleDownloadDialog: React.FC<DocumentBundleDownloadDialog
 
       <DialogContent sx={{ pt: 2.5, pb: 2 }}>
         <Typography variant='body2' sx={{ color: 'text.secondary', mb: 2 }}>
-          Este comprobante está vinculado con otros documentos. Elegí si querés descargar solo este archivo o todo el legajo ordenado administrativamente:
+          Este comprobante está vinculado con otros documentos. Elegí cómo querés descargarlos:
         </Typography>
 
         {bundleInfo && bundleInfo.documents.length > 0 && (
           <Box
             sx={theme => ({
               border: `1px solid ${theme.palette.divider}`,
-              borderRadius: 1.5,
-              p: 1.5,
-              mb: 2.5,
-              maxHeight: 190,
+              borderRadius: 2,
+              mb: 3,
+              maxHeight: 220,
               overflowY: 'auto',
-              backgroundColor: alpha(theme.palette.action.hover, 0.4)
+              backgroundColor: theme.palette.background.paper
             })}
           >
-            <Stack spacing={1}>
-              {bundleInfo.documents.map(item => (
+            {bundleInfo.documents.map((item, idx) => (
+              <React.Fragment key={item.id}>
+                {idx > 0 && <Divider />}
                 <Box
-                  key={item.id}
-                  sx={{
+                  sx={theme => ({
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    gap: 1.5
-                  }}
+                    gap: 2,
+                    px: 2,
+                    py: 1.35,
+                    backgroundColor: item.isCurrent
+                      ? alpha(theme.palette.primary.main, 0.05)
+                      : 'transparent'
+                  })}
                 >
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0 }}>
-                    <Typography
-                      variant='caption'
-                      sx={{
-                        fontFamily: 'monospace',
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0 }}>
+                    <Box
+                      sx={theme => ({
+                        width: 28,
+                        height: 28,
+                        borderRadius: 1,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        fontSize: '0.75rem',
                         fontWeight: 700,
-                        color: 'text.secondary',
-                        minWidth: 22
-                      }}
+                        backgroundColor: item.isCurrent
+                          ? alpha(theme.palette.primary.main, 0.14)
+                          : alpha(theme.palette.text.primary, 0.06),
+                        color: item.isCurrent ? theme.palette.primary.main : theme.palette.text.secondary
+                      })}
                     >
                       {String(item.order).padStart(2, '0')}
-                    </Typography>
+                    </Box>
+
                     <Box sx={{ minWidth: 0 }}>
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexWrap: 'wrap' }}>
-                        <Typography variant='body2' sx={{ fontWeight: 600 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
+                        <Typography variant='subtitle2' sx={{ fontWeight: 600, color: 'text.primary' }}>
                           {formatDocTypeLabel(item.documentType, item.documentLetter)}
                         </Typography>
-                        {item.documentNumber && (
-                          <Typography variant='caption' sx={{ color: 'text.secondary', fontFamily: 'monospace' }}>
-                            #{item.documentNumber}
-                          </Typography>
-                        )}
                         {item.isCurrent && (
                           <Chip
                             size='small'
                             label='Actual'
                             color='primary'
                             variant='outlined'
-                            sx={{ height: 18, '& .MuiChip-label': { px: 0.75, fontSize: '0.68rem' } }}
+                            sx={{ height: 20, '& .MuiChip-label': { px: 0.75, fontSize: '0.7rem', fontWeight: 600 } }}
                           />
                         )}
                       </Box>
-                      <Typography
-                        variant='caption'
-                        noWrap
-                        sx={{ display: 'block', color: 'text.disabled', fontFamily: 'monospace', fontSize: '0.7rem' }}
-                      >
-                        {item.administrativeFileName}
-                      </Typography>
+                      {item.documentNumber && (
+                        <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', mt: 0.2 }}>
+                          Nº {item.documentNumber}
+                        </Typography>
+                      )}
                     </Box>
                   </Box>
+
                   {item.documentDate && (
-                    <Typography variant='caption' sx={{ color: 'text.secondary', whiteSpace: 'nowrap' }}>
+                    <Typography
+                      variant='caption'
+                      sx={{
+                        color: 'text.secondary',
+                        whiteSpace: 'nowrap',
+                        fontWeight: 500
+                      }}
+                    >
                       {item.documentDate}
                     </Typography>
                   )}
                 </Box>
-              ))}
-            </Stack>
+              </React.Fragment>
+            ))}
           </Box>
         )}
 
-        <Stack spacing={1.5}>
+        <Stack spacing={1.25}>
           <Button
             fullWidth
             variant='contained'
@@ -230,32 +247,20 @@ export const DocumentBundleDownloadDialog: React.FC<DocumentBundleDownloadDialog
             disabled={isBusy}
             onClick={() => onSelectMode('merged')}
             sx={{
-              justifyContent: 'flex-start',
-              textAlign: 'left',
-              py: 1.5,
-              px: 2,
-              textTransform: 'none'
+              py: 1.25,
+              borderRadius: 1.5,
+              textTransform: 'none',
+              fontWeight: 600
             }}
             startIcon={
               downloadingMode === 'merged' ? (
-                <CircularProgress size={20} color='inherit' />
+                <CircularProgress size={18} color='inherit' />
               ) : (
-                <Icon icon='tabler:file-stack' fontSize={22} />
+                <Icon icon='tabler:file-stack' fontSize={20} />
               )
             }
           >
-            <Box sx={{ minWidth: 0 }}>
-              <Typography variant='body2' sx={{ fontWeight: 600, color: 'inherit' }}>
-                Todos en un solo PDF ({bundleInfo?.totalDocuments || 0} comprobantes)
-              </Typography>
-              <Typography
-                variant='caption'
-                noWrap
-                sx={{ display: 'block', opacity: 0.85, fontFamily: 'monospace', fontSize: '0.72rem' }}
-              >
-                {bundleInfo?.mergedFileName || 'Legajo unificado'}
-              </Typography>
-            </Box>
+            Todos en un solo PDF ({bundleInfo?.totalDocuments || 0} comprobantes)
           </Button>
 
           <Button
@@ -265,32 +270,20 @@ export const DocumentBundleDownloadDialog: React.FC<DocumentBundleDownloadDialog
             disabled={isBusy}
             onClick={() => onSelectMode('zip')}
             sx={{
-              justifyContent: 'flex-start',
-              textAlign: 'left',
-              py: 1.5,
-              px: 2,
-              textTransform: 'none'
+              py: 1.25,
+              borderRadius: 1.5,
+              textTransform: 'none',
+              fontWeight: 600
             }}
             startIcon={
               downloadingMode === 'zip' ? (
-                <CircularProgress size={20} color='inherit' />
+                <CircularProgress size={18} color='inherit' />
               ) : (
-                <Icon icon='tabler:file-zip' fontSize={22} />
+                <Icon icon='tabler:file-zip' fontSize={20} />
               )
             }
           >
-            <Box sx={{ minWidth: 0 }}>
-              <Typography variant='body2' sx={{ fontWeight: 600 }}>
-                Archivos separados en .zip (ordenados 01, 02, 03...)
-              </Typography>
-              <Typography
-                variant='caption'
-                noWrap
-                sx={{ display: 'block', color: 'text.secondary', fontFamily: 'monospace', fontSize: '0.72rem' }}
-              >
-                {bundleInfo?.zipFileName || 'Paquete ZIP'}
-              </Typography>
-            </Box>
+            Archivos separados (.zip)
           </Button>
 
           <Button
@@ -300,32 +293,20 @@ export const DocumentBundleDownloadDialog: React.FC<DocumentBundleDownloadDialog
             disabled={isBusy}
             onClick={() => onSelectMode('single')}
             sx={{
-              justifyContent: 'flex-start',
-              textAlign: 'left',
-              py: 1.35,
-              px: 2,
-              textTransform: 'none'
+              py: 1.2,
+              borderRadius: 1.5,
+              textTransform: 'none',
+              fontWeight: 600
             }}
             startIcon={
               downloadingMode === 'single' ? (
-                <CircularProgress size={20} color='inherit' />
+                <CircularProgress size={18} color='inherit' />
               ) : (
-                <Icon icon='tabler:file-text' fontSize={22} />
+                <Icon icon='tabler:file-text' fontSize={20} />
               )
             }
           >
-            <Box sx={{ minWidth: 0 }}>
-              <Typography variant='body2' sx={{ fontWeight: 600 }}>
-                Solo este documento
-              </Typography>
-              <Typography
-                variant='caption'
-                noWrap
-                sx={{ display: 'block', color: 'text.secondary', fontFamily: 'monospace', fontSize: '0.72rem' }}
-              >
-                {bundleInfo?.singleFileName || 'Archivo individual'}
-              </Typography>
-            </Box>
+            Solo este documento
           </Button>
         </Stack>
       </DialogContent>
