@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react'
 import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField'
 import MenuItem from '@mui/material/MenuItem'
 import Menu from '@mui/material/Menu'
@@ -331,8 +330,15 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
       </Box>
 
       {/* Filtros secundarios: N° O.C./Referencia, Origen, Usuario, Rango de Fechas */}
-      <Grid container spacing={2} alignItems='center'>
-        <Grid item xs={12} sm={6} md={2.5}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexWrap: { xs: 'wrap', md: 'nowrap' },
+          gap: 2,
+          alignItems: 'center'
+        }}
+      >
+        <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 45%', md: '1.35 1 0' }, minWidth: { md: 155 } }}>
           <TextField
             fullWidth
             size='small'
@@ -355,9 +361,9 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
               ) : undefined
             }}
           />
-        </Grid>
+        </Box>
 
-        <Grid item xs={12} sm={6} md={2}>
+        <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 45%', md: '0.95 1 0' }, minWidth: { md: 115 } }}>
           <TextField
             select
             fullWidth
@@ -372,9 +378,9 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             <MenuItem value='RECEIVED'>Recibidos</MenuItem>
             <MenuItem value='UNKNOWN'>Sin definir</MenuItem>
           </TextField>
-        </Grid>
+        </Box>
 
-        <Grid item xs={12} sm={6} md={2}>
+        <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 45%', md: '1.1 1 0' }, minWidth: { md: 130 } }}>
           <TextField
             select
             fullWidth
@@ -390,9 +396,9 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             <MenuItem value='WHATSAPP'>WhatsApp Business</MenuItem>
             <MenuItem value='TELEGRAM'>Telegram Bot</MenuItem>
           </TextField>
-        </Grid>
+        </Box>
 
-        <Grid item xs={12} sm={6} md={2}>
+        <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 45%', md: '1.15 1 0' }, minWidth: { md: 135 } }}>
           <InboxUserFilterSelect
             fullWidth
             adminOnly={false}
@@ -401,9 +407,9 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             value={userId}
             onChange={val => onUserIdChange?.(val)}
           />
-        </Grid>
+        </Box>
 
-        <Grid item xs={6} sm={3} md={1.5}>
+        <Box sx={{ flex: { xs: '1 1 45%', sm: '1 1 45%', md: '1 1 0' }, minWidth: { md: 130 } }}>
           <TextField
             fullWidth
             size='small'
@@ -413,9 +419,9 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             onChange={e => onDateFromChange(e.target.value)}
             InputLabelProps={{ shrink: true }}
           />
-        </Grid>
+        </Box>
 
-        <Grid item xs={6} sm={3} md={1.5}>
+        <Box sx={{ flex: { xs: '1 1 45%', sm: '1 1 45%', md: '1 1 0' }, minWidth: { md: 130 } }}>
           <TextField
             fullWidth
             size='small'
@@ -425,18 +431,29 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             onChange={e => onDateToChange(e.target.value)}
             InputLabelProps={{ shrink: true }}
           />
-        </Grid>
+        </Box>
 
         {hasActiveFilters && (
-          <Grid item xs={12} md={1} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <Box sx={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
             <Tooltip title='Limpiar todos los filtros'>
-              <IconButton color='secondary' onClick={onResetFilters} size='small'>
-                <Icon icon='tabler:filter-off' />
+              <IconButton
+                color='secondary'
+                onClick={onResetFilters}
+                size='small'
+                sx={{
+                  border: 1,
+                  borderColor: 'divider',
+                  borderRadius: 1,
+                  width: 38,
+                  height: 38
+                }}
+              >
+                <Icon icon='tabler:filter-off' fontSize={19} />
               </IconButton>
             </Tooltip>
-          </Grid>
+          </Box>
         )}
-      </Grid>
+      </Box>
     </Box>
   )
 }
