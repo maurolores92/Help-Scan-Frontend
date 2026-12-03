@@ -19,6 +19,10 @@ import StatusChip from 'src/components/common/StatusChip'
 import { DocumentItem } from 'src/store/apps/documents'
 import DocumentExtractedDataPanel from './DocumentExtractedDataPanel'
 import DocumentLinksPanel from './DocumentLinksPanel'
+import DocumentBundleDownloadDialog, {
+  DocumentBundlePreviewInfo,
+  DocumentDownloadOption
+} from './DocumentBundleDownloadDialog'
 
 interface PdfViewerModalProps {
   open: boolean
@@ -45,6 +49,10 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
   const [activeDocId, setActiveDocId] = useState<number | null>(doc?.id ?? null)
   const [activeTab, setActiveTab] = useState<string>(initialTab)
   const [linksCount, setLinksCount] = useState<number>(doc?.linkedCount ?? 0)
+  const [checkingDownloadBundle, setCheckingDownloadBundle] = useState<boolean>(false)
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState<boolean>(false)
+  const [bundleInfo, setBundleInfo] = useState<DocumentBundlePreviewInfo | null>(null)
+  const [downloadingMode, setDownloadingMode] = useState<DocumentDownloadOption | null>(null)
 
   useEffect(() => {
     setDetailDoc(doc)
@@ -55,6 +63,9 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
   useEffect(() => {
     if (open) {
       setActiveTab(initialTab)
+    } else {
+      setDownloadDialogOpen(false)
+      setBundleInfo(null)
     }
   }, [open, initialTab, doc?.id])
 
@@ -97,9 +108,56 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
   const activeDoc = detailDoc || doc
   const hashValue = activeDoc?.fileHash || activeDoc?.sha256Hash
 
-  const handleDownload = () => {
+  const executeDownload = async (
+    mode: DocumentDownloadOption,
+    info?: DocumentBundlePreviewInfo | null
+  ) => {
     if (!activeDoc) return
-    apiConnector.downloadFile(`/documents/${activeDoc.id}/file`, activeDoc.originalName)
+    setDownloadingMode(mode)
+    try {
+      if (mode === 'single') {
+        await apiConnector.downloadFile(
+          `/documents/${activeDoc.id}/file`,
+          info?.singleFileName || activeDoc.originalName,
+          { download: '1' }
+        )
+      } else {
+        const fallbackName =
+          mode === 'zip'
+            ? info?.zipFileName || `${activeDoc.originalName}.zip`
+            : info?.mergedFileName || activeDoc.originalName
+        await apiConnector.downloadFile(
+          `/documents/${activeDoc.id}/download-bundle`,
+          fallbackName,
+          { mode }
+        )
+      }
+      setDownloadDialogOpen(false)
+    } catch {
+      toast.error('No se pudo completar la descarga del documento')
+    } finally {
+      setDownloadingMode(null)
+    }
+  }
+
+  const handleDownload = async () => {
+    if (!activeDoc || checkingDownloadBundle || downloadingMode) return
+    setCheckingDownloadBundle(true)
+    try {
+      const info = await apiConnector.get<DocumentBundlePreviewInfo>(
+        `/documents/${activeDoc.id}/download-bundle/info`
+      )
+      setBundleInfo(info)
+      if (info?.hasAssociations) {
+        setDownloadDialogOpen(true)
+      } else {
+        await executeDownload('single', info)
+      }
+    } catch {
+      await executeDownload('single', null)
+    } finally {
+      setCheckingDownloadBundle(false)
+    }
   }
 
   const handleCopyOcrText = async () => {
@@ -149,7 +207,14 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
           <Button
             size='small'
             variant='outlined'
-            startIcon={<Icon icon='tabler:download' />}
+            disabled={checkingDownloadBundle || Boolean(downloadingMode)}
+            startIcon={
+              checkingDownloadBundle || Boolean(downloadingMode) ? (
+                <CircularProgress size={16} color='inherit' />
+              ) : (
+                <Icon icon='tabler:download' />
+              )
+            }
             onClick={handleDownload}
           >
             Descargar
@@ -267,6 +332,14 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
           Cerrar
         </Button>
       </DialogActions>
+
+      <DocumentBundleDownloadDialog
+        open={downloadDialogOpen}
+        bundleInfo={bundleInfo}
+        downloadingMode={downloadingMode}
+        onClose={() => setDownloadDialogOpen(false)}
+        onSelectMode={mode => executeDownload(mode, bundleInfo)}
+      />
     </Dialog>
   )
 }

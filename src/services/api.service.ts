@@ -128,12 +128,36 @@ const apiConnector = {
         headers,
       });
 
+    let resolvedFileName = fileName || 'archivo.pdf';
+    const contentDisposition =
+      response.headers?.['content-disposition'] ||
+      response.headers?.['Content-Disposition'];
+    if (typeof contentDisposition === 'string' && contentDisposition.trim()) {
+      const utf8Match = contentDisposition.match(/filename\*=UTF-8''([^;]+)/i);
+      const asciiMatch = contentDisposition.match(/filename="?([^";]+)"?/i);
+      if (utf8Match?.[1]) {
+        try {
+          resolvedFileName = decodeURIComponent(utf8Match[1].trim());
+        } catch {
+          resolvedFileName = utf8Match[1].trim();
+        }
+      } else if (asciiMatch?.[1]) {
+        try {
+          resolvedFileName = decodeURIComponent(asciiMatch[1].trim());
+        } catch {
+          resolvedFileName = asciiMatch[1].trim();
+        }
+      }
+    }
+
     const url = window.URL.createObjectURL(new Blob([response.data]));
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', fileName);
+    link.setAttribute('download', resolvedFileName);
     document.body.appendChild(link);
     link.click();
+    link.remove();
+    window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
   },
   getFileBlob: async (path: string, params = {}) => {
     const headers = { ...getHeaders() };
