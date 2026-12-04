@@ -3,3 +3,7 @@ shamefullyHoist: true
 autoInstallPeers: true
 allowBuilds:
   core-js: true
+overrides:
+  ws: '>=8.23.0'
+  postcss: '>=8.5.23'
+  cross-spawn: '>=7.1.1'
