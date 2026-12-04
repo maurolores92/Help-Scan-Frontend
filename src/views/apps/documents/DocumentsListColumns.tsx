@@ -7,9 +7,9 @@ import Tooltip from '@mui/material/Tooltip'
 import { GridColDef } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
 import { DocumentItem } from 'src/store/apps/documents'
-import StatusChip from 'src/components/common/StatusChip'
 import DocumentReviewCell from 'src/components/documents/validation/DocumentReviewCell'
 import DocumentConciliationCell from 'src/components/documents/DocumentConciliationCell'
+import DocumentSourceCell from './DocumentSourceCell'
 import DocumentActionsCell, { DocumentActionHandlers, DocumentErpExportOptions } from './DocumentActionsCell'
 
 const formatDocTypeUpper = (type?: string | null) => {
@@ -339,54 +339,7 @@ export const buildDocumentsColumns = (
       headerName: 'Origen',
       flex: 0.15,
       minWidth: 165,
-      renderCell: ({ row }: { row: DocumentItem }) => {
-        const warnings = Array.isArray(row.validationWarnings) ? row.validationWarnings : []
-        const hasDuplicate = warnings.some(w => w.code === 'DUPLICATE_FISCAL')
-        const warningsTooltip = warnings.map(w => `• ${w.message}`).join('\n')
-        const uploaderLabel = row.user
-          ? `${row.user.name || ''} ${row.user.lastName || ''}`.trim() ||
-            (row.user.username ? `@${row.user.username}` : row.user.email || `Usuario #${row.user.id}`)
-          : ''
-
-        return (
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.25, py: 0, justifyContent: 'center' }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6, flexWrap: 'nowrap' }}>
-              <StatusChip status={row.source} sx={{ height: 18, fontSize: '0.65rem' }} />
-              {warnings.length > 0 && (
-                <Tooltip title={<span style={{ whiteSpace: 'pre-line' }}>{warningsTooltip}</span>}>
-                  <Chip
-                    size='small'
-                    color={hasDuplicate ? 'error' : 'warning'}
-                    label={hasDuplicate ? 'Duplicado' : `${warnings.length} alerta${warnings.length > 1 ? 's' : ''}`}
-                    icon={<Icon icon='tabler:alert-triangle' fontSize={12} />}
-                    sx={{ height: 18, fontSize: '0.6rem', fontWeight: 700 }}
-                  />
-                </Tooltip>
-              )}
-            </Box>
-            {uploaderLabel && (
-              <Tooltip title={`Originado por usuario: ${uploaderLabel}${row.user?.email ? ` (${row.user.email})` : ''}`}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.4, maxWidth: 150 }}>
-                  <Icon icon='tabler:user' fontSize={13} />
-                  <Typography variant='caption' color='text.secondary' noWrap sx={{ fontSize: '0.68rem', fontWeight: 500 }}>
-                    {uploaderLabel}
-                  </Typography>
-                </Box>
-              </Tooltip>
-            )}
-            {row.ftpDeviceName && (
-              <Tooltip title={`Impresora / Escáner: ${row.ftpDeviceName}`}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.4, maxWidth: 150 }}>
-                  <Icon icon='tabler:printer' fontSize={13} />
-                  <Typography variant='caption' color='text.secondary' noWrap sx={{ fontSize: '0.68rem' }}>
-                    {row.ftpDeviceName}
-                  </Typography>
-                </Box>
-              </Tooltip>
-            )}
-          </Box>
-        )
-      }
+      renderCell: ({ row }: { row: DocumentItem }) => <DocumentSourceCell row={row} />
     },
 
     {
