@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography'
 import Box from '@mui/material/Box'
 import Chip from '@mui/material/Chip'
 import Icon from 'src/@core/components/icon'
-import { Control, Controller } from 'react-hook-form'
+import { Controller } from 'react-hook-form'
 
 export interface ModuleOption {
   id: string
@@ -26,7 +26,7 @@ export const AVAILABLE_TENANT_MODULES: ModuleOption[] = [
 ]
 
 interface CompanyModulesSelectorProps {
-  control: Control<any>
+  control: any
   fieldName?: string
   title?: string
   subtitle?: string

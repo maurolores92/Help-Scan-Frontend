@@ -2,10 +2,10 @@ import React from 'react'
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { Control, Controller, FieldErrors } from 'react-hook-form'
+import { Controller, FieldErrors } from 'react-hook-form'
 
 interface CompanyAdminFormSectionProps {
-  control: Control<any>
+  control: any
   errors: FieldErrors<any>
 }
 

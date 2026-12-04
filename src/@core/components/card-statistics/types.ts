@@ -1,5 +1,4 @@
 // ** Types
-import { ApexOptions } from 'apexcharts'
 import { ChipProps } from '@mui/material/Chip'
 import { SxProps, Theme } from '@mui/material'
 import { ThemeColor } from 'src/@core/layouts/types'
@@ -22,19 +21,6 @@ export type CardStatsHorizontalProps = {
   avatarSize?: number
   avatarColor?: ThemeColor
   iconSize?: number | string
-}
-
-export type CardStatsWithAreaChartProps = {
-  stats: string
-  title: string
-  avatarIcon: string
-  sx?: SxProps<Theme>
-  avatarSize?: number
-  chartColor?: ThemeColor
-  avatarColor?: ThemeColor
-  avatarIconSize?: number | string
-  chartSeries: ApexOptions['series']
-  customColors?: string[]
 }
 
 export type CardStatsVerticalProps = {

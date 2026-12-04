@@ -4,7 +4,7 @@ import TextField from '@mui/material/TextField'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Switch from '@mui/material/Switch'
 import Typography from '@mui/material/Typography'
-import { Control, Controller } from 'react-hook-form'
+import { Controller } from 'react-hook-form'
 
 interface PlanQuotaLimitFieldProps {
   name: string
@@ -12,7 +12,7 @@ interface PlanQuotaLimitFieldProps {
   helperText?: string
   defaultNumericValue: number
   allowZero?: boolean
-  control: Control<any>
+  control: any
   errorMessage?: string
 }
 

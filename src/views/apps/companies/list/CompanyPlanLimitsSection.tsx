@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Switch from '@mui/material/Switch'
 import Chip from '@mui/material/Chip'
-import { Control, Controller, UseFormSetValue, useWatch } from 'react-hook-form'
+import { Controller, UseFormSetValue, useWatch } from 'react-hook-form'
 import { PlanType } from 'src/types/apps/planTypes'
 import {
   calcBinaryStorageMbFromFiles,
@@ -16,7 +16,7 @@ import {
 import PlanQuotaLimitField from 'src/views/apps/plans/components/PlanQuotaLimitField'
 
 interface CompanyPlanLimitsSectionProps {
-  control: Control<any>
+  control: any
   errors: any
   plans: PlanType[]
   selectedPlanId: number | '' | null
