@@ -233,6 +233,15 @@ export interface DocumentExtractedData {
   [key: string]: any
 }
 
+/** Referencia compacta a un usuario (quien cargó o validó un comprobante). */
+export interface DocumentUserRef {
+  id: number
+  name?: string | null
+  lastName?: string | null
+  username?: string | null
+  email?: string | null
+}
+
 export interface DocumentItem {
   id: number
   companyId: number
@@ -301,6 +310,7 @@ export interface DocumentItem {
   period?: string | null
   validatedByUserId?: number | null
   validatedAt?: string | null
+  validatedBy?: DocumentUserRef | null
   validationNotes?: string | null
   fiscalDirection?: DocumentFiscalDirection | null
   fiscalDirectionManual?: boolean
@@ -313,13 +323,7 @@ export interface DocumentItem {
   extractionEngine?: string | null
   processedAt?: string | null
   userId?: number | null
-  user?: {
-    id: number
-    name?: string | null
-    lastName?: string | null
-    username?: string | null
-    email?: string | null
-  } | null
+  user?: DocumentUserRef | null
   uploadedByUserId?: number | null
   errorMessage?: string | null
   ftpDeviceId?: number | null
@@ -376,6 +380,7 @@ export interface ConciliationGroupItem {
   totalCount: number
   allValidated: boolean
   latestValidatedAt: string | null
+  latestValidatorLabel?: string | null
   warningsCount: number
   hasDuplicateWarning: boolean
   sources: ConciliationSourceInfo[]

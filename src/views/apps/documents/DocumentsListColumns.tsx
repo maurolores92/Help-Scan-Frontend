@@ -8,6 +8,7 @@ import { GridColDef } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
 import { DocumentItem } from 'src/store/apps/documents'
 import StatusChip from 'src/components/common/StatusChip'
+import DocumentReviewCell from 'src/components/documents/validation/DocumentReviewCell'
 import DocumentConciliationCell from 'src/components/documents/DocumentConciliationCell'
 import DocumentActionsCell, { DocumentActionHandlers, DocumentErpExportOptions } from './DocumentActionsCell'
 
@@ -391,31 +392,11 @@ export const buildDocumentsColumns = (
     {
       field: 'validated',
       headerName: 'Validado',
-      width: 95,
-      minWidth: 90,
+      width: 120,
+      minWidth: 110,
       align: 'center',
       headerAlign: 'center',
-      renderCell: ({ row }: { row: DocumentItem }) => {
-        const isHumanValidated =
-          row.status === 'VALIDATED' ||
-          (Boolean(row.validatedByUserId) && row.status !== 'REJECTED')
-
-        if (!isHumanValidated) {
-          return null
-        }
-
-        const validatedTooltip = row.validatedAt
-          ? `Validado por usuario el ${new Date(row.validatedAt).toLocaleString('es-AR')}`
-          : 'Validado por usuario'
-
-        return (
-          <Tooltip title={validatedTooltip}>
-            <Box sx={{ color: 'success.main', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Icon icon='akar-icons:circle-check-fill' fontSize={20} />
-            </Box>
-          </Tooltip>
-        )
-      }
+      renderCell: ({ row }: { row: DocumentItem }) => <DocumentReviewCell doc={row} />
     },
     {
       field: 'actions',

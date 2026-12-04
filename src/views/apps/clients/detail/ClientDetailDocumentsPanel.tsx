@@ -14,6 +14,8 @@ import Typography from '@mui/material/Typography'
 import { DataGrid, GridColDef } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
 import StatusChip from 'src/components/common/StatusChip'
+import ValidatorNameCaption from 'src/components/documents/validation/ValidatorNameCaption'
+import { resolveDocumentReviewerName } from 'src/components/documents/validation/documentValidationStatus'
 import DocumentConciliationCell from 'src/components/documents/DocumentConciliationCell'
 import ConciliatedCircuitsTable from 'src/components/documents/ConciliatedCircuitsTable'
 import { ConciliationGroupItem, DocumentItem } from 'src/store/apps/documents'
@@ -183,8 +185,13 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
     {
       field: 'status',
       headerName: 'Validación',
-      width: 120,
-      renderCell: ({ row }: { row: ClientDocumentItem }) => <StatusChip status={row.status} />
+      width: 130,
+      renderCell: ({ row }: { row: ClientDocumentItem }) => (
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.25, minWidth: 0, maxWidth: '100%' }}>
+          <StatusChip status={row.status} />
+          <ValidatorNameCaption name={resolveDocumentReviewerName(row)} />
+        </Box>
+      )
     },
     {
       field: 'purchaseCircuit',

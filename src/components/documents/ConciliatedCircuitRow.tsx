@@ -14,6 +14,8 @@ import Typography from '@mui/material/Typography'
 import { alpha } from '@mui/material/styles'
 import Icon from 'src/@core/components/icon'
 import StatusChip from 'src/components/common/StatusChip'
+import DocumentReviewCell from 'src/components/documents/validation/DocumentReviewCell'
+import ReviewOutcomeIndicator from 'src/components/documents/validation/ReviewOutcomeIndicator'
 import { ConciliationGroupItem, ConciliationLegDocRef, DocumentItem } from 'src/store/apps/documents'
 import DocumentActionsCell, {
   DocumentActionHandlers,
@@ -278,17 +280,15 @@ export const ConciliatedCircuitRow: React.FC<ConciliatedCircuitRowProps> = ({
         {/* Validado */}
         <TableCell align='center' sx={{ width: 92 }}>
           {group.allValidated ? (
-            <Tooltip
-              title={
+            <ReviewOutcomeIndicator
+              outcome='validated'
+              reviewerName={group.latestValidatorLabel || null}
+              tooltip={
                 group.latestValidatedAt
-                  ? `Todos los comprobantes validados (${group.validatedCount}/${group.totalCount}) · Última validación: ${new Date(group.latestValidatedAt).toLocaleString('es-AR')}`
+                  ? `Todos los comprobantes validados (${group.validatedCount}/${group.totalCount}) · Última validación: ${new Date(group.latestValidatedAt).toLocaleString('es-AR')}${group.latestValidatorLabel ? ` por ${group.latestValidatorLabel}` : ''}`
                   : `Todos los comprobantes validados (${group.validatedCount}/${group.totalCount})`
               }
-            >
-              <Box sx={{ color: 'success.main', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Icon icon='akar-icons:circle-check-fill' fontSize={20} />
-              </Box>
-            </Tooltip>
+            />
           ) : (
             <Tooltip
               title={`${group.validatedCount} de ${group.totalCount} comprobantes validados. Expandí la fila para validar los pendientes.`}
@@ -386,10 +386,6 @@ export const ConciliatedCircuitRow: React.FC<ConciliatedCircuitRowProps> = ({
                 </TableHead>
                 <TableBody>
                   {group.documents.map((doc, idx) => {
-                    const isValidated =
-                      doc.status === 'VALIDATED' ||
-                      (Boolean(doc.validatedByUserId) && doc.status !== 'REJECTED')
-
                     return (
                       <TableRow key={doc.id} hover>
                         <TableCell>
@@ -443,15 +439,11 @@ export const ConciliatedCircuitRow: React.FC<ConciliatedCircuitRowProps> = ({
                           <StatusChip status={doc.source} sx={{ height: 18, fontSize: '0.65rem' }} />
                         </TableCell>
                         <TableCell align='center'>
-                          {isValidated ? (
-                            <Tooltip title='Validado por usuario'>
-                              <Box sx={{ color: 'success.main', display: 'flex', justifyContent: 'center' }}>
-                                <Icon icon='akar-icons:circle-check-fill' fontSize={18} />
-                              </Box>
-                            </Tooltip>
-                          ) : (
-                            <StatusChip status={doc.status} sx={{ height: 18, fontSize: '0.64rem' }} />
-                          )}
+                          <DocumentReviewCell
+                            doc={doc}
+                            iconSize={18}
+                            fallback={<StatusChip status={doc.status} sx={{ height: 18, fontSize: '0.64rem' }} />}
+                          />
                         </TableCell>
                         <TableCell align='right'>
                           {subHandlers && erpExport ? (

@@ -1,6 +1,7 @@
 import {
   CompactLinkedDocSummary,
   DocumentBalanceSummary,
+  DocumentUserRef,
   PurchaseCircuitSummary,
   SourceImputationSummary
 } from 'src/store/apps/documents'
@@ -113,6 +114,9 @@ export interface ClientDocumentItem {
   source: string
   paymentStatus?: string
   summary?: string | null
+  validatedByUserId?: number | null
+  validatedAt?: string | null
+  validatedBy?: DocumentUserRef | null
   clientRole: ClientDocumentRole
   linkedCount?: number
   linkedSummary?: CompactLinkedDocSummary[]

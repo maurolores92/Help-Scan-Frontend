@@ -1,4 +1,5 @@
 import { DocumentItem } from 'src/store/apps/documents'
+import { isDocumentHumanValidated } from 'src/components/documents/validation/documentValidationStatus'
 
 export type ErpExportDocumentKind =
   | 'SUPPLIER_INVOICE'
@@ -89,8 +90,7 @@ export const resolveErpExportKind = (documentType?: string | null): ErpExportDoc
 }
 
 /** Validación humana: mismo criterio que la columna "Validado" del listado. */
-export const isHumanValidated = (doc: DocumentItem): boolean =>
-  doc.status === 'VALIDATED' || (Boolean(doc.validatedByUserId) && doc.status !== 'REJECTED')
+export const isHumanValidated = (doc: DocumentItem): boolean => isDocumentHumanValidated(doc)
 
 /**
  * Devuelve la configuración de precarga si el documento puede mostrarse con el botón de ERP
