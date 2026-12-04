@@ -22,9 +22,9 @@ const DefaultPalette = (mode: Palette['mode'], skin: Skin): Palette => {
 
   return {
     customColors: {
-      dark: darkColor,
-      main: mainColor,
-      light: lightColor,
+      darkRgb: darkColor,
+      mainRgb: mainColor,
+      lightRgb: lightColor,
       lightPaperBg: whiteColor,
       darkPaperBg: darkPaperBgColor,
       bodyBg: mode === 'light' ? '#F8FAFC' : '#0F172A',
