@@ -174,10 +174,10 @@ const SidebarAddUser = (props: SidebarAddUserType) => {
     setValue,
     clearErrors,
     formState: { errors }
-  } = useForm({
+  } = useForm<UserData>({
     defaultValues,
     mode: 'onChange',
-    resolver: yupResolver(getSchema(!!editData, !!isPasswordMode, isSuperAdmin))
+    resolver: yupResolver(getSchema(!!editData, !!isPasswordMode, isSuperAdmin) as any)
   })
 
   useEffect(() => {

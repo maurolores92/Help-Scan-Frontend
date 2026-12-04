@@ -1,11 +1,10 @@
-import { AbilityBuilder, Ability } from '@casl/ability'
+import { AbilityBuilder, createMongoAbility, MongoAbility } from '@casl/ability'
 
 export type Subjects = string
 export type Actions = 'manage' | 'create' | 'read' | 'update' | 'delete' | string
 
-export type AppAbility = Ability<[Actions, Subjects]> | undefined
+export type AppAbility = MongoAbility<[Actions, Subjects]> | undefined
 
-export const AppAbility = Ability as any
 export type ACLObj = {
   action: Actions
   subject: string
@@ -83,7 +82,7 @@ const defineRulesFor = (
   permissions: string[] = [],
   enabledModules?: string[]
 ) => {
-  const { can, cannot, rules } = new AbilityBuilder(AppAbility)
+  const { can, cannot, rules } = new AbilityBuilder<MongoAbility<[Actions, Subjects]>>(createMongoAbility)
   const normalizedRole = normalizeRoleSlug(role)
 
   if (normalizedRole === 'superadmin' || normalizedRole === 'super_admin' || normalizedRole === 'super admin') {
@@ -259,10 +258,12 @@ export const buildAbilityFor = (
   permissions: string[] = [],
   enabledModules?: string[]
 ): AppAbility => {
-  return new AppAbility(defineRulesFor(role, subject, permissions, enabledModules), {
-    // @ts-ignore
-    detectSubjectType: object => object!.type
-  })
+  return createMongoAbility<[Actions, Subjects]>(
+    defineRulesFor(role, subject, permissions, enabledModules),
+    {
+      detectSubjectType: (object: any) => object!.type
+    }
+  )
 }
 
 export const defaultACLObj: ACLObj = {

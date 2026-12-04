@@ -8,7 +8,7 @@ import { useRouter } from 'next/router'
 import type { ACLObj, AppAbility } from 'src/configs/acl'
 
 // ** Context Imports
-import { AbilityContext } from 'src/layouts/components/acl/Can'
+import { AbilityContext, AbilityProvider } from 'src/layouts/components/acl/Can'
 
 // ** Config Import
 import { buildAbilityFor } from 'src/configs/acl'
@@ -76,7 +76,11 @@ const AclGuard = (props: AclGuardProps) => {
   if (guestGuard || router.route === '/404' || router.route === '/500' || !authGuard) {
     // If user is logged in and his ability is built
     if (auth.user && ability) {
-      return <AbilityContext.Provider value={ability}>{children}</AbilityContext.Provider>
+      return (
+        <AbilityProvider value={ability}>
+          <AbilityContext.Provider value={ability}>{children}</AbilityContext.Provider>
+        </AbilityProvider>
+      )
     } else {
       // If user is not logged in (render pages like login, register etc..)
       return <>{children}</>
@@ -89,7 +93,11 @@ const AclGuard = (props: AclGuardProps) => {
       return <Spinner />
     }
 
-    return <AbilityContext.Provider value={ability}>{children}</AbilityContext.Provider>
+    return (
+      <AbilityProvider value={ability}>
+        <AbilityContext.Provider value={ability}>{children}</AbilityContext.Provider>
+      </AbilityProvider>
+    )
   }
 
   // Render Not Authorized component if the current user has limited access

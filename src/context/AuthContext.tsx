@@ -64,6 +64,11 @@ const AuthProvider = ({ children }: Props) => {
             }
           })
       } else {
+        localStorage.removeItem('userData')
+        localStorage.removeItem('user')
+        localStorage.removeItem('refreshToken')
+        localStorage.removeItem('role')
+        setUser(null)
         setLoading(false)
       }
     }

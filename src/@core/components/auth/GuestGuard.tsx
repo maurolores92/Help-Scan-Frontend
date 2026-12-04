@@ -18,15 +18,19 @@ const GuestGuard = (props: GuestGuardProps) => {
   const router = useRouter()
 
   useEffect(() => {
-    if (!router.isReady) {
+    if (!router.isReady || auth.loading) {
       return
     }
 
-    if (window.localStorage.getItem('userData')) {
+    const hasStoredSession = Boolean(
+      window.localStorage.getItem('userData') && window.localStorage.getItem('accessToken')
+    )
+
+    if (auth.user !== null || hasStoredSession) {
       router.replace('/')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router.route])
+  }, [router.route, router.isReady, auth.loading, auth.user])
 
   if (auth.loading || (!auth.loading && auth.user !== null)) {
     return fallback
