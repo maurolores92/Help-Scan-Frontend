@@ -86,7 +86,7 @@ export const PermissionsListView = () => {
   return (
     <>
       <Grid container spacing={6}>
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <PageHeader
             title={
               <Typography variant='h4' sx={{ mb: 6 }}>
@@ -95,7 +95,7 @@ export const PermissionsListView = () => {
             }
           />
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <PermissionsDataGrid
             data={store.data}
             value={value}

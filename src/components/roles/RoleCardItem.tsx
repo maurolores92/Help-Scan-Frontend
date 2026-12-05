@@ -23,7 +23,7 @@ const RoleCardItem: React.FC<RoleCardItemProps> = ({ role, onEdit, onDelete }) =
   const isGlobalBaseRole = !role.companyId || BASE_ROLE_SLUGS.includes(role.slug)
 
   return (
-    <Grid item xs={12} sm={6} lg={4}>
+    <Grid size={{ xs: 12, sm: 6, lg: 4 }}>
       <Card>
         <CardContent>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>

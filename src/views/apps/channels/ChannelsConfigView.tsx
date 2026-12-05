@@ -83,7 +83,7 @@ const ChannelsConfigView: React.FC = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Box sx={{ mb: 1 }}>
           <Typography variant='h4' sx={{ fontWeight: 600 }}>
             Configuración de Canales de Ingesta
@@ -95,7 +95,7 @@ const ChannelsConfigView: React.FC = () => {
       </Grid>
 
       {isAdmin && availableTabs.length > 0 && (
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <ChannelUserSelectorBar
             selectedUserId={selectedUserId}
             onSelectUser={userId => setSelectedUserId(userId)}
@@ -104,14 +104,14 @@ const ChannelsConfigView: React.FC = () => {
       )}
 
       {availableTabs.length === 0 ? (
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Alert severity='info'>
             No tenés canales externos (Email, WhatsApp o Telegram) habilitados o permitidos actualmente para tu rol.
           </Alert>
         </Grid>
       ) : (
         <>
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Card sx={{ mb: 2 }}>
               <Tabs
                 value={availableTabs.includes(activeTab) ? activeTab : availableTabs[0]}
@@ -148,7 +148,7 @@ const ChannelsConfigView: React.FC = () => {
             </Card>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             {activeTab === 'email' && availableTabs.includes('email') && (
               <EmailChannelTab
                 targetUserId={effectiveTargetUserId}

@@ -34,7 +34,7 @@ export const ClientKpiCards: React.FC<ClientKpiCardsProps> = ({ quota, loading =
     return (
       <>
         {[1, 2, 3, 4].map(idx => (
-          <Grid item xs={12} sm={6} md={3} key={idx}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }} key={idx}>
             <Card sx={{ height: '100%', borderRadius: 2 }}>
               <CardContent sx={{ p: 4 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
@@ -160,7 +160,7 @@ export const ClientKpiCards: React.FC<ClientKpiCardsProps> = ({ quota, loading =
   return (
     <>
       {kpis.map(kpi => (
-        <Grid item xs={12} sm={6} md={3} key={kpi.title}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }} key={kpi.title}>
           <Card
             sx={{
               height: '100%',
@@ -296,7 +296,7 @@ export const ClientKpiCards: React.FC<ClientKpiCardsProps> = ({ quota, loading =
             : 'No incluido en tu plan actual • Disponible como módulo adicional.'
 
         return (
-          <Grid item xs={12} sm={6} md={4} key={tool.key}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={tool.key}>
             <Card
               sx={{
                 height: '100%',

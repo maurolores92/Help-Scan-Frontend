@@ -184,7 +184,7 @@ export const ClientDetailHeaderCard: React.FC<ClientDetailHeaderCardProps> = ({
 
       <Grid container spacing={2.5}>
         {kpis.map(kpi => (
-          <Grid item xs={6} sm={3} key={kpi.label}>
+          <Grid size={{ xs: 6, sm: 3 }} key={kpi.label}>
             <Card>
               <CardContent sx={{ py: 2, '&:last-child': { pb: 2 } }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

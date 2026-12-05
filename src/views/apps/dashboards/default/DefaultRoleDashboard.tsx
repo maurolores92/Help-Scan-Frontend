@@ -24,7 +24,7 @@ export const DefaultRoleDashboard = ({ roleName }: { roleName?: string }) => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           sx={{
             background: theme =>
@@ -53,7 +53,7 @@ export const DefaultRoleDashboard = ({ roleName }: { roleName?: string }) => {
         </Card>
       </Grid>
 
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card sx={{ minHeight: 300, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <CardContent sx={{ textAlign: 'center', py: 8 }}>
             <CustomAvatar

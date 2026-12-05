@@ -97,7 +97,7 @@ const WelcomeCard: React.FC<WelcomeCardProps> = ({ user, quota, loading = false 
       <CardContent sx={{ p: { xs: 4, sm: 6 }, position: 'relative', zIndex: 1 }}>
         <Grid container spacing={4} alignItems='center'>
           {/* Columna de Texto y Saludo */}
-          <Grid item xs={12} md={8}>
+          <Grid size={{ xs: 12, md: 8 }}>
             {/* Badges superiores: Empresa + Fecha */}
             <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1.5, mb: 2 }}>
               <Chip
@@ -203,7 +203,7 @@ const WelcomeCard: React.FC<WelcomeCardProps> = ({ user, quota, loading = false 
           </Grid>
 
           {/* Columna Derecha: Composición Visual de Estado de Servicios */}
-          <Grid item xs={12} md={4} sx={{ display: { xs: 'none', md: 'flex' }, justifyContent: 'flex-end' }}>
+          <Grid size={{ xs: 12, md: 4 }} sx={{ display: { xs: 'none', md: 'flex' }, justifyContent: 'flex-end' }}>
             <Box
               sx={{
                 p: 3,

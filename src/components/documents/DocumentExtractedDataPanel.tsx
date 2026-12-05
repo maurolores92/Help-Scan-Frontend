@@ -76,7 +76,7 @@ const MetadataFieldCard: React.FC<{ label: string; value?: string | number | nul
   if (value === null || value === undefined || value === '') return null
 
   return (
-    <Grid item xs={12} sm={6} md={4}>
+    <Grid size={{ xs: 12, sm: 6, md: 4 }}>
       <Box sx={{ p: 2.5, borderRadius: 1.5, border: 1, borderColor: 'divider', height: '100%' }}>
         <Typography variant='caption' sx={{ color: 'text.disabled', fontWeight: 600 }}>
           {label.toUpperCase()}

@@ -98,7 +98,7 @@ export const DemosListView: React.FC = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardHeader
             title='Solicitudes de Demostración (Demos)'
@@ -156,7 +156,6 @@ export const DemosListView: React.FC = () => {
           </CardContent>
 
           <DataGrid
-            autoHeight
             rowHeight={68}
             rows={data}
             columns={columns}

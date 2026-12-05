@@ -69,7 +69,7 @@ const CustomCheckbox = (props: CustomCheckboxBasicProps) => {
 
   const renderComponent = () => {
     return (
-      <Grid item {...gridProps}>
+      <Grid {...gridProps}>
         <Box
           onClick={() => handleChange(value)}
           sx={{

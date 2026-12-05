@@ -248,7 +248,7 @@ const WhatsappInboxView: React.FC = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Box
           sx={{
             display: 'flex',
@@ -288,7 +288,7 @@ const WhatsappInboxView: React.FC = () => {
         </Box>
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <Card>
           <CardContent sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Box>
@@ -304,7 +304,7 @@ const WhatsappInboxView: React.FC = () => {
         </Card>
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <Card>
           <CardContent sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Box>
@@ -320,7 +320,7 @@ const WhatsappInboxView: React.FC = () => {
         </Card>
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <Card>
           <CardContent sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Box>
@@ -336,7 +336,7 @@ const WhatsappInboxView: React.FC = () => {
         </Card>
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <Card>
           <CardContent sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Box>
@@ -352,7 +352,7 @@ const WhatsappInboxView: React.FC = () => {
         </Card>
       </Grid>
 
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardContent>
             <Box
@@ -413,7 +413,6 @@ const WhatsappInboxView: React.FC = () => {
             </Box>
 
             <DataGrid
-              autoHeight
               rowHeight={68}
               rows={whatsappMessages}
               rowCount={whatsappMessagesTotal}

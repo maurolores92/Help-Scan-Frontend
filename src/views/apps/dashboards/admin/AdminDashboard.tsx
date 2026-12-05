@@ -51,7 +51,7 @@ export const AdminDashboard = () => {
   return (
     <Grid container spacing={6} className='match-height'>
       {/* 1. Card Superior de Bienvenida Personalizada */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <WelcomeCard user={user} quota={quota} loading={loading} />
       </Grid>
 

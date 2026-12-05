@@ -65,7 +65,7 @@ const AboutOverivew = ({ user }: Props) => {
     <Grid container spacing={6}>
 
       {/* Overview / stats card */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardContent>
             <Typography

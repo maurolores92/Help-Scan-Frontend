@@ -51,7 +51,7 @@ export const CompanyPlanLimitsSection: React.FC<CompanyPlanLimitsSectionProps> =
   }
 
   return (
-    <Grid item xs={12}>
+    <Grid size={{ xs: 12 }}>
       <Box
         sx={{
           p: 3.5,
@@ -99,7 +99,7 @@ export const CompanyPlanLimitsSection: React.FC<CompanyPlanLimitsSectionProps> =
         </Box>
 
         <Grid container spacing={3}>
-          <Grid item xs={12} md={useCustomLimits ? 12 : 5}>
+          <Grid size={{ xs: 12, md: useCustomLimits ? 12 : 5 }}>
             <Controller
               name='planId'
               control={control}
@@ -124,7 +124,7 @@ export const CompanyPlanLimitsSection: React.FC<CompanyPlanLimitsSectionProps> =
           </Grid>
 
           {!useCustomLimits && activePlan && (
-            <Grid item xs={12} md={7} sx={{ display: 'flex', alignItems: 'center' }}>
+            <Grid size={{ xs: 12, md: 7 }} sx={{ display: 'flex', alignItems: 'center' }}>
               <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
                 <Chip
                   size='small'
@@ -167,7 +167,7 @@ export const CompanyPlanLimitsSection: React.FC<CompanyPlanLimitsSectionProps> =
 
           {useCustomLimits && (
             <>
-              <Grid item xs={12} sm={6} md={4}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <PlanQuotaLimitField
                   name='maxUsers'
                   label='Máx. Usuarios'
@@ -176,7 +176,7 @@ export const CompanyPlanLimitsSection: React.FC<CompanyPlanLimitsSectionProps> =
                   errorMessage={errors?.maxUsers?.message}
                 />
               </Grid>
-              <Grid item xs={12} sm={6} md={4}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <PlanQuotaLimitField
                   name='maxDocuments'
                   label='Máx. Archivos Almacenados'
@@ -186,7 +186,7 @@ export const CompanyPlanLimitsSection: React.FC<CompanyPlanLimitsSectionProps> =
                   errorMessage={errors?.maxDocuments?.message}
                 />
               </Grid>
-              <Grid item xs={12} sm={6} md={4}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
                   fullWidth
                   label='Storage en Disco (Solo Lectura)'

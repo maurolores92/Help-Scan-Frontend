@@ -88,7 +88,6 @@ const PermissionsDataGrid: React.FC<PermissionsDataGridProps> = ({ data, value, 
         modules={modules}
       />
       <DataGrid
-        autoHeight
         rows={filteredData}
         columns={columns}
         disableRowSelectionOnClick

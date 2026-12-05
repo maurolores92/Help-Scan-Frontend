@@ -151,7 +151,7 @@ const FtpDeviceFormModal: React.FC<FtpDeviceFormModalProps> = ({
       <form onSubmit={handleSubmit(handleFormSubmit)} noValidate>
         <DialogContent dividers>
           <Grid container spacing={2.5}>
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Controller
                 name='deviceName'
                 control={control}
@@ -168,7 +168,7 @@ const FtpDeviceFormModal: React.FC<FtpDeviceFormModalProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={7}>
+            <Grid size={{ xs: 12, sm: 7 }}>
               <Controller
                 name='deviceModel'
                 control={control}
@@ -183,7 +183,7 @@ const FtpDeviceFormModal: React.FC<FtpDeviceFormModalProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={5}>
+            <Grid size={{ xs: 12, sm: 5 }}>
               <Controller
                 name='protocol'
                 control={control}
@@ -197,7 +197,7 @@ const FtpDeviceFormModal: React.FC<FtpDeviceFormModalProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Controller
                 name='subFolder'
                 control={control}
@@ -213,7 +213,7 @@ const FtpDeviceFormModal: React.FC<FtpDeviceFormModalProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Controller
                 name='allowedIpsText'
                 control={control}
@@ -230,7 +230,7 @@ const FtpDeviceFormModal: React.FC<FtpDeviceFormModalProps> = ({
             </Grid>
 
             {!isEditing && (
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Controller
                   name='customPassword'
                   control={control}
@@ -250,7 +250,7 @@ const FtpDeviceFormModal: React.FC<FtpDeviceFormModalProps> = ({
 
             {isEditing && (
               <>
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Controller
                     name='status'
                     control={control}
@@ -262,7 +262,7 @@ const FtpDeviceFormModal: React.FC<FtpDeviceFormModalProps> = ({
                     )}
                   />
                 </Grid>
-                <Grid item xs={12} sm={6} sx={{ display: 'flex', alignItems: 'center' }}>
+                <Grid size={{ xs: 12, sm: 6 }} sx={{ display: 'flex', alignItems: 'center' }}>
                   <Box>
                     <Controller
                       name='regeneratePassword'

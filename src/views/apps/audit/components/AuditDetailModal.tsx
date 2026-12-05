@@ -93,7 +93,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
       <DialogContent dividers sx={{ p: 4 }}>
         <Grid container spacing={3}>
           {/* 1. Resumen de la Operación */}
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Card
               variant='outlined'
               sx={{
@@ -104,7 +104,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
               }}
             >
               <Grid container spacing={2} alignItems='center'>
-                <Grid item xs={12} sm={3}>
+                <Grid size={{ xs: 12, sm: 3 }}>
                   <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     Acción Realizada
                   </Typography>
@@ -118,7 +118,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={3}>
+                <Grid size={{ xs: 12, sm: 3 }}>
                   <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     Categoría
                   </Typography>
@@ -132,7 +132,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={3}>
+                <Grid size={{ xs: 12, sm: 3 }}>
                   <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     ID de Registro
                   </Typography>
@@ -141,7 +141,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
                   </Typography>
                 </Grid>
 
-                <Grid item xs={12} sm={3}>
+                <Grid size={{ xs: 12, sm: 3 }}>
                   <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     Fecha y Hora
                   </Typography>
@@ -154,7 +154,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
           </Grid>
 
           {/* 2. Usuario Responsable */}
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Card variant='outlined' sx={{ p: 2.5, borderRadius: 2, height: '100%' }}>
               <Typography variant='caption' sx={{ color: 'text.secondary', fontWeight: 700, mb: 1.5, display: 'block' }}>
                 USUARIO RESPONSABLE
@@ -183,7 +183,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
           </Grid>
 
           {/* 3. Datos de Conexión */}
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Card variant='outlined' sx={{ p: 2.5, borderRadius: 2, height: '100%' }}>
               <Typography variant='caption' sx={{ color: 'text.secondary', fontWeight: 700, mb: 1.5, display: 'block' }}>
                 INFORMACIÓN DE CONEXIÓN
@@ -210,7 +210,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
           </Grid>
 
           {/* 4. Descripción de la Tarea Realizada */}
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Card variant='outlined' sx={{ p: 2.5, borderRadius: 2 }}>
               <Typography variant='caption' sx={{ color: 'text.secondary', fontWeight: 700, mb: 1, display: 'block' }}>
                 DESCRIPCIÓN DE LA TAREA REALIZADA
@@ -233,7 +233,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
 
           {/* 5. Carga Útil / Datos Modificados (Payload) */}
           {parsedPayload && (
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <Card variant='outlined' sx={{ p: 2.5, borderRadius: 2 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                   <Typography variant='caption' sx={{ color: 'text.secondary', fontWeight: 700 }}>
@@ -277,7 +277,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
                 {!showRawJson && typeof parsedPayload === 'object' && !Array.isArray(parsedPayload) && (
                   <Grid container spacing={1.5} sx={{ mt: 0.5 }}>
                     {Object.entries(parsedPayload).slice(0, 8).map(([key, val]) => (
-                      <Grid item xs={12} sm={6} md={3} key={key}>
+                      <Grid size={{ xs: 12, sm: 6, md: 3 }} key={key}>
                         <Box sx={{ p: 1, borderRadius: 1, border: theme => `1px solid ${theme.palette.divider}` }}>
                           <Typography variant='caption' noWrap sx={{ color: 'text.disabled', display: 'block' }}>
                             {key}:

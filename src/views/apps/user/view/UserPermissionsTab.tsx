@@ -76,7 +76,7 @@ return acc
                 const isFromRole = userRolePermissions.some((p: any) => p.id === perm.id)
                 
 return (
-                  <Grid item xs={12} sm={6} md={4} key={perm.id}>
+                  <Grid size={{ xs: 12, sm: 6, md: 4 }} key={perm.id}>
                     <FormControlLabel
                       control={
                         <Checkbox

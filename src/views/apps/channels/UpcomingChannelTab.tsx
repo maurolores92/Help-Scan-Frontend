@@ -21,7 +21,7 @@ const UpcomingChannelTab: React.FC<UpcomingChannelTabProps> = ({
     <Card>
       <CardContent sx={{ py: 8, px: { xs: 4, md: 8 } }}>
         <Grid container spacing={6} alignItems='center'>
-          <Grid item xs={12} md={7}>
+          <Grid size={{ xs: 12, md: 7 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
               <Box
                 sx={{
@@ -61,7 +61,7 @@ const UpcomingChannelTab: React.FC<UpcomingChannelTabProps> = ({
             </Box>
           </Grid>
 
-          <Grid item xs={12} md={5} sx={{ textAlign: 'center' }}>
+          <Grid size={{ xs: 12, md: 5 }} sx={{ textAlign: 'center' }}>
             <Box
               sx={{
                 p: 6,

@@ -88,7 +88,7 @@ export const CompanyDetailView: React.FC = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Button
           variant='text'
           color='secondary'
@@ -166,7 +166,7 @@ export const CompanyDetailView: React.FC = () => {
         </Card>
       </Grid>
 
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <TabContext value={activeTab}>
           <TabList
             onChange={handleTabChange}

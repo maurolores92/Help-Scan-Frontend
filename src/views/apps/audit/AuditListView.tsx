@@ -96,7 +96,7 @@ const AuditListView = ({ companyId }: { companyId?: number }) => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardHeader
             title={isSuperAdmin ? 'Auditoría de Plataforma' : 'Auditoría de la Compañía'}
@@ -108,7 +108,7 @@ const AuditListView = ({ companyId }: { companyId?: number }) => {
           />
           <CardContent>
             <Grid container spacing={6} alignItems='center'>
-              <Grid item lg={3} sm={6} xs={12}>
+              <Grid size={{ lg: 3, sm: 6, xs: 12 }}>
                 <TableSearchInput
                   fullWidth
                   label='Buscar'
@@ -120,7 +120,7 @@ const AuditListView = ({ companyId }: { companyId?: number }) => {
                   }}
                 />
               </Grid>
-              <Grid item lg={3} sm={6} xs={12}>
+              <Grid size={{ lg: 3, sm: 6, xs: 12 }}>
                 <FormControl fullWidth size='small'>
                   <InputLabel id='action-select'>Acción</InputLabel>
                   <Select
@@ -149,7 +149,7 @@ const AuditListView = ({ companyId }: { companyId?: number }) => {
                   </Select>
                 </FormControl>
               </Grid>
-              <Grid item lg={3} sm={6} xs={12}>
+              <Grid size={{ lg: 3, sm: 6, xs: 12 }}>
                 <FormControl fullWidth size='small'>
                   <InputLabel id='category-select'>Categoría</InputLabel>
                   <Select
@@ -172,7 +172,7 @@ const AuditListView = ({ companyId }: { companyId?: number }) => {
                 </FormControl>
               </Grid>
               {(searchFilter || actionFilter || categoryFilter) && (
-                <Grid item lg={3} sm={6} xs={12}>
+                <Grid size={{ lg: 3, sm: 6, xs: 12 }}>
                   <Button
                     variant='tonal'
                     color='secondary'
@@ -193,10 +193,9 @@ const AuditListView = ({ companyId }: { companyId?: number }) => {
           </CardContent>
         </Card>
       </Grid>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <DataGrid
-            autoHeight
             pagination
             rows={data}
             rowCount={total}

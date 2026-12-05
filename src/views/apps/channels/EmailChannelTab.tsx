@@ -270,7 +270,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
   return (
     <Grid container spacing={6}>
       {/* Tarjeta superior de Estado */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardContent
             sx={{
@@ -350,7 +350,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
       </Grid>
 
       {/* Formulario principal */}
-      <Grid item xs={12} md={8}>
+      <Grid size={{ xs: 12, md: 8 }}>
         <Card>
           <CardContent>
             <Typography variant='h6' sx={{ mb: 1 }}>
@@ -388,7 +388,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
 
             <form onSubmit={handleSave}>
               <Grid container spacing={4}>
-                <Grid item xs={12} sm={8}>
+                <Grid size={{ xs: 12, sm: 8 }}>
                   <TextField
                     fullWidth
                     required
@@ -399,7 +399,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={4}>
+                <Grid size={{ xs: 12, sm: 4 }}>
                   <TextField
                     fullWidth
                     required
@@ -410,7 +410,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <TextField
                     fullWidth
                     required
@@ -422,7 +422,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <TextField
                     fullWidth
                     required={!emailChannel?.hasPassword}
@@ -451,7 +451,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <TextField
                     fullWidth
                     label='Carpeta a Monitorear'
@@ -461,7 +461,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                   />
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <TextField
                     select
                     fullWidth
@@ -477,11 +477,11 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                   </TextField>
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Divider sx={{ my: 1 }} />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <TextField
                     select
                     fullWidth
@@ -497,7 +497,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                 </Grid>
 
                 {senderPolicy === 'WHITELIST' && (
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <EmailSendersWhitelistBox
                       allowedSenders={allowedSenders}
                       onChange={setAllowedSenders}
@@ -505,11 +505,11 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                   </Grid>
                 )}
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Divider sx={{ my: 1 }} />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                     <FormControlLabel
                       control={
@@ -550,7 +550,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                   </Box>
                 </Grid>
 
-                <Grid item xs={12} sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mt: 2 }}>
+                <Grid size={{ xs: 12 }} sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mt: 2 }}>
                   <Button
                     type='button'
                     variant='outlined'
@@ -591,7 +591,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
       </Grid>
 
       {/* Panel lateral de Webhook en vivo, ayuda y seguridad */}
-      <Grid item xs={12} md={4}>
+      <Grid size={{ xs: 12, md: 4 }}>
         <Card sx={{ mb: 4 }}>
           <CardContent>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>

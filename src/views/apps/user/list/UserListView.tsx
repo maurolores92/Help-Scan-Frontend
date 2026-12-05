@@ -113,7 +113,7 @@ const UserListView = ({ companyId }: { companyId?: number }) => {
 
   return (
     <Grid container spacing={6.5}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <UserQuotaBanner companyId={companyId} refreshTrigger={store.total} />
         <Card>
           <TableHeader
@@ -124,7 +124,6 @@ const UserListView = ({ companyId }: { companyId?: number }) => {
             toggleShowDeleted={() => setShowDeleted(!showDeleted)}
           />
           <DataGrid
-            autoHeight
             rowHeight={62}
             rows={store.data}
             columns={columns}

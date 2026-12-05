@@ -240,7 +240,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
   return (
     <Grid container spacing={6}>
       {/* Tarjeta superior de Estado */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardContent
             sx={{
@@ -339,7 +339,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
       </Grid>
 
       {/* Bloque QR / Estado de Conexión + Reglas */}
-      <Grid item xs={12} md={5}>
+      <Grid size={{ xs: 12, md: 5 }}>
         <Card sx={{ height: '100%' }}>
           <CardContent
             sx={{
@@ -467,7 +467,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
       </Grid>
 
       {/* Formulario de Reglas de Recepción */}
-      <Grid item xs={12} md={7}>
+      <Grid size={{ xs: 12, md: 7 }}>
         <Card sx={{ height: '100%' }}>
           <CardContent>
             <Typography variant='h6' sx={{ mb: 1 }}>
@@ -479,7 +479,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
 
             <form onSubmit={handleSaveSettings}>
               <Grid container spacing={4}>
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <TextField
                     select
                     fullWidth
@@ -493,7 +493,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
                 </Grid>
 
                 {senderPolicy === 'WHITELIST' && (
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <Box sx={{ p: 3, borderRadius: 1, border: '1px solid', borderColor: 'divider' }}>
                       <Typography variant='subtitle2' sx={{ fontWeight: 600, mb: 1.5 }}>
                         Números Autorizados (con código de país sin +, ej: 5491155551234)
@@ -537,11 +537,11 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
                   </Grid>
                 )}
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Divider />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <TextField
                     select
                     fullWidth
@@ -556,7 +556,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
                 </Grid>
 
                 {groupPolicy === 'WHITELIST' && (
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <WhatsappGroupsSelector
                       connected={currentStatus === 'CONNECTED' || whatsappGroupsConnected}
                       loading={loadingWhatsappGroups}
@@ -568,7 +568,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
                   </Grid>
                 )}
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                     <FormControlLabel
                       control={
@@ -588,11 +588,11 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
                   </Box>
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Divider />
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Typography variant='subtitle2' sx={{ fontWeight: 600, mb: 1 }}>
                     Notificaciones automáticas por WhatsApp
                   </Typography>
@@ -618,7 +618,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
                   </Box>
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Alert severity='info'>
                     {notifyOnReceive || notifyOnIndexed ? (
                       <>
@@ -632,7 +632,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
                   </Alert>
                 </Grid>
 
-                <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+                <Grid size={{ xs: 12 }} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <Button
                     type='submit'
                     variant='contained'

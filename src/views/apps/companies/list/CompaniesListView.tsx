@@ -109,7 +109,7 @@ export const CompaniesListView = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardHeader
             title='Compañías Clientes (Tenants)'
@@ -156,7 +156,6 @@ export const CompaniesListView = () => {
           </CardContent>
 
           <DataGrid
-            autoHeight
             rowHeight={66}
             rows={data}
             columns={columns}

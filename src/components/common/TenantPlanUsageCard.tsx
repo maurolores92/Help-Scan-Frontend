@@ -130,7 +130,7 @@ export const TenantPlanUsageCard: React.FC<TenantPlanUsageCardProps> = ({
         <CardContent>
           <Grid container spacing={4}>
             {canSeeUsersQuota && (
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Box sx={{ p: 3, borderRadius: 1.5, border: 1, borderColor: 'divider' }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
                     <Icon icon='tabler:users' fontSize={20} />
@@ -149,7 +149,7 @@ export const TenantPlanUsageCard: React.FC<TenantPlanUsageCardProps> = ({
 
             {canSeeDocumentsQuota && (
               <>
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Box sx={{ p: 3, borderRadius: 1.5, border: 1, borderColor: 'divider' }}>
                     <Box
                       sx={{
@@ -183,7 +183,7 @@ export const TenantPlanUsageCard: React.FC<TenantPlanUsageCardProps> = ({
                   </Box>
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                   <Box sx={{ p: 3, borderRadius: 1.5, border: 1, borderColor: 'divider' }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
                       <Icon icon='tabler:database' fontSize={20} />
@@ -203,7 +203,7 @@ export const TenantPlanUsageCard: React.FC<TenantPlanUsageCardProps> = ({
             )}
 
             {canSeeAiQuota && (
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Box sx={{ p: 3, borderRadius: 1.5, border: 1, borderColor: 'divider', height: '100%' }}>
                   <Box
                     sx={{

@@ -9,6 +9,7 @@ const DataGrid = () => {
           border: 0,
           color: theme.palette.text.primary,
           '--DataGrid-containerBackground': theme.palette.customColors.tableHeaderBg,
+          '--DataGrid-t-header-background-base': theme.palette.customColors.tableHeaderBg,
           '& .MuiDataGrid-columnHeader:focus, & .MuiDataGrid-columnHeader:focus-within': {
             outline: 'none'
           }

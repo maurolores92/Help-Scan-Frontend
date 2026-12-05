@@ -15,7 +15,7 @@ export const CompanyAdminFormSection: React.FC<CompanyAdminFormSectionProps> = (
 }) => {
   return (
     <>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Typography variant='h6' sx={{ mt: 2, fontWeight: 600 }}>
           Cuenta del Administrador Inicial
         </Typography>
@@ -24,7 +24,7 @@ export const CompanyAdminFormSection: React.FC<CompanyAdminFormSectionProps> = (
         </Typography>
       </Grid>
 
-      <Grid item xs={12} sm={6}>
+      <Grid size={{ xs: 12, sm: 6 }}>
         <Controller
           name='adminName'
           control={control}
@@ -41,7 +41,7 @@ export const CompanyAdminFormSection: React.FC<CompanyAdminFormSectionProps> = (
         />
       </Grid>
 
-      <Grid item xs={12} sm={6}>
+      <Grid size={{ xs: 12, sm: 6 }}>
         <Controller
           name='adminLastName'
           control={control}
@@ -51,7 +51,7 @@ export const CompanyAdminFormSection: React.FC<CompanyAdminFormSectionProps> = (
         />
       </Grid>
 
-      <Grid item xs={12} sm={6}>
+      <Grid size={{ xs: 12, sm: 6 }}>
         <Controller
           name='adminEmail'
           control={control}
@@ -75,7 +75,7 @@ export const CompanyAdminFormSection: React.FC<CompanyAdminFormSectionProps> = (
         />
       </Grid>
 
-      <Grid item xs={12} sm={6}>
+      <Grid size={{ xs: 12, sm: 6 }}>
         <Controller
           name='adminPassword'
           control={control}

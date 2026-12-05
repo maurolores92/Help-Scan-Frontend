@@ -102,7 +102,6 @@ const InvoiceListTable = () => {
         </Box>
       </CardContent>
       <DataGrid
-        autoHeight
         rows={data}
         rowHeight={60}
         columns={columns}

@@ -57,12 +57,12 @@ export const ErpPreloadModal = ({ open, doc, config, erpLabel, onClose, onContin
         ) : (
           <Grid container spacing={3}>
             {preload.sections.map(section => (
-              <Grid item xs={12} md={6} key={section.id}>
+              <Grid size={{ xs: 12, md: 6 }} key={section.id}>
                 <ErpPreloadSection section={section} />
               </Grid>
             ))}
             {preload.items.length > 0 && (
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <ErpPreloadItemsTable items={preload.items} />
               </Grid>
             )}

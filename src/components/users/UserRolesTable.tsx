@@ -202,7 +202,6 @@ const UserRolesTable: React.FC<UserRolesTableProps> = ({ data, value, handleFilt
       <TableHeader value={value} handleFilter={handleFilter} />
 
       <DataGrid
-        autoHeight
         rowHeight={62}
         rows={data}
         columns={columns}

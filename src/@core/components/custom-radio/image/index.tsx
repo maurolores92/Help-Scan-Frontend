@@ -14,7 +14,7 @@ const CustomRadioImg = (props: CustomRadioImgProps) => {
 
   const renderComponent = () => {
     return (
-      <Grid item {...gridProps}>
+      <Grid {...gridProps}>
         <Box
           onClick={() => handleChange(value)}
           sx={{

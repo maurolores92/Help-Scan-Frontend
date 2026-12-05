@@ -81,7 +81,7 @@ const UserDetailLeft = ({ user, onUserUpdated }: Props) => {
     <>
       <Grid container spacing={6}>
         {/* Card de datos del usuario */}
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Card>
             <CardContent sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', pt: 10, pb: 4 }}>
               {/* Avatar */}

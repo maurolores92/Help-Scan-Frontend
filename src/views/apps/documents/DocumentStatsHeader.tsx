@@ -62,7 +62,7 @@ export const DocumentStatsHeader: React.FC<DocumentStatsHeaderProps> = ({ docume
 
   return (
     <Grid container spacing={4} sx={{ mb: 4 }}>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <StatCard
           title='Total PDFs'
           count={total}
@@ -71,7 +71,7 @@ export const DocumentStatsHeader: React.FC<DocumentStatsHeaderProps> = ({ docume
           subtitle='Documentos registrados'
         />
       </Grid>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <StatCard
           title='Pendientes IA'
           count={pendingCount + processingCount}
@@ -80,7 +80,7 @@ export const DocumentStatsHeader: React.FC<DocumentStatsHeaderProps> = ({ docume
           subtitle='Esperando procesamiento'
         />
       </Grid>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <StatCard
           title='Procesados'
           count={processedCount}
@@ -89,7 +89,7 @@ export const DocumentStatsHeader: React.FC<DocumentStatsHeaderProps> = ({ docume
           subtitle='Información extraída'
         />
       </Grid>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <StatCard
           title='Errores'
           count={errorCount}

@@ -39,7 +39,7 @@ export const CompanyModulesSelector: React.FC<CompanyModulesSelectorProps> = ({
   subtitle = 'Seleccione las funcionalidades activas:'
 }) => {
   return (
-    <Grid item xs={12}>
+    <Grid size={{ xs: 12 }}>
       <Typography variant='h6' sx={{ mt: 2, fontWeight: 600 }}>
         {title}
       </Typography>

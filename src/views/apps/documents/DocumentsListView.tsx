@@ -307,7 +307,6 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
           />
         ) : (
           <DataGrid
-            autoHeight
             rowHeight={54}
             columnHeaderHeight={44}
             rows={data}
@@ -323,9 +322,14 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
             }}
             pageSizeOptions={[10, 25, 50]}
             checkboxSelection
-            rowSelectionModel={selectedRowIds}
+            rowSelectionModel={{ type: 'include', ids: new Set(selectedRowIds) }}
             onRowSelectionModelChange={newSelection => {
-              setSelectedRowIds(newSelection as number[])
+              if (newSelection.type === 'exclude') {
+                const excluded = newSelection.ids
+                setSelectedRowIds(data.map(doc => doc.id).filter(id => !excluded.has(id)))
+              } else {
+                setSelectedRowIds(Array.from(newSelection.ids).map(id => Number(id)))
+              }
             }}
             disableRowSelectionOnClick
             sx={{

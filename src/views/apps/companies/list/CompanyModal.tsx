@@ -50,7 +50,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
       <form onSubmit={handleSubmit(onSubmit)}>
         <DialogContent dividers>
           <Grid container spacing={4}>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name='name'
                 control={control}
@@ -68,7 +68,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name='slug'
                 control={control}
@@ -89,7 +89,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name='legalName'
                 control={control}
@@ -97,7 +97,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Controller
                 name='taxId'
                 control={control}
@@ -107,7 +107,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <Controller
                 name='email'
                 control={control}
@@ -124,7 +124,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <Controller
                 name='phone'
                 control={control}
@@ -132,7 +132,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <Controller
                 name='address'
                 control={control}
@@ -143,7 +143,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
             </Grid>
 
             {isEdit && (
-              <Grid item xs={12} sm={4}>
+              <Grid size={{ xs: 12, sm: 4 }}>
                 <Controller
                   name='status'
                   control={control}

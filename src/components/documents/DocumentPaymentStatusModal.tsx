@@ -80,7 +80,7 @@ export const DocumentPaymentStatusModal: React.FC<DocumentPaymentStatusModalProp
           </Typography>
 
           <Grid container spacing={3}>
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
               <TextField
                 select
                 fullWidth
@@ -98,7 +98,7 @@ export const DocumentPaymentStatusModal: React.FC<DocumentPaymentStatusModalProp
             </Grid>
 
             {(paymentStatus === 'PAID' || paymentStatus === 'SCHEDULED') && (
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField
                   fullWidth
                   size='small'
@@ -111,7 +111,7 @@ export const DocumentPaymentStatusModal: React.FC<DocumentPaymentStatusModalProp
               </Grid>
             )}
 
-            <Grid item xs={12} sm={paymentStatus === 'PAID' || paymentStatus === 'SCHEDULED' ? 6 : 12}>
+            <Grid size={{ xs: 12, sm: paymentStatus === 'PAID' || paymentStatus === 'SCHEDULED' ? 6 : 12 }}>
               <TextField
                 fullWidth
                 size='small'

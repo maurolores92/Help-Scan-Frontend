@@ -183,7 +183,7 @@ const FtpDevicesView: React.FC<FtpDevicesViewProps> = ({ companyId, isSuperAdmin
 
   return (
     <Grid container spacing={4}>
-      <Grid item xs={12} md={7}>
+      <Grid size={{ xs: 12, md: 7 }}>
         <Card>
           <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
@@ -212,7 +212,7 @@ const FtpDevicesView: React.FC<FtpDevicesViewProps> = ({ companyId, isSuperAdmin
         </Card>
       </Grid>
 
-      <Grid item xs={12} md={5}>
+      <Grid size={{ xs: 12, md: 5 }}>
         <Card sx={{ height: '100%' }}>
           <CardContent sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: '100%', gap: 1.25 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -253,7 +253,7 @@ const FtpDevicesView: React.FC<FtpDevicesViewProps> = ({ companyId, isSuperAdmin
         </Card>
       </Grid>
 
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardHeader
             title={isSuperAdminView ? 'Impresoras HP y Accesos FTP' : 'Impresoras Multifunción Conectadas'}

@@ -68,7 +68,7 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
 
       <DialogContent dividers>
         <Grid container spacing={2.5}>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant='caption' color='text.secondary'>
               Nombre y Apellido
             </Typography>
@@ -77,7 +77,7 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             </Typography>
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant='caption' color='text.secondary'>
               Empresa / Razón Social
             </Typography>
@@ -86,7 +86,7 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             </Typography>
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant='caption' color='text.secondary'>
               Correo Electrónico
             </Typography>
@@ -97,14 +97,14 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             </Typography>
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant='caption' color='text.secondary'>
               Teléfono / WhatsApp
             </Typography>
             <Typography variant='body2'>{demo.phone || 'No especificado'}</Typography>
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant='caption' color='text.secondary'>
               Sistema de Gestión
             </Typography>
@@ -113,7 +113,7 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             </Typography>
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Typography variant='caption' color='text.secondary'>
               Demo / Origen
             </Typography>
@@ -122,7 +122,7 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             </Typography>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Typography variant='caption' color='text.secondary'>
               Mensaje del Cliente
             </Typography>
@@ -141,11 +141,11 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             </Box>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Divider sx={{ my: 0.5 }} />
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <FormControl fullWidth size='small'>
               <InputLabel id='demo-status-label'>Estado Comercial</InputLabel>
               <Select
@@ -165,7 +165,7 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             </FormControl>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <TextField
               fullWidth
               multiline

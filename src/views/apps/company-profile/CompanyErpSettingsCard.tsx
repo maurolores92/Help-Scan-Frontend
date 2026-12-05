@@ -63,7 +63,7 @@ export const CompanyErpSettingsCard = () => {
         ) : (
           <Box component='form' onSubmit={handleSubmit(onSubmit)} noValidate>
             <Grid container spacing={4} alignItems='flex-start'>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Controller
                   name='erpSystem'
                   control={control}
@@ -90,14 +90,14 @@ export const CompanyErpSettingsCard = () => {
                   )}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Alert severity='info' icon={<Icon icon='tabler:flask' />}>
                   Integración en <strong>modo demo</strong>: el envío registra la precarga en HelpScan, todavía no se
                   conecta con el ERP.
                 </Alert>
               </Grid>
               {canManage && (
-                <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+                <Grid size={{ xs: 12 }} sx={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <Button
                     type='submit'
                     variant='contained'

@@ -193,7 +193,7 @@ const CompanyProfileView = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardHeader
             title='Datos de la Empresa'
@@ -218,7 +218,7 @@ const CompanyProfileView = () => {
 
             <Box component='form' onSubmit={handleSubmit(onSubmit)} noValidate>
               <Grid container spacing={4}>
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <Controller
                     name='name'
                     control={control}
@@ -237,7 +237,7 @@ const CompanyProfileView = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <Controller
                     name='legalName'
                     control={control}
@@ -255,7 +255,7 @@ const CompanyProfileView = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12} md={4}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <Controller
                     name='tradeName'
                     control={control}
@@ -273,7 +273,7 @@ const CompanyProfileView = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12} md={4}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <Controller
                     name='taxId'
                     control={control}
@@ -291,7 +291,7 @@ const CompanyProfileView = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12} md={4}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <Controller
                     name='taxCondition'
                     control={control}
@@ -316,7 +316,7 @@ const CompanyProfileView = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12} md={4}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <Controller
                     name='phone'
                     control={control}
@@ -334,7 +334,7 @@ const CompanyProfileView = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12} md={4}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <Controller
                     name='email'
                     control={control}
@@ -353,7 +353,7 @@ const CompanyProfileView = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12} md={4}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <Controller
                     name='address'
                     control={control}
@@ -372,7 +372,7 @@ const CompanyProfileView = () => {
                 </Grid>
 
                 {lastSummary && (
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <Alert severity='success' variant='outlined'>
                       <Stack direction='row' spacing={2} alignItems='center' flexWrap='wrap'>
                         <Typography variant='body2' sx={{ fontWeight: 600 }}>
@@ -419,7 +419,7 @@ const CompanyProfileView = () => {
                 )}
 
                 {canManage && (
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent='flex-end'>
                       <Button
                         type='button'
@@ -461,7 +461,7 @@ const CompanyProfileView = () => {
           </CardContent>
         </Card>
       </Grid>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <CompanyErpSettingsCard />
       </Grid>
     </Grid>

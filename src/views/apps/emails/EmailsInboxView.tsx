@@ -262,7 +262,7 @@ const EmailsInboxView: React.FC = () => {
   return (
     <Grid container spacing={6}>
       {/* Encabezado */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Box
           sx={{
             display: 'flex',
@@ -310,7 +310,7 @@ const EmailsInboxView: React.FC = () => {
       </Grid>
 
       {/* Tarjetas KPI */}
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <Card>
           <CardContent sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Box>
@@ -325,7 +325,7 @@ const EmailsInboxView: React.FC = () => {
           </CardContent>
         </Card>
       </Grid>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <Card>
           <CardContent sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Box>
@@ -340,7 +340,7 @@ const EmailsInboxView: React.FC = () => {
           </CardContent>
         </Card>
       </Grid>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <Card>
           <CardContent sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Box>
@@ -355,7 +355,7 @@ const EmailsInboxView: React.FC = () => {
           </CardContent>
         </Card>
       </Grid>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
         <Card>
           <CardContent sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Box>
@@ -372,7 +372,7 @@ const EmailsInboxView: React.FC = () => {
       </Grid>
 
       {/* Tabla y filtros */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardContent>
             <Box
@@ -433,7 +433,6 @@ const EmailsInboxView: React.FC = () => {
             </Box>
 
             <DataGrid
-              autoHeight
               rowHeight={68}
               rows={emails}
               rowCount={emailsTotal}

@@ -86,7 +86,7 @@ const NotificationHistoryView = () => {
   return (
     <Grid container spacing={6}>
       {/* Header */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2 }}>
           <Box>
             <Typography variant='h5' sx={{ fontWeight: 600 }}>
@@ -139,7 +139,7 @@ const NotificationHistoryView = () => {
       </Grid>
 
       {/* Lista */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           {loading ? (
             <Box sx={{ display: 'flex', justifyContent: 'center', py: 12 }}>

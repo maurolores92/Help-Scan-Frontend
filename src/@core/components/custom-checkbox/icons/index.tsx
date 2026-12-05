@@ -18,7 +18,7 @@ const CustomCheckboxIcons = (props: CustomCheckboxIconsProps) => {
 
   const renderComponent = () => {
     return (
-      <Grid item {...gridProps}>
+      <Grid {...gridProps}>
         <Box
           onClick={() => handleChange(value)}
           sx={{

@@ -59,11 +59,11 @@ const UserDetailPage = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12} md={4} lg={4}>
+      <Grid size={{ xs: 12, md: 4, lg: 4 }}>
         <UserDetailLeft user={user} onUserUpdated={setUser} />
       </Grid>
 
-      <Grid item xs={12} md={8} lg={8}>
+      <Grid size={{ xs: 12, md: 8, lg: 8 }}>
         <TabContext value={activeTab}>
           <TabList onChange={(_e, newValue) => setActiveTab(newValue)}>
             <Tab value='actividad' label='Actividad' />

@@ -93,7 +93,7 @@ const CompanyModulesView: React.FC<CompanyModulesViewProps> = ({ company, onComp
     const checked = selectedModules.includes(mod.id)
 
     return (
-      <Grid item xs={12} sm={6} md={4} key={mod.id}>
+      <Grid size={{ xs: 12, sm: 6, md: 4 }} key={mod.id}>
         <Box
           onClick={() => toggleModule(mod.id)}
           sx={theme => ({

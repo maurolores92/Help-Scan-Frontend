@@ -378,7 +378,6 @@ export const ClientsListView = ({ role = 'customer' }: ClientsListViewProps) => 
         </Box>
 
         <DataGrid
-          autoHeight
           rowHeight={56}
           columnHeaderHeight={44}
           rows={data}

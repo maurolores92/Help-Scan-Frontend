@@ -25,7 +25,7 @@ export const CompanyPlanQuotaView: React.FC<CompanyPlanQuotaViewProps> = ({
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 2 }}>
           <Button
             variant='contained'

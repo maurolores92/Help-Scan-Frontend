@@ -20,32 +20,32 @@ const ProfileTab = () => {
   return (
     <Grid container spacing={6}>
       {/* Header */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <UserProfileHeader />
       </Grid>
 
       {/* Columna izquierda: About + Firma */}
-      <Grid item lg={4} md={5} xs={12}>
+      <Grid size={{ lg: 4, md: 5, xs: 12 }}>
         <Grid container spacing={6}>
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <AboutOverivew user={user} />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <ProfileSignature />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <DevicePushCard />
           </Grid>
         </Grid>
       </Grid>
 
       {/* Columna derecha: Activity + Projects */}
-      <Grid item lg={8} md={7} xs={12}>
+      <Grid size={{ lg: 8, md: 7, xs: 12 }}>
         <Grid container spacing={6}>
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <ActivityTimeline userId={user.id} />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <ProjectsTable />
           </Grid>
         </Grid>

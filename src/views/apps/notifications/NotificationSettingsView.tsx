@@ -193,7 +193,7 @@ const NotificationSettingsView = () => {
   return (
     <Grid container spacing={6}>
       {/* Page header */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 2 }}>
           <Box>
             <Typography variant='h5' sx={{ fontWeight: 600 }}>
@@ -207,7 +207,7 @@ const NotificationSettingsView = () => {
       </Grid>
 
       {/* DataGrid card */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <TableHeader />
 
@@ -217,7 +217,6 @@ const NotificationSettingsView = () => {
             </Box>
           ) : (
             <DataGrid
-              autoHeight
               rows={rows}
               columns={columns}
               disableRowSelectionOnClick

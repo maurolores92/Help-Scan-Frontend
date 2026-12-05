@@ -336,7 +336,6 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
         />
       ) : (
         <DataGrid
-          autoHeight
           rowHeight={56}
           columnHeaderHeight={44}
           rows={documents}

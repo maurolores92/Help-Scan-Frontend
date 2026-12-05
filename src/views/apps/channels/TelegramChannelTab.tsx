@@ -169,7 +169,7 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
     <>
       <Grid container spacing={6}>
         {/* Tarjeta superior de Estado */}
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Card>
             <CardContent
               sx={{
@@ -263,7 +263,7 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
         </Grid>
 
         {/* Formulario principal */}
-        <Grid item xs={12} md={8}>
+        <Grid size={{ xs: 12, md: 8 }}>
           <Card>
             <CardContent>
               <Typography variant='h6' sx={{ mb: 1 }}>
@@ -281,7 +281,7 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
 
               <form onSubmit={handleSave}>
                 <Grid container spacing={4}>
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <TextField
                       fullWidth
                       required={!telegramChannel?.hasBotToken}
@@ -314,7 +314,7 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
                     />
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <TextField
                       select
                       fullWidth
@@ -328,7 +328,7 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
                   </Grid>
 
                   {senderPolicy === 'WHITELIST' && (
-                    <Grid item xs={12}>
+                    <Grid size={{ xs: 12 }}>
                       <Box sx={{ p: 3, borderRadius: 1, border: '1px solid', borderColor: 'divider' }}>
                         <Typography variant='subtitle2' sx={{ fontWeight: 600, mb: 1 }}>
                           Chats / Usuarios Autorizados (Chat ID numérico o @usuario)
@@ -375,11 +375,11 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
                     </Grid>
                   )}
 
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <Divider sx={{ my: 1 }} />
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                       <FormControlLabel
                         control={
@@ -417,7 +417,7 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
                     </Box>
                   </Grid>
 
-                  <Grid item xs={12} sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mt: 2 }}>
+                  <Grid size={{ xs: 12 }} sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mt: 2 }}>
                     <Button
                       type='button'
                       variant='outlined'
@@ -458,7 +458,7 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
         </Grid>
 
         {/* Panel lateral de ayuda y guía */}
-        <Grid item xs={12} md={4}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Card sx={{ mb: 4 }}>
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>

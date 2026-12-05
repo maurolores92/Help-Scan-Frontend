@@ -63,7 +63,7 @@ const UserList = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <UserRolesTable
           data={store.data}
           value={value}

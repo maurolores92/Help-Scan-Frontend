@@ -136,7 +136,6 @@ const ProfileTable = () => {
         </Box>
       ) : (
         <DataGrid
-          autoHeight
           pagination
           rows={rows}
           rowHeight={60}

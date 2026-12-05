@@ -187,7 +187,7 @@ export const DynamicDocumentForm: React.FC<DynamicDocumentFormProps> = ({
           </Typography>
           <Grid container spacing={2}>
             {(section.fields || []).map(field => (
-              <Grid item xs={12} sm={field.colSpan || 6} key={`${section.id}-${field.target}-${field.key}`}>
+              <Grid size={{ xs: 12, sm: field.colSpan || 6 }} key={`${section.id}-${field.target}-${field.key}`}>
                 {renderField(field)}
               </Grid>
             ))}

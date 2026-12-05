@@ -18,7 +18,7 @@ const CustomRadioIcons = (props: CustomRadioIconsProps) => {
 
   const renderComponent = () => {
     return (
-      <Grid item {...gridProps}>
+      <Grid {...gridProps}>
         <Box
           onClick={() => handleChange(value)}
           sx={{

@@ -78,7 +78,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
 
       <Box component='form' onSubmit={handleSubmit(onSubmit)} sx={{ p: 5 }}>
         <Grid container spacing={3.5}>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Controller
               name='name'
               control={control}
@@ -95,7 +95,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
             />
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Controller
               name='slug'
               control={control}
@@ -112,7 +112,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
             />
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Controller
               name='priceMonthly'
               control={control}
@@ -144,7 +144,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
             </Box>
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Controller
               name='badgeColor'
               control={control}
@@ -160,7 +160,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
             />
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Controller
               name='description'
               control={control}
@@ -170,13 +170,13 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
             />
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             <Typography variant='subtitle1' sx={{ fontWeight: 700, mt: 1 }}>
               Límites Operativos del Plan
             </Typography>
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <PlanQuotaLimitField
               name='maxUsers'
               label='Máx. Usuarios'
@@ -187,7 +187,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
             />
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <PlanQuotaLimitField
               name='maxDocuments'
               label='Máx. Archivos Almacenados'
@@ -198,7 +198,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
             />
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <TextField
               fullWidth
               label='Storage en Disco (Solo Lectura)'
@@ -212,7 +212,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
             />
           </Grid>
 
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             <Controller
               name='pricePerProcessedDocumentArs'
               control={control}
@@ -240,7 +240,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
             subtitle='Se asignarán por defecto al asociar este plan a una compañía:'
           />
 
-          <Grid item xs={12} sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
+          <Grid size={{ xs: 12 }} sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
             <Controller
               name='isDefault'
               control={control}
@@ -263,7 +263,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
             />
           </Grid>
 
-          <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2, mt: 2 }}>
+          <Grid size={{ xs: 12 }} sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2, mt: 2 }}>
             <Button variant='outlined' color='secondary' onClick={onClose} disabled={isSubmitting}>
               Cancelar
             </Button>

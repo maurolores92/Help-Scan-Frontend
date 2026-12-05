@@ -594,9 +594,7 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
         <DialogContent sx={{ p: 0, flex: 1, overflow: 'hidden', display: 'flex' }}>
           <Grid container sx={{ height: '100%' }}>
             <Grid
-              item
-              xs={12}
-              md={6}
+              size={{ xs: 12, md: 6 }}
               sx={{
                 height: '100%',
                 borderRight: { md: 1 },
@@ -625,9 +623,7 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
             </Grid>
 
             <Grid
-              item
-              xs={12}
-              md={6}
+              size={{ xs: 12, md: 6 }}
               sx={{ height: '100%', overflowY: 'auto', p: 3, backgroundColor: 'background.paper' }}
             >
               <Tabs
@@ -724,7 +720,7 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
                 }}
               >
                 <Grid container spacing={2}>
-                  <Grid item xs={12} sm={8}>
+                  <Grid size={{ xs: 12, sm: 8 }}>
                     <TextField
                       select
                       fullWidth
@@ -747,7 +743,7 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
                       ))}
                     </TextField>
                   </Grid>
-                  <Grid item xs={12} sm={4}>
+                  <Grid size={{ xs: 12, sm: 4 }}>
                     <TextField
                       select
                       fullWidth

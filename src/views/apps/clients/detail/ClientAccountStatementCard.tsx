@@ -105,7 +105,7 @@ export const ClientAccountStatementCard: React.FC<ClientAccountStatementCardProp
 
         <Grid container spacing={2} sx={{ mb: 2 }}>
           {cards.map(c => (
-            <Grid item xs={12} sm={6} md={3} key={c.label}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }} key={c.label}>
               <Box
                 sx={{
                   p: 2,

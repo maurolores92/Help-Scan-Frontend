@@ -42,7 +42,7 @@ export const DocumentQuotaBanner: React.FC<DocumentQuotaBannerProps> = ({ quota 
       <Card>
         <CardContent sx={{ py: 3, px: 4 }}>
           <Grid container spacing={4} alignItems='center'>
-            <Grid item xs={12} md={3}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
                 <Typography variant='caption' sx={{ color: 'text.secondary', fontWeight: 600 }}>
                   CAPACIDAD DEL PLAN
@@ -66,7 +66,7 @@ export const DocumentQuotaBanner: React.FC<DocumentQuotaBannerProps> = ({ quota 
               </Box>
             </Grid>
 
-            <Grid item xs={12} sm={6} md={4.5}>
+            <Grid size={{ xs: 12, sm: 6, md: 4.5 }}>
               <QuotaProgressBar
                 label='Archivos Almacenados (Bóveda)'
                 current={docsMetric.current}
@@ -74,7 +74,7 @@ export const DocumentQuotaBanner: React.FC<DocumentQuotaBannerProps> = ({ quota 
               />
             </Grid>
 
-            <Grid item xs={12} sm={6} md={4.5}>
+            <Grid size={{ xs: 12, sm: 6, md: 4.5 }}>
               <QuotaProgressBar
                 label='Almacenamiento (Storage)'
                 current={quota.storageMb.current}

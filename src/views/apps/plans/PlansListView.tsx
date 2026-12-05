@@ -76,7 +76,7 @@ export const PlansListView: React.FC = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardHeader
             title='Planes de Suscripción y Cuotas Operativas'
@@ -132,11 +132,11 @@ export const PlansListView: React.FC = () => {
       </Grid>
 
       {loading ? (
-        <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'center', py: 10 }}>
+        <Grid size={{ xs: 12 }} sx={{ display: 'flex', justifyContent: 'center', py: 10 }}>
           <CircularProgress />
         </Grid>
       ) : plans.length === 0 ? (
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Card>
             <CardContent sx={{ textAlign: 'center', py: 8 }}>
               <Typography variant='h6' sx={{ mb: 1 }}>
@@ -150,7 +150,7 @@ export const PlansListView: React.FC = () => {
         </Grid>
       ) : (
         plans.map(plan => (
-          <Grid item xs={12} md={6} lg={4} key={plan.id}>
+          <Grid size={{ xs: 12, md: 6, lg: 4 }} key={plan.id}>
             <PlanCard
               plan={plan}
               onEdit={handleOpenEdit}

@@ -69,7 +69,7 @@ export const SuperAdminDashboard: React.FC = () => {
 
   return (
     <Grid container spacing={6}>
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           sx={{
             background: theme =>
@@ -146,7 +146,7 @@ export const SuperAdminDashboard: React.FC = () => {
 
       <SuperAdminKpiCards metrics={metrics} />
 
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardHeader
             title='Planes y Consumo de Límites por Compañía'

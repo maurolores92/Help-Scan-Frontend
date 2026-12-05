@@ -69,7 +69,7 @@ const CustomRadioBasic = (props: CustomRadioBasicProps) => {
 
   const renderComponent = () => {
     return (
-      <Grid item {...gridProps}>
+      <Grid {...gridProps}>
         <Box
           onClick={() => handleChange(value)}
           sx={{

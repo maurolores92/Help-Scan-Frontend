@@ -95,7 +95,7 @@ const UserViewConnection = () => {
   return (
     <Grid container spacing={6}>
       {/* Connected Accounts Cards */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardHeader title='Connected Accounts' sx={{ pb: 1.5 }} />
           <CardContent>
@@ -134,7 +134,7 @@ const UserViewConnection = () => {
         </Card>
       </Grid>
       {/* Social Accounts Cards */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card>
           <CardHeader title='Social Accounts' sx={{ pb: 1.5 }} />
           <CardContent>
