@@ -28,7 +28,7 @@
     "@mui/material": "^5.18.0",
     "@mui/system": "^5.18.0",
     "@mui/utils": "^5.17.1",
-    "@mui/x-data-grid": "^6.20.4",
+    "@mui/x-data-grid": "^7.29.13",
     "@popperjs/core": "^2.11.8",
     "@reduxjs/toolkit": "^2.16.0",
     "axios": "^1.21.1",

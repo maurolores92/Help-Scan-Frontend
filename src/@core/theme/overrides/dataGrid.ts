@@ -8,6 +8,7 @@ const DataGrid = () => {
         root: ({ theme }: OwnerStateThemeType) => ({
           border: 0,
           color: theme.palette.text.primary,
+          '--DataGrid-containerBackground': theme.palette.customColors.tableHeaderBg,
           '& .MuiDataGrid-columnHeader:focus, & .MuiDataGrid-columnHeader:focus-within': {
             outline: 'none'
           }
@@ -55,6 +56,8 @@ const DataGrid = () => {
           }
         },
         cell: ({ theme }: OwnerStateThemeType) => ({
+          display: 'flex',
+          alignItems: 'center',
           borderColor: theme.palette.divider,
           '&:not(.MuiDataGrid-cellCheckbox)': {
             paddingLeft: theme.spacing(4),
