@@ -95,7 +95,7 @@ const WelcomeCard: React.FC<WelcomeCardProps> = ({ user, quota, loading = false 
       }}
     >
       <CardContent sx={{ p: { xs: 4, sm: 6 }, position: 'relative', zIndex: 1 }}>
-        <Grid container spacing={4} alignItems='center'>
+        <Grid container spacing={4} sx={{ alignItems: 'center' }}>
           {/* Columna de Texto y Saludo */}
           <Grid size={{ xs: 12, md: 8 }}>
             {/* Badges superiores: Empresa + Fecha */}

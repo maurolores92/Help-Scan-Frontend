@@ -334,7 +334,6 @@ const RegisterForm = () => {
                 render={({ field: { value, onChange, onBlur } }) => (
                   <CustomTextField
                     fullWidth
-                    sx={{ mb: 4 }}
                     label='Contraseña'
                     type={showPassword ? 'text' : 'password'}
                     value={value}
@@ -342,7 +341,7 @@ const RegisterForm = () => {
                     onChange={onChange}
                     error={Boolean(errors.password)}
                     {...(errors.password && { helperText: errors.password.message })}
-                    InputProps={{
+                    slotProps={{ input: {
                       endAdornment: (
                         <InputAdornment position='end'>
                           <IconButton
@@ -354,7 +353,8 @@ const RegisterForm = () => {
                           </IconButton>
                         </InputAdornment>
                       )
-                    }}
+                    } }}
+                    sx={{ mb: 4 }}
                   />
                 )}
               />
@@ -365,7 +365,6 @@ const RegisterForm = () => {
                 render={({ field: { value, onChange, onBlur } }) => (
                   <CustomTextField
                     fullWidth
-                    sx={{ mb: 4 }}
                     label='Confirmar Contraseña'
                     type={showConfirmPassword ? 'text' : 'password'}
                     value={value}
@@ -373,7 +372,7 @@ const RegisterForm = () => {
                     onChange={onChange}
                     error={Boolean(errors.confirmPassword)}
                     {...(errors.confirmPassword && { helperText: errors.confirmPassword.message })}
-                    InputProps={{
+                    slotProps={{ input: {
                       endAdornment: (
                         <InputAdornment position='end'>
                           <IconButton
@@ -385,7 +384,8 @@ const RegisterForm = () => {
                           </IconButton>
                         </InputAdornment>
                       )
-                    }}
+                    } }}
+                    sx={{ mb: 4 }}
                   />
                 )}
               />

@@ -120,7 +120,7 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
             {(row.normalizedDocumentType || row.documentType || 'DOCUMENTO').replace(/_/g, ' ').toUpperCase()}
             {row.documentLetter ? ` (${row.documentLetter})` : ''}
           </Typography>
-          <Typography variant='caption' noWrap color='text.secondary' display='block'>
+          <Typography variant='caption' noWrap color='text.secondary' sx={{ display: 'block' }}>
             {row.documentNumber ? `N° ${row.documentNumber}` : row.originalName}
           </Typography>
         </Box>
@@ -147,7 +147,7 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
           <Typography variant='body2' noWrap>
             De: {row.issuerName || '—'}
           </Typography>
-          <Typography variant='caption' noWrap color='text.secondary' display='block'>
+          <Typography variant='caption' noWrap color='text.secondary' sx={{ display: 'block' }}>
             Para: {row.recipientName || '—'}
           </Typography>
         </Box>
@@ -284,11 +284,10 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
       <Box sx={{ p: 3, display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}>
         <TextField
           size='small'
-          sx={{ flex: 1, minWidth: 240 }}
           placeholder='Buscar por N° comprobante, emisor, receptor, orden de compra o archivo...'
           value={searchInput}
           onChange={e => onSearchChange(e.target.value)}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: (
               <InputAdornment position='start'>
                 <Icon icon='tabler:search' fontSize={18} />
@@ -301,7 +300,8 @@ export const ClientDetailDocumentsPanel: React.FC<ClientDetailDocumentsPanelProp
                 </IconButton>
               </InputAdornment>
             ) : undefined
-          }}
+          } }}
+          sx={{ flex: 1, minWidth: 240 }}
         />
 
         {activeType !== 'circuito_completo' && (

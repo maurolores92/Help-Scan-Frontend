@@ -325,13 +325,13 @@ const UserProfileHeader = () => {
         open={previewOpen}
         onClose={() => setPreviewOpen(false)}
         maxWidth='md'
-        PaperProps={{
+        slotProps={{ paper: {
           sx: {
             backgroundColor: 'transparent',
             boxShadow: 'none',
             overflow: 'visible'
           }
-        }}
+        } }}
       >
         <Box sx={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <IconButton

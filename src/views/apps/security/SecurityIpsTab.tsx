@@ -81,8 +81,7 @@ export const SecurityIpsTab = ({
       <Stack
         direction={{ xs: 'column', md: 'row' }}
         spacing={2}
-        alignItems={{ xs: 'stretch', md: 'center' }}
-        sx={{ p: 3, borderBottom: 1, borderColor: 'divider' }}
+        sx={{ alignItems: { xs: 'stretch', md: 'center' }, p: 3, borderBottom: 1, borderColor: 'divider' }}
       >
         <TextField
           size='small'
@@ -145,7 +144,7 @@ export const SecurityIpsTab = ({
                 return (
                   <TableRow key={row.id} hover>
                     <TableCell>
-                      <Typography variant='body2' fontWeight={700} fontFamily='monospace'>
+                      <Typography variant='body2' sx={{ fontWeight: 700, fontFamily: 'monospace' }}>
                         {row.ipAddress}
                       </Typography>
                       {row.lookupProvider && (
@@ -155,7 +154,7 @@ export const SecurityIpsTab = ({
                       )}
                     </TableCell>
                     <TableCell>
-                      <Typography variant='body2' fontWeight={500}>
+                      <Typography variant='body2' sx={{ fontWeight: 500 }}>
                         {row.countryCode ? `${row.countryCode} · ` : ''}
                         {row.countryName || 'Desconocido'}
                       </Typography>
@@ -170,18 +169,18 @@ export const SecurityIpsTab = ({
                         {row.isp || row.organization || 'Sin datos de proveedor'}
                       </Typography>
                       {row.asn && (
-                        <Typography variant='caption' color='text.secondary' fontFamily='monospace'>
+                        <Typography variant='caption' color='text.secondary' sx={{ fontFamily: 'monospace' }}>
                           {row.asn}
                         </Typography>
                       )}
                     </TableCell>
                     <TableCell align='right'>
-                      <Typography variant='body2' fontWeight={600}>
+                      <Typography variant='body2' sx={{ fontWeight: 600 }}>
                         {Number(row.totalRequests || 0).toLocaleString('es-AR')}
                       </Typography>
                     </TableCell>
                     <TableCell align='right'>
-                      <Stack direction='row' spacing={0.5} justifyContent='flex-end'>
+                      <Stack direction='row' spacing={0.5} sx={{ justifyContent: 'flex-end' }}>
                         <Chip
                           size='small'
                           label={`Fallos: ${row.failedLoginsCount || 0}`}
@@ -197,16 +196,15 @@ export const SecurityIpsTab = ({
                       </Stack>
                     </TableCell>
                     <TableCell>
-                      <Typography variant='caption' display='block'>
+                      <Typography variant='caption' sx={{ display: 'block' }}>
                         {row.lastSeenAt ? new Date(row.lastSeenAt).toLocaleString('es-AR') : '-'}
                       </Typography>
                       {row.lastPath && (
                         <Typography
                           variant='caption'
                           color='text.secondary'
-                          fontFamily='monospace'
                           noWrap
-                          sx={{ maxWidth: 200, display: 'block' }}
+                          sx={{ fontFamily: 'monospace', maxWidth: 200, display: 'block' }}
                         >
                           {row.lastPath}
                         </Typography>
@@ -222,7 +220,7 @@ export const SecurityIpsTab = ({
                       )}
                     </TableCell>
                     <TableCell align='right'>
-                      <Stack direction='row' spacing={0.5} justifyContent='flex-end'>
+                      <Stack direction='row' spacing={0.5} sx={{ justifyContent: 'flex-end' }}>
                         <Tooltip title='Actualizar información GeoIP / ISP'>
                           <span>
                             <IconButton

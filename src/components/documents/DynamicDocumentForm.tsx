@@ -161,14 +161,11 @@ export const DynamicDocumentForm: React.FC<DynamicDocumentFormProps> = ({
           const val = field.uppercase ? e.target.value.toUpperCase() : e.target.value
           setValue(val)
         }}
-        InputLabelProps={field.fieldType === 'date' ? { shrink: true } : undefined}
-        InputProps={
-          field.fieldType === 'currency'
+        slotProps={{ inputLabel: field.fieldType === 'date' ? { shrink: true } : undefined, input: field.fieldType === 'currency'
             ? {
                 startAdornment: <InputAdornment position='start'>{currencySymbol}</InputAdornment>
               }
-            : undefined
-        }
+            : undefined }}
       />
     )
   }

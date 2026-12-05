@@ -72,7 +72,7 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             <Typography variant='caption' color='text.secondary'>
               Nombre y Apellido
             </Typography>
-            <Typography variant='body1' fontWeight={700}>
+            <Typography variant='body1' sx={{ fontWeight: 700 }}>
               {demo.fullName}
             </Typography>
           </Grid>
@@ -81,7 +81,7 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             <Typography variant='caption' color='text.secondary'>
               Empresa / Razón Social
             </Typography>
-            <Typography variant='body1' fontWeight={700}>
+            <Typography variant='body1' sx={{ fontWeight: 700 }}>
               {demo.companyName}
             </Typography>
           </Grid>
@@ -90,7 +90,7 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             <Typography variant='caption' color='text.secondary'>
               Correo Electrónico
             </Typography>
-            <Typography variant='body2' fontWeight={600}>
+            <Typography variant='body2' sx={{ fontWeight: 600 }}>
               <a href={`mailto:${demo.email}`} style={{ color: 'inherit' }}>
                 {demo.email}
               </a>
@@ -108,7 +108,7 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
             <Typography variant='caption' color='text.secondary'>
               Sistema de Gestión
             </Typography>
-            <Typography variant='body2' fontWeight={600}>
+            <Typography variant='body2' sx={{ fontWeight: 600 }}>
               {demo.managementSystem || 'No especificado'}
             </Typography>
           </Grid>

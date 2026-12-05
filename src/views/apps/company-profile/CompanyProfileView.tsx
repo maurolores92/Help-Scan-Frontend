@@ -374,7 +374,7 @@ const CompanyProfileView = () => {
                 {lastSummary && (
                   <Grid size={{ xs: 12 }}>
                     <Alert severity='success' variant='outlined'>
-                      <Stack direction='row' spacing={2} alignItems='center' flexWrap='wrap'>
+                      <Stack direction='row' spacing={2} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
                         <Typography variant='body2' sx={{ fontWeight: 600 }}>
                           Resumen de clasificación ({lastSummary.scannedCount} comprobantes):
                         </Typography>
@@ -420,7 +420,7 @@ const CompanyProfileView = () => {
 
                 {canManage && (
                   <Grid size={{ xs: 12 }}>
-                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent='flex-end'>
+                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'flex-end' }}>
                       <Button
                         type='button'
                         variant='outlined'

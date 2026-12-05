@@ -97,7 +97,7 @@ const DevicePushCard = () => {
                 onChange={handleTogglePush}
                 disabled={loading || !isSupported || permission === 'denied'}
                 color='primary'
-                inputProps={{ 'aria-label': 'Activar notificaciones push' }}
+                slotProps={{ input: { 'aria-label': 'Activar notificaciones push' } }}
               />
             </Box>
           </Box>

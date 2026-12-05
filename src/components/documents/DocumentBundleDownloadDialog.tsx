@@ -87,9 +87,9 @@ export const DocumentBundleDownloadDialog: React.FC<DocumentBundleDownloadDialog
       onClose={isBusy ? undefined : onClose}
       fullWidth
       maxWidth='sm'
-      PaperProps={{
+      slotProps={{ paper: {
         sx: { borderRadius: 2 }
-      }}
+      } }}
     >
       <DialogTitle
         sx={{

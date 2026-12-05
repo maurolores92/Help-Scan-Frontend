@@ -75,14 +75,14 @@ const InboxUserFilterSelect: React.FC<InboxUserFilterSelectProps> = ({
 
         onChange(raw === '' ? '' : Number(raw))
       }}
-      sx={fullWidth ? undefined : { minWidth }}
-      InputProps={{
+      slotProps={{ input: {
         startAdornment: (
           <InputAdornment position='start'>
             <Icon icon='tabler:user' fontSize={16} />
           </InputAdornment>
         )
-      }}
+      } }}
+      sx={fullWidth ? undefined : { minWidth }}
     >
       <MenuItem value=''>Todos los usuarios</MenuItem>
       {options.map(u => (

@@ -258,17 +258,17 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
           <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', alignItems: 'center' }}>
             <TextField
               size='small'
-              sx={{ flex: 1, minWidth: 200 }}
               placeholder='Buscar por N° comprobante, N° OC, emisor, receptor...'
               value={search}
               onChange={e => setSearch(e.target.value)}
-              InputProps={{
+              slotProps={{ input: {
                 startAdornment: (
                   <InputAdornment position='start'>
                     <Icon icon='tabler:search' fontSize={17} />
                   </InputAdornment>
                 )
-              }}
+              } }}
+              sx={{ flex: 1, minWidth: 200 }}
             />
 
             <TextField
@@ -369,7 +369,7 @@ export const ManualDocumentLinkDialog: React.FC<ManualDocumentLinkDialogProps> =
                             </Typography>
                           )}
                         </Box>
-                        <Typography variant='caption' color='text.secondary' display='block' noWrap>
+                        <Typography variant='caption' color='text.secondary' noWrap sx={{ display: 'block' }}>
                           {cand.issuerName || '—'} → {cand.recipientName || '—'}
                           {cand.originalName ? ` · ${cand.originalName}` : ''}
                         </Typography>

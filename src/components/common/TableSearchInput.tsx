@@ -102,32 +102,35 @@ export const TableSearchInput = ({
       label={label}
       onChange={handleInputChange}
       onKeyDown={handleKeyDown}
-      InputProps={{
-        endAdornment: (
-          <InputAdornment position='end'>
-            {internalValue ? (
-              <Tooltip title='Limpiar búsqueda'>
-                <IconButton size='small' edge='end' onClick={handleClear} sx={{ mr: 0.5 }}>
-                  <Icon icon='tabler:x' fontSize={18} />
+      {...rest}
+      slotProps={{
+        ...rest.slotProps,
+        input: {
+          endAdornment: (
+            <InputAdornment position='end'>
+              {internalValue ? (
+                <Tooltip title='Limpiar búsqueda'>
+                  <IconButton size='small' edge='end' onClick={handleClear} sx={{ mr: 0.5 }}>
+                    <Icon icon='tabler:x' fontSize={18} />
+                  </IconButton>
+                </Tooltip>
+              ) : null}
+              <Tooltip title='Buscar (Enter)'>
+                <IconButton
+                  size='small'
+                  edge='end'
+                  color='primary'
+                  onClick={() => triggerSearch(internalValue)}
+                >
+                  <Icon icon='tabler:search' fontSize={20} />
                 </IconButton>
               </Tooltip>
-            ) : null}
-            <Tooltip title='Buscar (Enter)'>
-              <IconButton
-                size='small'
-                edge='end'
-                color='primary'
-                onClick={() => triggerSearch(internalValue)}
-              >
-                <Icon icon='tabler:search' fontSize={20} />
-              </IconButton>
-            </Tooltip>
-          </InputAdornment>
-        ),
-        ...rest.InputProps,
+            </InputAdornment>
+          ),
+          ...(rest.slotProps?.input && typeof rest.slotProps.input === 'object' ? rest.slotProps.input : {})
+        }
       }}
       sx={sx}
-      {...rest}
     />
   )
 }

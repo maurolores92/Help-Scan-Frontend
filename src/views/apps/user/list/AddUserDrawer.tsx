@@ -514,12 +514,12 @@ const SidebarAddUser = (props: SidebarAddUserType) => {
                       select
                       fullWidth
                       value={value}
-                      sx={{ mb: editData ? 6 : 4 }}
                       label='Rol'
                       onChange={onChange}
                       error={Boolean(errors.roleId)}
                       {...(errors.roleId && { helperText: errors.roleId?.message })}
-                      SelectProps={{ value: value, onChange: e => onChange(e) }}
+                      slotProps={{ select: { value: value, onChange: e => onChange(e) } }}
+                      sx={{ mb: editData ? 6 : 4 }}
                     >
                       <MenuItem value=''>Seleccione un rol</MenuItem>
                       {roles
@@ -546,13 +546,12 @@ const SidebarAddUser = (props: SidebarAddUserType) => {
                     fullWidth
                     type={showPassword ? 'text' : 'password'}
                     value={value}
-                    sx={{ mb: 4 }}
                     label={isPasswordMode ? 'Nueva Contraseña' : 'Contraseña'}
                     placeholder='············'
                     onChange={onChange}
                     error={Boolean(errors.password)}
                     {...(errors.password && { helperText: errors.password?.message })}
-                    InputProps={{
+                    slotProps={{ input: {
                       endAdornment: (
                         <InputAdornment position='end'>
                           <IconButton edge='end' onClick={() => setShowPassword(!showPassword)}>
@@ -560,7 +559,8 @@ const SidebarAddUser = (props: SidebarAddUserType) => {
                           </IconButton>
                         </InputAdornment>
                       )
-                    }}
+                    } }}
+                    sx={{ mb: 4 }}
                   />
                 )}
               />
@@ -572,13 +572,12 @@ const SidebarAddUser = (props: SidebarAddUserType) => {
                     fullWidth
                     type={showConfirmPassword ? 'text' : 'password'}
                     value={value}
-                    sx={{ mb: 6 }}
                     label={isPasswordMode ? 'Confirmar Nueva Contraseña' : 'Confirmar Contraseña'}
                     placeholder='············'
                     onChange={onChange}
                     error={Boolean(errors.confirmPassword)}
                     {...(errors.confirmPassword && { helperText: errors.confirmPassword?.message })}
-                    InputProps={{
+                    slotProps={{ input: {
                       endAdornment: (
                         <InputAdornment position='end'>
                           <IconButton edge='end' onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
@@ -586,7 +585,8 @@ const SidebarAddUser = (props: SidebarAddUserType) => {
                           </IconButton>
                         </InputAdornment>
                       )
-                    }}
+                    } }}
+                    sx={{ mb: 6 }}
                   />
                 )}
               />

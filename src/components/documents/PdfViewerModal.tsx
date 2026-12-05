@@ -176,9 +176,9 @@ export const PdfViewerModal: React.FC<PdfViewerModalProps> = ({
       onClose={onClose}
       fullWidth
       maxWidth='lg'
-      PaperProps={{
+      slotProps={{ paper: {
         sx: { height: '86vh', display: 'flex', flexDirection: 'column' }
-      }}
+      } }}
     >
       <DialogTitle
         sx={{

@@ -126,7 +126,7 @@ const WhatsappInboxView: React.FC = () => {
             {row.senderName || `+${row.senderPhone}`}
           </Typography>
           {row.senderName && (
-            <Typography variant='caption' color='text.secondary' noWrap display='block'>
+            <Typography variant='caption' color='text.secondary' noWrap sx={{ display: 'block' }}>
               +{row.senderPhone}
             </Typography>
           )}
@@ -155,7 +155,7 @@ const WhatsappInboxView: React.FC = () => {
           </Typography>
           {(row.statusReason || row.caption) && (
             <Tooltip title={row.statusReason || row.caption || ''}>
-              <Typography variant='caption' color='text.secondary' noWrap display='block'>
+              <Typography variant='caption' color='text.secondary' noWrap sx={{ display: 'block' }}>
                 {row.statusReason || row.caption}
               </Typography>
             </Tooltip>
@@ -367,17 +367,17 @@ const WhatsappInboxView: React.FC = () => {
             >
               <TextField
                 size='small'
-                sx={{ minWidth: 260, flexGrow: 1, maxWidth: 380 }}
                 placeholder='Buscar por teléfono, nombre, archivo o texto...'
                 value={searchInput}
                 onChange={e => setSearchInput(e.target.value)}
-                InputProps={{
+                slotProps={{ input: {
                   startAdornment: (
                     <InputAdornment position='start'>
                       <Icon icon='tabler:search' fontSize={18} />
                     </InputAdornment>
                   )
-                }}
+                } }}
+                sx={{ minWidth: 260, flexGrow: 1, maxWidth: 380 }}
               />
 
               <InboxUserFilterSelect

@@ -78,7 +78,7 @@ export class SecurityErrorBoundary extends Component<Props, State> {
               >
                 <Icon icon='tabler:alert-triangle' fontSize={32} />
               </Box>
-              <Typography variant='h5' fontWeight={700} gutterBottom>
+              <Typography variant='h5' gutterBottom sx={{ fontWeight: 700 }}>
                 Ocurrió un error inesperado en la vista
               </Typography>
               <Typography variant='body2' color='text.secondary' sx={{ mb: 4 }}>

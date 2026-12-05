@@ -30,7 +30,7 @@ const InfoBadge = ({ icon, label, value }: { icon: string; label: string; value?
         <Icon icon={icon} fontSize={16} />
       </Box>
       <Box>
-        <Typography variant='caption' color='text.secondary' display='block' lineHeight={1.1}>
+        <Typography variant='caption' color='text.secondary' sx={{ lineHeight: 1.1, display: 'block' }}>
           {label}
         </Typography>
         <Typography variant='body2' sx={{ fontWeight: 500 }}>

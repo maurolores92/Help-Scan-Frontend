@@ -155,7 +155,7 @@ const DocumentQueueIndicator = () => {
         onClose={() => setAnchorEl(null)}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-        PaperProps={{ sx: { width: 340, maxWidth: '92vw', mt: 1 } }}
+        slotProps={{ paper: { sx: { width: 340, maxWidth: '92vw', mt: 1 } } }}
       >
         <Box sx={{ p: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>

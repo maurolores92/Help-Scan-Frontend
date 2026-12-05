@@ -138,7 +138,7 @@ export const ChangeUserRoleModal = ({ open, onClose, user, onSuccess }: Props) =
   const isSameRole = Number(selectedRoleId) === Number(currentRoleId)
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth='xs' fullWidth PaperProps={{ sx: { borderRadius: 3 } }}>
+    <Dialog open={open} onClose={onClose} maxWidth='xs' fullWidth slotProps={{ paper: { sx: { borderRadius: 3 } } }}>
       <DialogTitle sx={{ pb: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
           <Box

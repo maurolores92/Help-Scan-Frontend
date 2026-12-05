@@ -184,7 +184,7 @@ const NotificationSettingsView = () => {
           size='small'
           color='primary'
           onChange={e => handleToggle(row.id, e.target.checked)}
-          inputProps={{ 'aria-label': `toggle ${row.label}` }}
+          slotProps={{ input: { 'aria-label': `toggle ${row.label}` } }}
         />
       ),
     },

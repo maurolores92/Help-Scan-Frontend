@@ -62,7 +62,7 @@ export const CompanyErpSettingsCard = () => {
           </Box>
         ) : (
           <Box component='form' onSubmit={handleSubmit(onSubmit)} noValidate>
-            <Grid container spacing={4} alignItems='flex-start'>
+            <Grid container spacing={4} sx={{ alignItems: 'flex-start' }}>
               <Grid size={{ xs: 12, md: 6 }}>
                 <Controller
                   name='erpSystem'

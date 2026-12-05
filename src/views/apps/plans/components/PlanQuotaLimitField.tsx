@@ -89,9 +89,9 @@ export const PlanQuotaLimitField: React.FC<PlanQuotaLimitFieldProps> = ({
                   const raw = e.target.value
                   field.onChange(raw === '' ? '' : Number(raw))
                 }}
-                inputProps={{ min: allowZero ? 0 : 1 }}
                 error={Boolean(errorMessage)}
                 helperText={errorMessage || helperText}
+                slotProps={{ htmlInput: { min: allowZero ? 0 : 1 } }}
               />
             )}
           </Box>

@@ -89,37 +89,47 @@ const Drawer = (props: Props) => {
 
   let userNavMenuStyle = {}
   let userNavMenuPaperStyle = {}
+  const existingPaperSlot =
+    navMenuProps?.slotProps?.paper && typeof navMenuProps.slotProps.paper === 'object'
+      ? navMenuProps.slotProps.paper
+      : {}
   if (navMenuProps && navMenuProps.sx) {
     userNavMenuStyle = navMenuProps.sx
   }
-  if (navMenuProps && navMenuProps.PaperProps && navMenuProps.PaperProps.sx) {
-    userNavMenuPaperStyle = navMenuProps.PaperProps.sx
+  if ('sx' in existingPaperSlot && existingPaperSlot.sx) {
+    userNavMenuPaperStyle = existingPaperSlot.sx
   }
   const userNavMenuProps = Object.assign({}, navMenuProps)
   delete userNavMenuProps.sx
-  delete userNavMenuProps.PaperProps
+  if (userNavMenuProps.slotProps) {
+    userNavMenuProps.slotProps = { ...userNavMenuProps.slotProps }
+    delete userNavMenuProps.slotProps.paper
+  }
 
   return (
     <SwipeableDrawer
       className='layout-vertical-nav'
       variant={hidden ? 'temporary' : 'permanent'}
       {...(hidden ? { ...MobileDrawerProps } : { ...DesktopDrawerProps })}
-      PaperProps={{
-        sx: {
-          backgroundColor: 'background.paper',
-          ...(!hidden && skin !== 'bordered' && { boxShadow: 2 }),
-          width: navCollapsed && !navHover ? collapsedNavWidth : navWidth,
-          borderRight: theme =>
-            navigationBorderWidth === 0 ? 0 : `${navigationBorderWidth}px solid ${theme.palette.divider}`,
-          ...userNavMenuPaperStyle
-        },
-        ...navMenuProps?.PaperProps
+      {...userNavMenuProps}
+      slotProps={{
+        ...userNavMenuProps.slotProps,
+        paper: {
+          ...existingPaperSlot,
+          sx: {
+            backgroundColor: 'background.paper',
+            ...(!hidden && skin !== 'bordered' && { boxShadow: 2 }),
+            width: navCollapsed && !navHover ? collapsedNavWidth : navWidth,
+            borderRight: theme =>
+              navigationBorderWidth === 0 ? 0 : `${navigationBorderWidth}px solid ${theme.palette.divider}`,
+            ...userNavMenuPaperStyle
+          }
+        }
       }}
       sx={{
         width: navCollapsed ? collapsedNavWidth : navWidth,
         ...userNavMenuStyle
       }}
-      {...userNavMenuProps}
     >
       {children}
     </SwipeableDrawer>

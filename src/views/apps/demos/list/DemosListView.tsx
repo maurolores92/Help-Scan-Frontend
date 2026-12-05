@@ -144,14 +144,14 @@ export const DemosListView: React.FC = () => {
               placeholder='Buscar por nombre, empresa, correo, teléfono, sistema de gestión o demo...'
               value={searchFilter}
               onChange={e => setSearchFilter(e.target.value)}
-              sx={{ maxWidth: 480 }}
-              InputProps={{
+              slotProps={{ input: {
                 startAdornment: (
                   <InputAdornment position='start'>
                     <Icon icon='tabler:search' fontSize={18} />
                   </InputAdornment>
                 )
-              }}
+              } }}
+              sx={{ maxWidth: 480 }}
             />
           </CardContent>
 

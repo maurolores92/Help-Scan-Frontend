@@ -151,10 +151,8 @@ export const SecurityErrorsTab = ({
                     <TableCell>
                       <Typography
                         variant='caption'
-                        fontFamily='monospace'
-                        display='block'
-                        sx={{ maxWidth: 260 }}
                         noWrap
+                        sx={{ fontFamily: 'monospace', display: 'block', maxWidth: 260 }}
                       >
                         {row.method ? `${row.method} ` : ''}
                         {row.path}
@@ -166,7 +164,7 @@ export const SecurityErrorsTab = ({
                       )}
                     </TableCell>
                     <TableCell>
-                      <Typography variant='caption' fontFamily='monospace' display='block'>
+                      <Typography variant='caption' sx={{ fontFamily: 'monospace', display: 'block' }}>
                         {row.ipAddress || '-'}
                       </Typography>
                       <Typography variant='caption' color='text.secondary'>

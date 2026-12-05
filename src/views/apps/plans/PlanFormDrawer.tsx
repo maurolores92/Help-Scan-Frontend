@@ -64,7 +64,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
       open={open}
       anchor='right'
       onClose={onClose}
-      PaperProps={{ sx: { width: { xs: '100%', sm: 520 } } }}
+      slotProps={{ paper: { sx: { width: { xs: '100%', sm: 520 } } } }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: 5 }}>
         <Typography variant='h6' sx={{ fontWeight: 700 }}>
@@ -208,7 +208,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
                   : `${formatStorageMb(autoStorageMb)} (${autoStorageMb.toLocaleString('es-AR')} MB)`
               }
               helperText='Base binaria (1 GB = 1.024 MB • ~1 MB por archivo)'
-              InputProps={{ readOnly: true }}
+              slotProps={{ input: { readOnly: true } }}
             />
           </Grid>
 
@@ -221,13 +221,13 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
                   {...field}
                   fullWidth
                   type='number'
-                  inputProps={{ min: 0, step: '0.01' }}
                   label='Precio por Doc. Procesado (ARS)'
                   error={Boolean(errors.pricePerProcessedDocumentArs)}
                   helperText={
                     errors.pricePerProcessedDocumentArs?.message ||
                     'Adicional al abono mensual (contador nunca se resta)'
                   }
+                  slotProps={{ htmlInput: { min: 0, step: '0.01' } }}
                 />
               )}
             />

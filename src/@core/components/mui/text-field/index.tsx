@@ -157,7 +157,9 @@ const TextFieldStyled = styled(TextField)<TextFieldProps>(({ theme }) => ({
 
 const CustomTextField = forwardRef((props: TextFieldProps, ref) => {
   // ** Props
-  const { size = 'small', InputLabelProps, ...rest } = props
+  const { size = 'small', slotProps, ...rest } = props
+  const existingInputLabel =
+    slotProps?.inputLabel && typeof slotProps.inputLabel === 'object' ? slotProps.inputLabel : {}
 
   return (
     <TextFieldStyled
@@ -165,7 +167,10 @@ const CustomTextField = forwardRef((props: TextFieldProps, ref) => {
       inputRef={ref}
       {...rest}
       variant='filled'
-      InputLabelProps={{ ...InputLabelProps, shrink: true }}
+      slotProps={{
+        ...slotProps,
+        inputLabel: { ...existingInputLabel, shrink: true }
+      }}
     />
   )
 })

@@ -142,7 +142,7 @@ const EmailsInboxView: React.FC = () => {
             {row.senderName || row.senderEmail}
           </Typography>
           {row.senderName && (
-            <Typography variant='caption' color='text.secondary' noWrap display='block'>
+            <Typography variant='caption' color='text.secondary' noWrap sx={{ display: 'block' }}>
               {row.senderEmail}
             </Typography>
           )}
@@ -160,7 +160,7 @@ const EmailsInboxView: React.FC = () => {
             {row.subject}
           </Typography>
           {row.statusReason && (
-            <Typography variant='caption' color='text.secondary' noWrap display='block'>
+            <Typography variant='caption' color='text.secondary' noWrap sx={{ display: 'block' }}>
               {row.statusReason}
             </Typography>
           )}
@@ -387,17 +387,17 @@ const EmailsInboxView: React.FC = () => {
             >
               <TextField
                 size='small'
-                sx={{ minWidth: 260, flexGrow: 1, maxWidth: 380 }}
                 placeholder='Buscar por remitente o asunto...'
                 value={searchInput}
                 onChange={e => setSearchInput(e.target.value)}
-                InputProps={{
+                slotProps={{ input: {
                   startAdornment: (
                     <InputAdornment position='start'>
                       <Icon icon='tabler:search' fontSize={18} />
                     </InputAdornment>
                   )
-                }}
+                } }}
+                sx={{ minWidth: 260, flexGrow: 1, maxWidth: 380 }}
               />
 
               <InboxUserFilterSelect

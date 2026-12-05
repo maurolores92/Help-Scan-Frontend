@@ -378,13 +378,13 @@ const LoginPage = () => {
                       onChange={onChange}
                       error={Boolean(errors.username)}
                       {...(errors.username && { helperText: errors.username.message })}
-                      InputProps={{
+                      slotProps={{ input: {
                         startAdornment: (
                           <InputAdornment position='start'>
                             <Icon icon='tabler:user' fontSize={20} />
                           </InputAdornment>
                         )
-                      }}
+                      } }}
                     />
                   )}
                 />
@@ -406,7 +406,7 @@ const LoginPage = () => {
                       error={Boolean(errors.password)}
                       {...(errors.password && { helperText: errors.password.message })}
                       type={showPassword ? 'text' : 'password'}
-                      InputProps={{
+                      slotProps={{ input: {
                         startAdornment: (
                           <InputAdornment position='start'>
                             <Icon icon='tabler:lock' fontSize={20} />
@@ -423,7 +423,7 @@ const LoginPage = () => {
                             </IconButton>
                           </InputAdornment>
                         )
-                      }}
+                      } }}
                     />
                   )}
                 />

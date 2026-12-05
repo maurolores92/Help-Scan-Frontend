@@ -62,7 +62,7 @@ const DemoStatusModal: React.FC<DemoStatusModalProps> = ({
 
         <DialogContent dividers sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
           <Box>
-            <Typography variant='body2' fontWeight={700} color='text.primary'>
+            <Typography variant='body2' color='text.primary' sx={{ fontWeight: 700 }}>
               {demo.fullName}
             </Typography>
             <Typography variant='caption' color='text.secondary'>

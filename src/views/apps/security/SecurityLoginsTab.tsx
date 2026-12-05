@@ -130,7 +130,7 @@ export const SecurityLoginsTab = ({
                       <Chip size='small' color={meta.color} label={meta.label} />
                     </TableCell>
                     <TableCell>
-                      <Typography variant='body2' fontWeight={600}>
+                      <Typography variant='body2' sx={{ fontWeight: 600 }}>
                         {row.usernameAttempted || (row.userId ? `Usuario #${row.userId}` : '-')}
                       </Typography>
                       {row.userRole && (
@@ -140,7 +140,7 @@ export const SecurityLoginsTab = ({
                       )}
                     </TableCell>
                     <TableCell>
-                      <Typography variant='body2' fontFamily='monospace' fontWeight={600}>
+                      <Typography variant='body2' sx={{ fontFamily: 'monospace', fontWeight: 600 }}>
                         {row.ipAddress}
                       </Typography>
                       <Typography variant='caption' color='text.secondary'>

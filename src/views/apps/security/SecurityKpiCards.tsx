@@ -48,15 +48,15 @@ export const SecurityKpiCards = ({ overview, loading }: SecurityKpiCardsProps) =
           <Grid size={{ xs: 12, sm: 6, lg: 3 }} key={item.title}>
             <Card sx={{ height: '100%', borderRadius: 2 }}>
               <CardContent>
-                <Stack direction='row' justifyContent='space-between' alignItems='flex-start'>
+                <Stack direction='row' sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <Box>
-                    <Typography variant='body2' color='text.secondary' fontWeight={500}>
+                    <Typography variant='body2' color='text.secondary' sx={{ fontWeight: 500 }}>
                       {item.title}
                     </Typography>
                     {loading && !overview ? (
                       <Skeleton width={70} height={42} />
                     ) : (
-                      <Typography variant='h4' fontWeight={700} sx={{ my: 0.75 }}>
+                      <Typography variant='h4' sx={{ fontWeight: 700, my: 0.75 }}>
                         {item.value.toLocaleString('es-AR')}
                       </Typography>
                     )}
@@ -88,8 +88,8 @@ export const SecurityKpiCards = ({ overview, loading }: SecurityKpiCardsProps) =
       {overview?.topCountries && overview.topCountries.length > 0 && (
         <Card sx={{ mt: 3, borderRadius: 2 }}>
           <CardContent sx={{ py: 2, '&:last-child': { pb: 2 } }}>
-            <Stack direction='row' flexWrap='wrap' alignItems='center' gap={1.5}>
-              <Typography variant='body2' fontWeight={600} color='text.secondary'>
+            <Stack direction='row' sx={{ gap: 1.5, flexWrap: 'wrap', alignItems: 'center' }}>
+              <Typography variant='body2' color='text.secondary' sx={{ fontWeight: 600 }}>
                 Orígenes frecuentes:
               </Typography>
               {overview.topCountries.map(country => (

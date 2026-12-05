@@ -89,7 +89,7 @@ const SignatureModal = ({ open, toggle, userId, existingSignature }: SignatureMo
   }
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth TransitionProps={{ onEntered: handleEntered }}>
+    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth slotProps={{ transition: { onEntered: handleEntered } }}>
       <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         Registrar Firma
         <IconButton size="small" onClick={handleClose}>

@@ -114,7 +114,8 @@ export const ExchangeRateModal: React.FC<ExchangeRateModalProps> = ({
               fullWidth
               value={usdRate}
               onChange={e => setUsdRate(e.target.value)}
-              InputProps={{
+              helperText='Valor del dólar para calcular la facturación en pesos'
+              slotProps={{ input: {
                 startAdornment: (
                   <Typography sx={{ mr: 1, color: 'text.secondary', fontWeight: 600 }}>
                     $
@@ -125,8 +126,7 @@ export const ExchangeRateModal: React.FC<ExchangeRateModalProps> = ({
                     ARS
                   </Typography>
                 )
-              }}
-              helperText='Valor del dólar para calcular la facturación en pesos'
+              } }}
             />
 
             <FormControlLabel

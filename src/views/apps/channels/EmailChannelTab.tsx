@@ -435,7 +435,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                     placeholder={emailChannel?.hasPassword ? '••••••••••••••••' : 'Ingresa tu clave'}
                     value={password}
                     onChange={e => setPassword(e.target.value)}
-                    InputProps={{
+                    slotProps={{ input: {
                       endAdornment: (
                         <InputAdornment position='end'>
                           <IconButton
@@ -447,7 +447,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                           </IconButton>
                         </InputAdornment>
                       )
-                    }}
+                    } }}
                   />
                 </Grid>
 
@@ -609,7 +609,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                   size='small'
                   label='Endpoint Webhook (POST JSON)'
                   value={webhookUrl}
-                  InputProps={{
+                  slotProps={{ input: {
                     readOnly: true,
                     endAdornment: (
                       <InputAdornment position='end'>
@@ -622,7 +622,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                         </IconButton>
                       </InputAdornment>
                     )
-                  }}
+                  } }}
                 />
                 <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                   <Button

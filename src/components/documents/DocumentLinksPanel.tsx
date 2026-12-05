@@ -195,7 +195,7 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
                               <Chip size='small' label={dirLabel} variant='outlined' sx={{ height: 20 }} />
                             )}
                           </Box>
-                          <Typography variant='caption' color='text.secondary' display='block' sx={{ mt: 0.25 }}>
+                          <Typography variant='caption' color='text.secondary' sx={{ display: 'block', mt: 0.25 }}>
                             {rel?.issuerName || '—'}
                             {rel?.recipientName ? ` → ${rel.recipientName}` : ''}
                             {` · ${rel?.documentDate || 'Sin fecha'}`}
@@ -252,7 +252,7 @@ export const DocumentLinksPanel: React.FC<DocumentLinksPanelProps> = ({
                               <Chip size='small' label={sug.linkTypeLabel} variant='outlined' sx={{ height: 20 }} />
                               <Chip size='small' color='info' label={`${sug.score}% coincidencia`} sx={{ height: 20 }} />
                             </Box>
-                            <Typography variant='caption' color='text.secondary' display='block' sx={{ mt: 0.25 }}>
+                            <Typography variant='caption' color='text.secondary' sx={{ display: 'block', mt: 0.25 }}>
                               {sug.reasons.join(' · ')}
                               {rel?.documentDate ? ` · Fecha: ${rel.documentDate}` : ''}
                             </Typography>

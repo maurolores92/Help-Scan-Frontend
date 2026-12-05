@@ -20,10 +20,13 @@ const CustomAutocomplete = forwardRef(
       <Autocomplete
         {...props}
         ref={ref}
-        PaperComponent={props => <Paper {...props} className='custom-autocomplete-paper' />}
+        slots={{
+          paper: (paperProps: any) => <Paper {...paperProps} className='custom-autocomplete-paper' />,
+          ...props.slots
+        }}
       />
     )
   }
-) as typeof Autocomplete
+) as unknown as typeof Autocomplete
 
 export default CustomAutocomplete

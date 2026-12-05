@@ -112,7 +112,7 @@ export const ClientDocumentsDialog: React.FC<ClientDocumentsDialogProps> = ({
                       {(doc.documentType || 'DOCUMENTO').replace(/_/g, ' ').toUpperCase()}
                       {doc.documentNumber ? ` · N° ${doc.documentNumber}` : ''}
                     </Typography>
-                    <Typography variant='caption' color='text.secondary' noWrap display='block'>
+                    <Typography variant='caption' color='text.secondary' noWrap sx={{ display: 'block' }}>
                       {doc.originalName} · Fecha: {doc.documentDate || doc.createdAt.slice(0, 10)}
                     </Typography>
                   </Box>

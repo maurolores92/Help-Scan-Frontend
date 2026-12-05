@@ -34,8 +34,8 @@ export const SecurityLiveFeedTab = ({
 }: SecurityLiveFeedTabProps) => {
   return (
     <Box sx={{ p: 3 }}>
-      <Stack direction='row' justifyContent='space-between' alignItems='center' sx={{ mb: 2 }}>
-        <Stack direction='row' spacing={1.5} alignItems='center'>
+      <Stack direction='row' sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+        <Stack direction='row' spacing={1.5} sx={{ alignItems: 'center' }}>
           <Chip
             size='small'
             color={connected ? 'success' : 'default'}
@@ -70,7 +70,7 @@ export const SecurityLiveFeedTab = ({
               >
                 <ListItemText
                   primary={
-                    <Stack direction='row' spacing={1} alignItems='center' flexWrap='wrap'>
+                    <Stack direction='row' spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
                       <Chip size='small' color={meta.color} label={meta.label} />
                       {ev.statusCode ? (
                         <Chip
@@ -81,12 +81,12 @@ export const SecurityLiveFeedTab = ({
                         />
                       ) : null}
                       {ev.eventType && (
-                        <Typography variant='body2' fontWeight={600}>
+                        <Typography variant='body2' sx={{ fontWeight: 600 }}>
                           {ev.eventType}
                         </Typography>
                       )}
                       {ev.path && (
-                        <Typography variant='body2' fontFamily='monospace'>
+                        <Typography variant='body2' sx={{ fontFamily: 'monospace' }}>
                           {ev.method ? `${ev.method} ` : ''}
                           {ev.path}
                         </Typography>
@@ -97,7 +97,7 @@ export const SecurityLiveFeedTab = ({
                     </Stack>
                   }
                   secondary={
-                    <Typography variant='caption' color='text.secondary' display='block' sx={{ mt: 0.5 }}>
+                    <Typography variant='caption' color='text.secondary' sx={{ display: 'block', mt: 0.5 }}>
                       {new Date(ev.createdAt).toLocaleString('es-AR')}
                       {ev.username ? ` · Usuario: ${ev.username}` : ''}
                       {ev.countryName ? ` · País: ${ev.countryName}` : ''}

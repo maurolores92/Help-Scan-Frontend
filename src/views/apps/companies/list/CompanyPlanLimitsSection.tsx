@@ -196,7 +196,7 @@ export const CompanyPlanLimitsSection: React.FC<CompanyPlanLimitsSectionProps> =
                       : `${formatStorageMb(customAutoStorageMb)} (${customAutoStorageMb.toLocaleString('es-AR')} MB)`
                   }
                   helperText='Base binaria (1.024 MB = 1 GB)'
-                  InputProps={{ readOnly: true }}
+                  slotProps={{ input: { readOnly: true } }}
                   sx={{ backgroundColor: 'background.paper' }}
                 />
               </Grid>

@@ -41,7 +41,7 @@ export const DocumentQuotaBanner: React.FC<DocumentQuotaBannerProps> = ({ quota 
 
       <Card>
         <CardContent sx={{ py: 3, px: 4 }}>
-          <Grid container spacing={4} alignItems='center'>
+          <Grid container spacing={4} sx={{ alignItems: 'center' }}>
             <Grid size={{ xs: 12, md: 3 }}>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
                 <Typography variant='caption' sx={{ color: 'text.secondary', fontWeight: 600 }}>

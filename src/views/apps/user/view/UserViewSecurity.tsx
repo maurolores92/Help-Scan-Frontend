@@ -168,7 +168,7 @@ const UserViewSecurity = () => {
                     id='user-view-security-new-password'
                     onChange={handleNewPasswordChange('newPassword')}
                     type={values.showNewPassword ? 'text' : 'password'}
-                    InputProps={{
+                    slotProps={{ input: {
                       endAdornment: (
                         <InputAdornment position='end'>
                           <IconButton
@@ -181,7 +181,7 @@ const UserViewSecurity = () => {
                           </IconButton>
                         </InputAdornment>
                       )
-                    }}
+                    } }}
                   />
                 </Grid>
 
@@ -194,7 +194,7 @@ const UserViewSecurity = () => {
                     id='user-view-security-confirm-new-password'
                     type={values.showConfirmNewPassword ? 'text' : 'password'}
                     onChange={handleConfirmNewPasswordChange('confirmNewPassword')}
-                    InputProps={{
+                    slotProps={{ input: {
                       endAdornment: (
                         <InputAdornment position='end'>
                           <IconButton
@@ -210,7 +210,7 @@ const UserViewSecurity = () => {
                           </IconButton>
                         </InputAdornment>
                       )
-                    }}
+                    } }}
                   />
                 </Grid>
 

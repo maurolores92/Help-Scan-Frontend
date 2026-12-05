@@ -122,13 +122,13 @@ export const WhatsappGroupsSelector: React.FC<WhatsappGroupsSelectorProps> = ({
               placeholder='Buscar grupo por nombre...'
               value={search}
               onChange={e => setSearch(e.target.value)}
-              InputProps={{
+              slotProps={{ input: {
                 startAdornment: (
                   <InputAdornment position='start'>
                     <Icon icon='tabler:search' fontSize={16} />
                   </InputAdornment>
                 )
-              }}
+              } }}
             />
             <Button
               size='small'

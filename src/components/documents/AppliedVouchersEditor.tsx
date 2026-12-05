@@ -134,7 +134,7 @@ export const AppliedVouchersEditor: React.FC<AppliedVouchersEditorProps> = ({
                 label='Fecha'
                 value={row.voucherDate || ''}
                 onChange={e => handleUpdate(idx, 'voucherDate', e.target.value)}
-                InputLabelProps={{ shrink: true }}
+                slotProps={{ inputLabel: { shrink: true } }}
                 sx={{ width: { xs: '48%', sm: 135 } }}
               />
               <TextField

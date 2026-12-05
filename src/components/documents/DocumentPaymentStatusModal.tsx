@@ -106,7 +106,7 @@ export const DocumentPaymentStatusModal: React.FC<DocumentPaymentStatusModalProp
                   label={paymentStatus === 'PAID' ? 'Fecha de Pago' : 'Fecha Programada'}
                   value={paidAt}
                   onChange={e => setPaidAt(e.target.value)}
-                  InputLabelProps={{ shrink: true }}
+                  slotProps={{ inputLabel: { shrink: true } }}
                 />
               </Grid>
             )}

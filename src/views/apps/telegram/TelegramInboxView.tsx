@@ -125,7 +125,7 @@ const TelegramInboxView: React.FC = () => {
           <Typography variant='body2' sx={{ fontWeight: 600 }} noWrap>
             {row.senderName || (row.senderUsername ? `@${row.senderUsername}` : `Chat ${row.chatId}`)}
           </Typography>
-          <Typography variant='caption' color='text.secondary' noWrap display='block'>
+          <Typography variant='caption' color='text.secondary' noWrap sx={{ display: 'block' }}>
             {row.senderUsername ? `@${row.senderUsername} · ` : ''}ID: {row.chatId}
           </Typography>
         </Box>
@@ -143,7 +143,7 @@ const TelegramInboxView: React.FC = () => {
           </Typography>
           {(row.statusReason || row.caption) && (
             <Tooltip title={row.statusReason || row.caption || ''}>
-              <Typography variant='caption' color='text.secondary' noWrap display='block'>
+              <Typography variant='caption' color='text.secondary' noWrap sx={{ display: 'block' }}>
                 {row.statusReason || row.caption}
               </Typography>
             </Tooltip>
@@ -355,17 +355,17 @@ const TelegramInboxView: React.FC = () => {
             >
               <TextField
                 size='small'
-                sx={{ minWidth: 260, flexGrow: 1, maxWidth: 380 }}
                 placeholder='Buscar por chat ID, @usuario, nombre o archivo...'
                 value={searchInput}
                 onChange={e => setSearchInput(e.target.value)}
-                InputProps={{
+                slotProps={{ input: {
                   startAdornment: (
                     <InputAdornment position='start'>
                       <Icon icon='tabler:search' fontSize={18} />
                     </InputAdornment>
                   )
-                }}
+                } }}
+                sx={{ minWidth: 260, flexGrow: 1, maxWidth: 380 }}
               />
 
               <InboxUserFilterSelect

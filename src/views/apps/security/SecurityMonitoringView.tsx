@@ -168,13 +168,11 @@ export const SecurityMonitoringView = () => {
     <Box>
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
-        justifyContent='space-between'
-        alignItems={{ xs: 'flex-start', sm: 'center' }}
         spacing={2}
-        sx={{ mb: 4 }}
+        sx={{ justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' }, mb: 4 }}
       >
         <Box>
-          <Typography variant='h4' fontWeight={700}>
+          <Typography variant='h4' sx={{ fontWeight: 700 }}>
             Seguridad y Monitoreo Global
           </Typography>
           <Typography variant='body2' color='text.secondary'>
@@ -182,7 +180,7 @@ export const SecurityMonitoringView = () => {
           </Typography>
         </Box>
 
-        <Stack direction='row' spacing={2} alignItems='center'>
+        <Stack direction='row' spacing={2} sx={{ alignItems: 'center' }}>
           <FormControl size='small' sx={{ minWidth: 150 }}>
             <InputLabel>Período KPIs</InputLabel>
             <Select

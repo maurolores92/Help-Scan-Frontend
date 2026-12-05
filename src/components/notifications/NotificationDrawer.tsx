@@ -90,13 +90,13 @@ const NotificationDrawer = ({ open, onClose }: Props) => {
       anchor='right'
       open={open}
       onClose={onClose}
-      PaperProps={{
+      slotProps={{ paper: {
         sx: {
           width: { xs: '100vw', sm: 380 },
           display: 'flex',
           flexDirection: 'column',
         },
-      }}
+      } }}
     >
       {/* Header */}
       <DrawerHeader>

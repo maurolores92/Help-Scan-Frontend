@@ -220,8 +220,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
           placeholder='Buscar por cualquier dato, texto del PDF, emisor, cliente, CUIT, ID de equipo, N° o monto...'
           value={search}
           onChange={e => onSearchChange(e.target.value)}
-          sx={{ flex: 1, minWidth: 280 }}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: (
               <InputAdornment position='start'>
                 <Icon icon='tabler:search' fontSize={18} />
@@ -234,7 +233,8 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
                 </IconButton>
               </InputAdornment>
             ) : undefined
-          }}
+          } }}
+          sx={{ flex: 1, minWidth: 280 }}
         />
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
@@ -346,7 +346,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             placeholder='Ej: OC-4819, REM-203'
             value={purchaseOrderNumber}
             onChange={e => onPurchaseOrderNumberChange?.(e.target.value)}
-            InputProps={{
+            slotProps={{ input: {
               startAdornment: (
                 <InputAdornment position='start'>
                   <Icon icon='tabler:clipboard-check' fontSize={16} />
@@ -359,7 +359,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
                   </IconButton>
                 </InputAdornment>
               ) : undefined
-            }}
+            } }}
           />
         </Box>
 
@@ -417,7 +417,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             label='Fecha Desde'
             value={dateFrom}
             onChange={e => onDateFromChange(e.target.value)}
-            InputLabelProps={{ shrink: true }}
+            slotProps={{ inputLabel: { shrink: true } }}
           />
         </Box>
 
@@ -429,7 +429,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             label='Fecha Hasta'
             value={dateTo}
             onChange={e => onDateToChange(e.target.value)}
-            InputLabelProps={{ shrink: true }}
+            slotProps={{ inputLabel: { shrink: true } }}
           />
         </Box>
 

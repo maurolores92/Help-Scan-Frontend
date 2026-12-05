@@ -340,11 +340,10 @@ export const ClientsListView = ({ role = 'customer' }: ClientsListViewProps) => 
         <Box sx={{ px: 4, pb: 3, display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}>
           <TextField
             size='small'
-            sx={{ flex: 1, minWidth: 260 }}
             placeholder='Buscar por razón social, CUIT/CUIL, email o teléfono...'
             value={searchInput}
             onChange={e => setSearchInput(e.target.value)}
-            InputProps={{
+            slotProps={{ input: {
               startAdornment: (
                 <InputAdornment position='start'>
                   <Icon icon='tabler:search' fontSize={18} />
@@ -357,7 +356,8 @@ export const ClientsListView = ({ role = 'customer' }: ClientsListViewProps) => 
                   </IconButton>
                 </InputAdornment>
               ) : undefined
-            }}
+            } }}
+            sx={{ flex: 1, minWidth: 260 }}
           />
 
           <TextField

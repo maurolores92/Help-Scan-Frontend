@@ -107,7 +107,7 @@ const AuditListView = ({ companyId }: { companyId?: number }) => {
             }
           />
           <CardContent>
-            <Grid container spacing={6} alignItems='center'>
+            <Grid container spacing={6} sx={{ alignItems: 'center' }}>
               <Grid size={{ lg: 3, sm: 6, xs: 12 }}>
                 <TableSearchInput
                   fullWidth

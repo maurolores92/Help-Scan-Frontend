@@ -264,7 +264,7 @@ const FtpDevicesView: React.FC<FtpDevicesViewProps> = ({ companyId, isSuperAdmin
             }
             action={
               canManage ? (
-                <Stack direction='row' spacing={1.5} flexWrap='wrap'>
+                <Stack direction='row' spacing={1.5} sx={{ flexWrap: 'wrap' }}>
                   <Button
                     variant='outlined'
                     startIcon={<Icon icon='tabler:book' />}
@@ -350,7 +350,7 @@ const FtpDevicesView: React.FC<FtpDevicesViewProps> = ({ companyId, isSuperAdmin
                             inbox/{dev.subFolder}
                           </Typography>
                           {canManage && (
-                            <Typography variant='caption' color='text.secondary' display='block'>
+                            <Typography variant='caption' color='text.secondary' sx={{ display: 'block' }}>
                               {dev.username}
                             </Typography>
                           )}

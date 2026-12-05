@@ -61,7 +61,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
   }
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth='md' fullWidth PaperProps={{ sx: { borderRadius: 3 } }}>
+    <Dialog open={open} onClose={onClose} maxWidth='md' fullWidth slotProps={{ paper: { sx: { borderRadius: 3 } } }}>
       {/* Header */}
       <DialogTitle sx={{ pb: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -103,7 +103,7 @@ export const AuditDetailModal = ({ open, onClose, audit }: Props) => {
                   theme.palette.mode === 'light' ? 'rgba(156, 39, 176, 0.03)' : 'rgba(156, 39, 176, 0.08)',
               }}
             >
-              <Grid container spacing={2} alignItems='center'>
+              <Grid container spacing={2} sx={{ alignItems: 'center' }}>
                 <Grid size={{ xs: 12, sm: 3 }}>
                   <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', mb: 0.5 }}>
                     Acción Realizada

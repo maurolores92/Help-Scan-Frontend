@@ -85,7 +85,7 @@ const EmailSendersWhitelistBox: React.FC<EmailSendersWhitelistBoxProps> = ({
       <Typography variant='subtitle2' sx={{ fontWeight: 600, mb: 0.5 }}>
         Correos y dominios autorizados
       </Typography>
-      <Typography variant='caption' color='text.secondary' display='block' sx={{ mb: 2 }}>
+      <Typography variant='caption' color='text.secondary' sx={{ display: 'block', mb: 2 }}>
         Podés agregar direcciones exactas (ej: <strong>facturas@proveedor.com</strong>) o dominios completos (ej: <strong>@proveedor.com</strong>). Los correos de otros remitentes se ignorarán sin guardarse y permanecerán <strong>sin leer</strong> en tu casilla IMAP.
       </Typography>
 

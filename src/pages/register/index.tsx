@@ -421,7 +421,7 @@ const RegisterPage = () => {
                         error={Boolean(errors.password)}
                         {...(errors.password && { helperText: errors.password.message })}
                         type={showPassword ? 'text' : 'password'}
-                        InputProps={{
+                        slotProps={{ input: {
                           endAdornment: (
                             <InputAdornment position='end'>
                               <IconButton
@@ -433,7 +433,7 @@ const RegisterPage = () => {
                               </IconButton>
                             </InputAdornment>
                           )
-                        }}
+                        } }}
                       />
                     )}
                   />

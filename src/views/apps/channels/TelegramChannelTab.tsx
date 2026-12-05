@@ -299,7 +299,7 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
                       value={botToken}
                       onChange={e => setBotToken(e.target.value)}
                       helperText='El token se cifra con AES-256-GCM en la base de datos.'
-                      InputProps={{
+                      slotProps={{ input: {
                         endAdornment: (
                           <InputAdornment position='end'>
                             <IconButton
@@ -310,7 +310,7 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
                             </IconButton>
                           </InputAdornment>
                         )
-                      }}
+                      } }}
                     />
                   </Grid>
 
@@ -333,7 +333,7 @@ const TelegramChannelTab: React.FC<TelegramChannelTabProps> = ({
                         <Typography variant='subtitle2' sx={{ fontWeight: 600, mb: 1 }}>
                           Chats / Usuarios Autorizados (Chat ID numérico o @usuario)
                         </Typography>
-                        <Typography variant='caption' color='text.secondary' display='block' sx={{ mb: 2 }}>
+                        <Typography variant='caption' color='text.secondary' sx={{ display: 'block', mb: 2 }}>
                           Tip: Escribí <code>/id</code> en el chat o grupo con tu bot y te responderá su Chat ID exacto.
                         </Typography>
                         <Box sx={{ display: 'flex', gap: 1.5, mb: 2 }}>

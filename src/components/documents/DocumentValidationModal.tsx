@@ -511,9 +511,9 @@ export const DocumentValidationModal: React.FC<DocumentValidationModalProps> = (
         onClose={onClose}
         fullWidth
         maxWidth='xl'
-        PaperProps={{
+        slotProps={{ paper: {
           sx: { height: '92vh', display: 'flex', flexDirection: 'column', borderRadius: 2 }
-        }}
+        } }}
       >
         <DialogTitle
           sx={{

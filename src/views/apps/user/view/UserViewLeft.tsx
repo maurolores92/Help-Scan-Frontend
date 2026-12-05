@@ -265,7 +265,7 @@ const UserViewLeft = () => {
                         label='Username'
                         placeholder='John.Doe'
                         defaultValue={data.username}
-                        InputProps={{ startAdornment: <InputAdornment position='start'>@</InputAdornment> }}
+                        slotProps={{ input: { startAdornment: <InputAdornment position='start'>@</InputAdornment> } }}
                       />
                     </Grid>
                     <Grid size={{ xs: 12, sm: 6 }}>

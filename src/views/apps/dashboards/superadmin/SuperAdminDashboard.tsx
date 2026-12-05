@@ -198,7 +198,7 @@ export const SuperAdminDashboard: React.FC = () => {
                           />
                         </TableCell>
                         <TableCell>
-                          <Typography variant='body2' fontWeight={600}>
+                          <Typography variant='body2' sx={{ fontWeight: 600 }}>
                             {formatUsersQuotaRatio(q, comp.activeUsersCount ?? 0, comp.maxUsers)}
                           </Typography>
                         </TableCell>
@@ -208,12 +208,12 @@ export const SuperAdminDashboard: React.FC = () => {
                           </Typography>
                         </TableCell>
                         <TableCell>
-                          <Typography variant='body2' fontWeight={600}>
+                          <Typography variant='body2' sx={{ fontWeight: 600 }}>
                             {formatStorageQuotaMbRatio(q)}
                           </Typography>
                         </TableCell>
                         <TableCell>
-                          <Typography variant='body2' fontWeight={600}>
+                          <Typography variant='body2' sx={{ fontWeight: 600 }}>
                             {formatArsCurrency(billing.unitPriceArs)} / doc
                           </Typography>
                           <Typography variant='caption' color='text.secondary'>
@@ -221,7 +221,7 @@ export const SuperAdminDashboard: React.FC = () => {
                           </Typography>
                         </TableCell>
                         <TableCell>
-                          <Typography variant='body2' fontWeight={700} color='primary.main'>
+                          <Typography variant='body2' color='primary.main' sx={{ fontWeight: 700 }}>
                             {formatArsCurrency(billing.totalToChargeArs)}
                           </Typography>
                           <Typography variant='caption' color='text.secondary'>
