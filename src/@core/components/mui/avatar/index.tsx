@@ -6,7 +6,7 @@ import { ThemeColor } from 'src/@core/layouts/types'
 import useBgColor, { UseBgColorType } from 'src/@core/hooks/useBgColor'
 
 const Avatar = forwardRef((props: CustomAvatarProps, ref: Ref<any>) => {
-  const { sx, src, skin, color, ...restProps } = props
+  const { sx, src, skin = 'filled', color = 'primary', ...restProps } = props
   const theme = useTheme()
   const bgColors: UseBgColorType = useBgColor()
 
@@ -62,10 +62,5 @@ const Avatar = forwardRef((props: CustomAvatarProps, ref: Ref<any>) => {
 
   return <MuiAvatar ref={ref} {...restProps} src={src} sx={avatarSx} />
 })
-
-Avatar.defaultProps = {
-  skin: 'filled',
-  color: 'primary'
-}
 
 export default Avatar
