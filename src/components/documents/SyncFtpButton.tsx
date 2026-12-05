@@ -1,5 +1,5 @@
 import React from 'react'
-import LoadingButton from '@mui/lab/LoadingButton'
+import Button from '@mui/material/Button'
 import Tooltip from '@mui/material/Tooltip'
 import Icon from 'src/@core/components/icon'
 
@@ -21,7 +21,7 @@ export const SyncFtpButton: React.FC<SyncFtpButtonProps> = ({
   return (
     <Tooltip title='Escanear bandeja SFTP / carpeta local inbox y procesar nuevos archivos PDF' arrow>
       <span>
-        <LoadingButton
+        <Button
           variant={variant}
           color='secondary'
           size={size}
@@ -32,7 +32,7 @@ export const SyncFtpButton: React.FC<SyncFtpButtonProps> = ({
           sx={{ textTransform: 'none', fontWeight: 500 }}
         >
           {loading ? 'Sincronizando...' : 'Sincronizar Bandeja / SFTP'}
-        </LoadingButton>
+        </Button>
       </span>
     </Tooltip>
   )

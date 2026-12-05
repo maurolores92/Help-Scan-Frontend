@@ -117,11 +117,11 @@ const VerticalNavLink = ({
       <ListItem
         disablePadding
         className='nav-link'
-        disabled={item.disabled || false}
         sx={{ mt: 1, px: '0 !important' }}
       >
         <MenuNavLink
           component={Link}
+          disabled={item.disabled || false}
           {...(item.disabled && { tabIndex: -1 })}
           className={isNavLinkActive() ? 'active' : ''}
           href={item.path === undefined ? '/' : `${item.path}`}

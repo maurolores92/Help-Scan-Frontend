@@ -87,7 +87,7 @@ const HorizontalNavLink = (props: Props) => {
       <Wrapper {...(!hasParent ? { component: 'div', sx: { py: settings.skin === 'bordered' ? 2.625 : 2.75 } } : {})}>
         <ListItem
           component={Link}
-          disabled={item.disabled}
+          aria-disabled={item.disabled || undefined}
           {...(item.disabled && { tabIndex: -1 })}
           className={clsx({ active: isNavLinkActive() })}
           target={item.openInNewTab ? '_blank' : undefined}
@@ -99,7 +99,7 @@ const HorizontalNavLink = (props: Props) => {
             }
           }}
           sx={{
-            ...(item.disabled ? { pointerEvents: 'none' } : { cursor: 'pointer' }),
+            ...(item.disabled ? { pointerEvents: 'none', opacity: 0.38 } : { cursor: 'pointer' }),
             ...(!hasParent
               ? {
                   '&.active, &.active:hover': {

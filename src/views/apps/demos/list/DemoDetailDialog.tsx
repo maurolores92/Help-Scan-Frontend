@@ -14,7 +14,6 @@ import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import LoadingButton from '@mui/lab/LoadingButton'
 import Icon from 'src/@core/components/icon'
 import {
   DEMO_STATUS_MAP,
@@ -184,9 +183,9 @@ const DemoDetailDialog: React.FC<DemoDetailDialogProps> = ({
         <Button onClick={onClose} disabled={saving} color='secondary'>
           Cerrar
         </Button>
-        <LoadingButton variant='contained' loading={saving} onClick={handleSave}>
+        <Button variant='contained' loading={saving} onClick={handleSave}>
           Guardar cambios
-        </LoadingButton>
+        </Button>
       </DialogActions>
     </Dialog>
   )

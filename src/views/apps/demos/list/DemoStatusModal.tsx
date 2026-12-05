@@ -12,7 +12,6 @@ import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import LoadingButton from '@mui/lab/LoadingButton'
 import Icon from 'src/@core/components/icon'
 import {
   DEMO_STATUS_OPTIONS,
@@ -104,9 +103,9 @@ const DemoStatusModal: React.FC<DemoStatusModalProps> = ({
           <Button onClick={onClose} disabled={saving} color='secondary'>
             Cancelar
           </Button>
-          <LoadingButton type='submit' variant='contained' loading={saving}>
+          <Button type='submit' variant='contained' loading={saving}>
             Guardar Estado
-          </LoadingButton>
+          </Button>
         </DialogActions>
       </form>
     </Dialog>

@@ -5,7 +5,6 @@ import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
 import DialogContentText from '@mui/material/DialogContentText'
 import Button from '@mui/material/Button'
-import LoadingButton from '@mui/lab/LoadingButton'
 import Box from '@mui/material/Box'
 import Icon from 'src/@core/components/icon'
 
@@ -65,7 +64,7 @@ export const ConfirmActionDialog: React.FC<ConfirmActionDialogProps> = ({
         <Button onClick={onCancel} color='secondary' variant='outlined' disabled={loading}>
           {cancelText}
         </Button>
-        <LoadingButton
+        <Button
           onClick={onConfirm}
           color={color}
           variant='contained'
@@ -73,7 +72,7 @@ export const ConfirmActionDialog: React.FC<ConfirmActionDialogProps> = ({
           autoFocus
         >
           {confirmText}
-        </LoadingButton>
+        </Button>
       </DialogActions>
     </Dialog>
   )
