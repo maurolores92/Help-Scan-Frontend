@@ -17,29 +17,27 @@ const GlobalStyles = (theme: Theme) => {
     '.MuiGrid-container.match-height .MuiCard-root': {
       height: '100%'
     },
-    '.ps__rail-y': {
-      zIndex: 1,
-      right: '0 !important',
-      left: 'auto !important',
-      '&:hover, &:focus, &.ps--clicking': {
-        backgroundColor: theme.palette.mode === 'light' ? '#F1F0F5 !important' : '#393D55 !important'
+    '.app-thin-scrollbar': {
+      scrollbarWidth: 'thin',
+      scrollbarColor:
+        theme.palette.mode === 'light'
+          ? 'rgba(93, 89, 108, 0.25) transparent'
+          : 'rgba(207, 211, 236, 0.3) transparent',
+      '&::-webkit-scrollbar': {
+        width: 6,
+        height: 6
       },
-      '& .ps__thumb-y': {
-        right: '3px !important',
-        left: 'auto !important',
+      '&::-webkit-scrollbar-track': {
+        background: 'transparent'
+      },
+      '&::-webkit-scrollbar-thumb': {
+        borderRadius: 6,
         backgroundColor:
-          theme.palette.mode === 'light' ? 'rgba(93, 89, 108, 0.2) !important' : 'rgba(207, 211, 236, 0.3) !important'
+          theme.palette.mode === 'light' ? 'rgba(93, 89, 108, 0.22)' : 'rgba(207, 211, 236, 0.28)'
       },
-      '.layout-vertical-nav &': {
-        '& .ps__thumb-y': {
-          width: 4
-        },
-        '&:hover, &:focus, &.ps--clicking': {
-          backgroundColor: 'transparent !important',
-          '& .ps__thumb-y': {
-            width: 6
-          }
-        }
+      '&::-webkit-scrollbar-thumb:hover': {
+        backgroundColor:
+          theme.palette.mode === 'light' ? 'rgba(93, 89, 108, 0.4)' : 'rgba(207, 211, 236, 0.45)'
       }
     },
 

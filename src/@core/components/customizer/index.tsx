@@ -1,9 +1,6 @@
 // ** React Imports
 import { useState } from 'react'
 
-// ** Third Party Components
-import PerfectScrollbar from 'react-perfect-scrollbar'
-
 // ** MUI Imports
 import Radio from '@mui/material/Radio'
 import Switch from '@mui/material/Switch'
@@ -128,7 +125,10 @@ const Customizer = () => {
             <Icon icon='tabler:x' fontSize={20} />
           </IconButton>
         </Box>
-        <PerfectScrollbar options={{ wheelPropagation: false }}>
+        <Box
+          className='app-thin-scrollbar'
+          sx={{ flexGrow: 1, overflowY: 'auto', overflowX: 'hidden', overscrollBehavior: 'contain' }}
+        >
           <CustomizerSpacing className='customizer-body'>
             <Typography
               component='p'
@@ -392,7 +392,7 @@ const Customizer = () => {
               />
             </Box>
           </CustomizerSpacing>
-        </PerfectScrollbar>
+        </Box>
       </Drawer>
     </div>
   )
