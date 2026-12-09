@@ -230,7 +230,7 @@ const LoginPage = () => {
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5 }}>
                 <Box
                   component='img'
-                  src='/images/HelpScan-plano.png'
+                  src='/images/HelpScan-plano.webp'
                   alt='HelScan Logo'
                   sx={{ width: 300, height: 150, objectFit: 'contain' }}
                 />
@@ -342,7 +342,7 @@ const LoginPage = () => {
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 4 }}>
                 <Box
                   component='img'
-                  src='/images/HelpScan.png'
+                  src='/images/HelpScan.webp'
                   alt='HelpScan'
                   sx={{ width: 40, height: 40, objectFit: 'contain' }}
                 />

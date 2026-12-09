@@ -33,9 +33,6 @@ import Icon from 'src/@core/components/icon'
 // ** Custom Component Import
 import CustomAutocomplete from 'src/@core/components/mui/autocomplete'
 
-// ** Configs Imports
-import themeConfig from 'src/configs/themeConfig'
-
 interface Props {
   hidden: boolean
   settings: Settings

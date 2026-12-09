@@ -135,7 +135,7 @@ const UserProfileHeader = () => {
         <CardMedia
           component='img'
           alt='profile-header'
-          image='/images/fondo-helpcopies.jpg'
+          image='/images/fondo-helpcopies.webp'
           sx={{ height: { xs: 150, md: 250 }, objectFit: 'cover' }}
           onError={(e: any) => {
             e.target.style.display = 'none'
