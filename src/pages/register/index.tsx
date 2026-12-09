@@ -158,7 +158,7 @@ const RegisterPage = () => {
   return (
     <>
       <Head>
-        <title>HC-SCAN • Prueba Gratuita de 6 Días</title>
+        <title>HelpScan Admin • Prueba Gratuita de 6 Días</title>
       </Head>
 
       <Box
@@ -189,7 +189,7 @@ const RegisterPage = () => {
                     <Icon icon='tabler:scan' fontSize={26} />
                   </Box>
                   <Typography variant='h5' sx={{ fontWeight: 800, letterSpacing: -0.5 }}>
-                    HC-SCAN
+                    HelpScan Admin
                   </Typography>
                 </Box>
 
@@ -283,7 +283,7 @@ const RegisterPage = () => {
                 Crear Cuenta de Prueba
               </Typography>
               <Typography variant='body2' sx={{ color: 'text.secondary' }}>
-                Comienza hoy tus 6 días de prueba gratuita en HC-Scan.
+                Comienza hoy tus 6 días de prueba gratuita en HelpScan Admin.
               </Typography>
             </Box>
 
@@ -312,7 +312,7 @@ const RegisterPage = () => {
                   <Icon icon='tabler:check' fontSize={36} />
                 </Box>
                 <Typography variant='h5' sx={{ fontWeight: 700, mb: 2 }}>
-                  ¡Bienvenido a HC-SCAN!
+                  ¡Bienvenido a HelpScan Admin!
                 </Typography>
                 <Typography variant='body1' sx={{ color: 'text.secondary', mb: 4 }}>
                   Tu empresa <strong>{successData.company?.name}</strong> está lista y tu período de prueba de 6 días está activo.

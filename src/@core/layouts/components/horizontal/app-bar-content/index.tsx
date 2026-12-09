@@ -1,16 +1,15 @@
 // ** Next Import
 import Link from 'next/link'
+import AppBrandTitle from 'src/components/brand/AppBrandTitle'
 
 // ** MUI Imports
 import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 
 // ** Type Import
 import { LayoutProps } from 'src/@core/layouts/types'
 
 // ** Theme Config Import
-import themeConfig from 'src/configs/themeConfig'
 
 interface Props {
   hidden: LayoutProps['hidden']
@@ -40,12 +39,10 @@ const AppBarContent = (props: Props) => {
           <Box
             component='img'
             src='/images/HelpScan.webp'
-            alt='Help Scan Logo'
+            alt='HelpScan Admin'
             sx={{ width: 34, height: 34, objectFit: 'contain', flexShrink: 0 }}
           />
-          <Typography variant='h6' sx={{ ml: 2, fontWeight: 800, lineHeight: '24px' }}>
-            {themeConfig.templateName}
-          </Typography>
+          <AppBrandTitle sx={{ ml: 2 }} />
         </LinkStyled>
       )}
       {userAppBarContent ? userAppBarContent(props) : null}

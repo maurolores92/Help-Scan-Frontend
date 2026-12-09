@@ -76,10 +76,10 @@ const ForgotPassword = () => {
   return (
     <>
       <Head>
-        <title>Recuperar Contraseña | HC-SCAN</title>
+        <title>Recuperar Contraseña | HelpScan Admin</title>
         <meta
           name='description'
-          content='Recupera el acceso a tu cuenta de HC-SCAN con tu correo electrónico.'
+          content='Recupera el acceso a tu cuenta de HelpScan Admin con tu correo electrónico.'
         />
       </Head>
 

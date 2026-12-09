@@ -604,7 +604,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
                           onChange={e => setNotifyOnReceive(e.target.checked)}
                         />
                       }
-                      label='Notificar al recibir un documento ("📥 Documento recibido en HelpScan")'
+                      label='Notificar al recibir un documento ("📥 Documento recibido en HelpScan Admin")'
                     />
                     <FormControlLabel
                       control={
@@ -613,7 +613,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
                           onChange={e => setNotifyOnIndexed(e.target.checked)}
                         />
                       }
-                      label='Notificar al indexar un documento ("✅ Documento indexado en HelpScan")'
+                      label='Notificar al indexar un documento ("✅ Documento indexado en HelpScan Admin")'
                     />
                   </Box>
                 </Grid>
@@ -622,7 +622,7 @@ const WhatsappChannelTab: React.FC<WhatsappChannelTabProps> = ({
                   <Alert severity='info'>
                     {notifyOnReceive || notifyOnIndexed ? (
                       <>
-                        <strong>Respuestas automáticas activas:</strong> Al recibir y/o indexar un archivo desde un chat o grupo autorizado, HelpScan enviará una notificación breve al mismo chat de origen.
+                        <strong>Respuestas automáticas activas:</strong> Al recibir y/o indexar un archivo desde un chat o grupo autorizado, HelpScan Admin enviará una notificación breve al mismo chat de origen.
                       </>
                     ) : (
                       <>

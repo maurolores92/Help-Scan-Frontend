@@ -1,20 +1,17 @@
 // ** Next Import
 import Link from 'next/link'
+import AppBrandTitle from 'src/components/brand/AppBrandTitle'
 
 // ** MUI Imports
 import IconButton from '@mui/material/IconButton'
 import Box, { BoxProps } from '@mui/material/Box'
 import { styled } from '@mui/material/styles'
-import Typography, { TypographyProps } from '@mui/material/Typography'
 
 // ** Type Import
 import { LayoutProps } from 'src/@core/layouts/types'
 
 // ** Custom Icon Import
 import Icon from 'src/@core/components/icon'
-
-// ** Configs
-import themeConfig from 'src/configs/themeConfig'
 
 interface Props {
   navHover: boolean
@@ -38,12 +35,6 @@ const MenuHeaderWrapper = styled(Box)<BoxProps>(({ theme }) => ({
   transition: 'padding .25s ease-in-out',
   minHeight: theme.mixins.toolbar.minHeight
 }))
-
-const HeaderTitle = styled(Typography)<TypographyProps>({
-  fontWeight: 700,
-  lineHeight: '24px',
-  transition: 'opacity .25s ease-in-out, margin .25s ease-in-out'
-})
 
 const LinkStyled = styled(Link)({
   display: 'flex',
@@ -95,12 +86,16 @@ const VerticalNavHeader = (props: Props) => {
           <Box
             component='img'
             src='/images/logo-sin-fondo.png'
-            alt='Help Scan Logo'
+            alt='HelpScan Admin'
             sx={{ width: 34, height: 34, objectFit: 'contain', flexShrink: 0 }}
           />
-          <HeaderTitle variant='h6' sx={{ fontWeight: 800, letterSpacing: '-0.5px', ...menuCollapsedStyles, ...(navCollapsed && !navHover ? {} : { ml: 2.5 }) }}>
-            {themeConfig.templateName}
-          </HeaderTitle>
+          <AppBrandTitle
+            sx={{
+              transition: 'opacity .25s ease-in-out, margin .25s ease-in-out',
+              ...menuCollapsedStyles,
+              ...(navCollapsed && !navHover ? {} : { ml: 2.5 })
+            }}
+          />
         </LinkStyled>
       )}
 

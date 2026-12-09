@@ -102,7 +102,7 @@ export const DemosListView: React.FC = () => {
         <Card>
           <CardHeader
             title='Solicitudes de Demostración (Demos)'
-            subheader='Seguimiento comercial exclusivo de Super Administrador para prospectos interesados en HelpScan'
+            subheader='Seguimiento comercial exclusivo de Super Administrador para prospectos interesados en HelpScan Admin'
             action={
               <Button
                 variant='outlined'

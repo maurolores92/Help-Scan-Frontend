@@ -213,7 +213,7 @@ const CompanyProfileView = () => {
             )}
 
             <Alert severity='info' sx={{ mb: 5 }}>
-              <strong>¿Cómo clasifica HelpScan?</strong> Al analizar cada PDF, compara el <strong>CUIT</strong>, la <strong>Razón Social / Nombre</strong>, el <strong>Teléfono</strong> y la <strong>Dirección</strong> contra esta ficha: si coincide con el <strong>Emisor</strong> se marca como <strong>Emitido</strong>; si coincide con el <strong>Receptor</strong> se marca como <strong>Recibido</strong> (sin crear a tu empresa como cliente).
+              <strong>¿Cómo clasifica HelpScan Admin?</strong> Al analizar cada PDF, compara el <strong>CUIT</strong>, la <strong>Razón Social / Nombre</strong>, el <strong>Teléfono</strong> y la <strong>Dirección</strong> contra esta ficha: si coincide con el <strong>Emisor</strong> se marca como <strong>Emitido</strong>; si coincide con el <strong>Receptor</strong> se marca como <strong>Recibido</strong> (sin crear a tu empresa como cliente).
             </Alert>
 
             <Box component='form' onSubmit={handleSubmit(onSubmit)} noValidate>

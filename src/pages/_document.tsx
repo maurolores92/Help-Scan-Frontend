@@ -27,19 +27,19 @@ class CustomDocument extends Document {
           {/* SEO & Meta Tags */}
           <meta
             name='description'
-            content='HC-SCAN (Helpcopies Scan) - Sistema multitenant para ingesta de documentos PDF (Web y FTP), extracción automatizada con OCR y consulta estructurada.'
+            content='HelpScan Admin (Helpcopies Scan) - Sistema multitenant para ingesta de documentos PDF (Web y FTP), extracción automatizada con OCR y consulta estructurada.'
           />
           <meta
             name='keywords'
-            content='HC-SCAN, Helpcopies Scan, ingesta PDF, OCR documental, multitenancy, sincronización FTP, extracción de datos OCR, gestión documental empresarial'
+            content='HelpScan Admin, Helpcopies Scan, ingesta PDF, OCR documental, multitenancy, sincronización FTP, extracción de datos OCR, gestión documental empresarial'
           />
-          <meta name='author' content='HC-SCAN Team' />
+          <meta name='author' content='HelpScan Admin' />
           <meta name='robots' content='index, follow' />
 
           {/* Open Graph / Facebook */}
           <meta property='og:type' content='website' />
-          <meta property='og:site_name' content='HC-SCAN' />
-          <meta property='og:title' content='HC-SCAN | Gestión Documental & Extracción OCR' />
+          <meta property='og:site_name' content='HelpScan Admin' />
+          <meta property='og:title' content='HelpScan Admin | Gestión Documental & Extracción OCR' />
           <meta
             property='og:description'
             content='Plataforma corporativa multitenant de almacenamiento e ingesta de documentos PDF con OCR.'
@@ -48,7 +48,7 @@ class CustomDocument extends Document {
 
           {/* Twitter Card */}
           <meta name='twitter:card' content='summary_large_image' />
-          <meta name='twitter:title' content='HelpScan | Gestión Documental & Extracción OCR' />
+          <meta name='twitter:title' content='HelpScan Admin | Gestión Documental & Extracción OCR' />
           <meta
             name='twitter:description'
             content='Plataforma corporativa multitenant de almacenamiento e ingesta de documentos PDF con OCR.'
@@ -57,10 +57,10 @@ class CustomDocument extends Document {
           {/* PWA Manifest & Mobile Configuration */}
           <link rel='manifest' href='/manifest.json' />
           <meta name='theme-color' content='#32A048' />
-          <meta name='application-name' content='HelpScan' />
+          <meta name='application-name' content='HelpScan Admin' />
           <meta name='apple-mobile-web-app-capable' content='yes' />
           <meta name='apple-mobile-web-app-status-bar-style' content='black-translucent' />
-          <meta name='apple-mobile-web-app-title' content='HelpScan' />
+          <meta name='apple-mobile-web-app-title' content='HelpScan Admin' />
           <meta name='format-detection' content='telephone=no' />
           <meta name='mobile-web-app-capable' content='yes' />
         </Head>

@@ -92,7 +92,7 @@ export const CompanyErpSettingsCard = () => {
               </Grid>
               <Grid size={{ xs: 12, md: 6 }}>
                 <Alert severity='info' icon={<Icon icon='tabler:flask' />}>
-                  Integración en <strong>modo demo</strong>: el envío registra la precarga en HelpScan, todavía no se
+                  Integración en <strong>modo demo</strong>: el envío registra la precarga en HelpScan Admin, todavía no se
                   conecta con el ERP.
                 </Alert>
               </Grid>

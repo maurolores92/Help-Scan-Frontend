@@ -687,7 +687,7 @@ const EmailChannelTab: React.FC<EmailChannelTabProps> = ({ targetUserId, readOnl
                   Busca <strong>Contraseñas de aplicaciones (App Passwords)</strong>.
                 </li>
                 <li>
-                  Genera una clave para <em>HC-Scan</em> (16 caracteres) y pégala en el campo contraseña.
+                  Genera una clave para <em>HelpScan Admin</em> (16 caracteres) y pégala en el campo contraseña.
                 </li>
               </ol>
             </Typography>

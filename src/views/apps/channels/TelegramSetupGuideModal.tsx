@@ -31,7 +31,7 @@ const TelegramSetupGuideModal: React.FC<TelegramSetupGuideModalProps> = ({ open,
       desc: 'Al finalizar, @BotFather te responderá un mensaje con el token de acceso (tiene formato similar a 7123456789:AAH...xyz). Copiá ese código completo.'
     },
     {
-      title: '4. Pegarlo en HC-SCAN y probar la conexión',
+      title: '4. Pegarlo en HelpScan Admin y probar la conexión',
       desc: 'Pegá el Bot Token en el formulario de esta pantalla, presioná "Probar Conexión" para verificar el nombre de tu bot y luego hacé clic en "Guardar Configuración".'
     },
     {

@@ -1,6 +1,6 @@
 {
-  "name": "HC-SCAN - Inteligencia Documental",
-  "short_name": "HC-SCAN",
+  "name": "HelpScan Admin - Inteligencia Documental",
+  "short_name": "HelpScan Admin",
   "description": "Sistema SaaS multitenant para ingesta inteligente de documentos PDF y extracción con IA",
   "start_url": "/",
   "id": "/",

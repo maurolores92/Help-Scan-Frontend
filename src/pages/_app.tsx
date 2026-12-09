@@ -180,9 +180,9 @@ const App = (props: ExtendedAppProps) => {
           <title>{`${themeConfig.templateName} - Gestión Documental & Extracción OCR`}</title>
           <meta
             name='description'
-            content='HC-SCAN (Helpcopies Scan) – Plataforma multitenant para almacenamiento de PDFs, digitalización por FTP/web y extracción automatizada con OCR.'
+            content='HelpScan Admin (Helpcopies Scan) – Plataforma multitenant para almacenamiento de PDFs, digitalización por FTP/web y extracción automatizada con OCR.'
           />
-          <meta name='keywords' content='HC-SCAN, Helpcopies Scan, PDFs, Ingesta FTP, OCR, Digitalización de Documentos, Multitenancy' />
+          <meta name='keywords' content='HelpScan Admin, Helpcopies Scan, PDFs, Ingesta FTP, OCR, Digitalización de Documentos, Multitenancy' />
           <meta name='viewport' content='initial-scale=1, width=device-width' />
         </Head>
 

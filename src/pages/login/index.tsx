@@ -195,10 +195,10 @@ const LoginPage = () => {
   return (
     <>
       <Head>
-        <title>Iniciar Sesión | HelpScan - Gestión Documental</title>
+        <title>Iniciar Sesión | HelpScan Admin - Gestión Documental</title>
         <meta
           name='description'
-          content='Acceso seguro a HelpScan. Gestión multitenant de PDFs, escaneo inteligente e ingesta con OCR.'
+          content='Acceso seguro a HelpScan Admin. Gestión multitenant de PDFs, escaneo inteligente e ingesta con OCR.'
         />
       </Head>
 
@@ -343,11 +343,11 @@ const LoginPage = () => {
                 <Box
                   component='img'
                   src='/images/HelpScan.webp'
-                  alt='HelpScan'
+                  alt='HelpScan Admin'
                   sx={{ width: 40, height: 40, objectFit: 'contain' }}
                 />
                 <Typography variant='h5' sx={{ fontWeight: 800, color: 'primary.main' }}>
-                  HelpScan
+                  HelpScan Admin
                 </Typography>
               </Box>
             )}
@@ -502,7 +502,7 @@ const LoginPage = () => {
 
             <Box sx={{ mt: 4, textAlign: 'center' }}>
               <Typography variant='caption' sx={{ color: 'text.disabled' }}>
-                HC-SCAN © {new Date().getFullYear()} • Plataforma SaaS Multitenant
+                HelpScan Admin © {new Date().getFullYear()} • Plataforma SaaS Multitenant
               </Typography>
             </Box>
           </FormWrapper>

@@ -39,7 +39,7 @@ const DefaultPalette = (mode: Palette['mode'], skin: Skin): Palette => {
     },
     primary: {
       light: '#48B85F',
-      main: '#32A048', // Verde corporativo Help Scan (#32A048)
+      main: '#32A048', // Verde corporativo HelpScan Admin (diferencia de la edición Salud en teal #0E7C86)
       dark: '#29853C',
       contrastText: whiteColor
     },

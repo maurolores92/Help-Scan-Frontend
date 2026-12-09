@@ -236,7 +236,7 @@ const WelcomeCard: React.FC<WelcomeCardProps> = ({ user, quota, loading = false 
                     Motor de Ingesta
                   </Typography>
                   <Typography variant='subtitle2' sx={{ color: 'common.white', fontWeight: 700 }}>
-                    HC-SCAN Enterprise
+                    HelpScan Admin
                   </Typography>
                 </Box>
               </Box>
