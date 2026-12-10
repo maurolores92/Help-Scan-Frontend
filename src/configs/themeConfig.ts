@@ -15,8 +15,7 @@ import {
   AppBar,
   Footer,
   ContentWidth,
-  VerticalNavToggle,
-  HorizontalMenuToggle
+  VerticalNavToggle
 } from 'src/@core/layouts/types'
 
 type ThemeConfig = {
@@ -35,13 +34,9 @@ type ThemeConfig = {
   navSubItemIcon: string
   menuTextTruncate: boolean
   contentWidth: ContentWidth
-  disableCustomizer: boolean
   responsiveFontSizes: boolean
   collapsedNavigationSize: number
-  horizontalMenuAnimation: boolean
-  layout: 'vertical' | 'horizontal'
   verticalNavToggleType: VerticalNavToggle
-  horizontalMenuToggle: HorizontalMenuToggle
   afterVerticalNavMenuContentPosition: 'fixed' | 'static'
   beforeVerticalNavMenuContentPosition: 'fixed' | 'static'
   toastPosition: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
@@ -50,8 +45,7 @@ type ThemeConfig = {
 const themeConfig: ThemeConfig = {
   // ** Layout Configs
   templateName: 'HelpScan Admin' /* App Name */,
-  layout: 'vertical' /* vertical | horizontal */,
-  mode: 'light' as Mode /* light | dark | semi-dark /*! Note: semi-dark value will only work for Vertical Layout */,
+  mode: 'light' as Mode /* light | dark | semi-dark */,
   direction: 'ltr' /* ltr | rtl */,
   skin: 'default' /* default | bordered */,
   contentWidth: 'full' /* full | boxed */,
@@ -70,17 +64,14 @@ const themeConfig: ThemeConfig = {
   collapsedNavigationSize: 82 /* Number in px(Pixels) /*! Note: This is for Vertical navigation menu only */,
   afterVerticalNavMenuContentPosition: 'fixed' /* fixed | static */,
   beforeVerticalNavMenuContentPosition: 'fixed' /* fixed | static */,
-  horizontalMenuToggle: 'hover' /* click | hover /*! Note: This is for Horizontal navigation menu only */,
-  horizontalMenuAnimation: true /* true | false */,
 
   // ** AppBar Configs
-  appBar: 'fixed' /* fixed | static | hidden /*! Note: hidden value will only work for Vertical Layout */,
+  appBar: 'fixed' /* fixed | static | hidden */,
   appBarBlur: true /* true | false */,
 
   // ** Other Configs
   responsiveFontSizes: false /* true | false */,
   disableRipple: false /* true | false */,
-  disableCustomizer: false /* true | false */,
   toastPosition: 'top-right' /* top-left | top-center | top-right | bottom-left | bottom-center | bottom-right */
 }
 

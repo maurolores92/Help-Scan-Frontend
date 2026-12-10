@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
+    "paths": {
+      "src/*": ["./src/*"]
+    },
     "rootDir": "src",
     "target": "es6",
     "lib": [
@@ -23,7 +25,8 @@
   },
   "include": [
     "src",
-    "declaration.d.ts"
+    "declaration.d.ts",
+    "next.d.ts"
   ],
   "exclude": [
     "node_modules"

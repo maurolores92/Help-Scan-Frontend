@@ -28,9 +28,12 @@
     "typescriptreact"
   ],
   "eslint.format.enable": true,
-  // Package manager Configs
-  "eslint.packageManager": "yarn",
-  "npm.packageManager": "yarn",
+  // Package manager Configs (el proyecto usa exclusivamente pnpm)
+  "npm.packageManager": "pnpm",
+  // TypeScript del proyecto (6.x) en lugar del que trae VS Code, para que el editor
+  // muestre los mismos errores que `tsc`.
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
   // Extension: cSpell
   "cSpell.words": [
     "Customizer"

@@ -7,3 +7,11 @@ overrides:
   ws: '>=8.23.0'
   postcss: '>=8.5.23'
   cross-spawn: '>=7.1.1'
+# Advertencias peer revisadas e inofensivas (revisar al actualizar eslint-config-next):
+# estos plugins llegan vía eslint-config-next y todavía no declaran ESLint 10 en su rango,
+# pero el lint funciona correctamente con ESLint 10. No se fuerzan versiones (sin overrides).
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-import>eslint: '10'
+    eslint-plugin-jsx-a11y>eslint: '10'
+    eslint-plugin-react>eslint: '10'

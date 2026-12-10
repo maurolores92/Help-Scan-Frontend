@@ -5,7 +5,7 @@ import { Theme, SxProps, PaletteMode } from '@mui/material'
 import { Settings } from 'src/@core/context/settingsContext'
 import { SwipeableDrawerProps } from '@mui/material/SwipeableDrawer'
 
-export type Layout = 'vertical' | 'horizontal' | 'blank' | 'blankWithAppBar'
+export type Layout = 'vertical' | 'blank' | 'blankWithAppBar'
 
 export type Skin = 'default' | 'bordered'
 
@@ -20,8 +20,6 @@ export type Footer = 'fixed' | 'static' | 'hidden'
 export type ThemeColor = 'primary' | 'secondary' | 'error' | 'warning' | 'info' | 'success'
 
 export type VerticalNavToggle = 'accordion' | 'collapse'
-
-export type HorizontalMenuToggle = 'hover' | 'click'
 
 export type BlankLayoutProps = {
   children: ReactNode
@@ -64,7 +62,6 @@ export type NavLink = {
 }
 
 export type VerticalNavItemsType = (NavLink | NavGroup | NavSectionTitle)[]
-export type HorizontalNavItemsType = (NavLink | NavGroup)[]
 
 export type FooterProps = {
   sx?: SxProps<Theme>
@@ -88,19 +85,6 @@ export type VerticalLayoutProps = {
   }
 }
 
-export type HorizontalLayoutProps = {
-  appBar?: {
-    componentProps?: AppBarProps
-    content?: (props?: any) => ReactNode
-    branding?: (props?: any) => ReactNode
-  }
-  navMenu?: {
-    sx?: SxProps<Theme>
-    navItems?: HorizontalNavItemsType
-    content?: (props?: any) => ReactNode
-  }
-}
-
 export type LayoutProps = {
   hidden: boolean
   settings: Settings
@@ -110,5 +94,4 @@ export type LayoutProps = {
   scrollToTop?: (props?: any) => ReactNode
   saveSettings: (values: Settings) => void
   verticalLayoutProps: VerticalLayoutProps
-  horizontalLayoutProps?: HorizontalLayoutProps
 }
