@@ -8,32 +8,40 @@ import { GridColDef } from '@mui/x-data-grid'
 import CustomChip from 'src/@core/components/mui/chip'
 import CustomAvatar from 'src/@core/components/mui/avatar'
 import Icon from 'src/@core/components/icon'
-import { ThemeColor } from 'src/@core/layouts/types'
 import { getInitials } from 'src/@core/utils/get-initials'
 import { getImageUrl } from 'src/utils/api-url'
 import DateTimeCell from '../components/DateTimeCell'
-import { actionColors, actionLabels, formatEntityCategory } from '../utils/auditFormatters'
+import {
+  actionColors,
+  actionLabels,
+  actorTypeMeta,
+  AuditActorInfo,
+  formatEntityCategory,
+  resolveActorType,
+  resolveAuditActor,
+  resolveRoleMeta
+} from '../utils/auditFormatters'
 
-const userRoleObj: Record<string, { icon: string; color: ThemeColor }> = {
-  company_admin: { icon: 'tabler:building-shield', color: 'secondary' },
-  admin: { icon: 'tabler:device-laptop', color: 'secondary' },
-  superadmin: { icon: 'tabler:star', color: 'error' },
-  user: { icon: 'tabler:user', color: 'primary' }
-}
+const renderActorAvatar = (audit: any, actor: AuditActorInfo) => {
+  if (actor.type !== 'USER') {
+    const meta = actorTypeMeta[actor.type]
 
-const renderActorAvatar = (user: any) => {
-  const imgSrc = user?.image ? getImageUrl(`users/${user.image}`) : user?.avatar || null
-
-  if (imgSrc) {
-    return <CustomAvatar src={imgSrc} sx={{ mr: 2.5, width: 38, height: 38 }} />
+    return (
+      <CustomAvatar skin='light' color={meta.color} sx={{ mr: 2.5, width: 38, height: 38 }}>
+        <Icon icon={meta.icon} fontSize={20} />
+      </CustomAvatar>
+    )
   }
+
+  const imgSrc = audit.user?.image ? getImageUrl(`users/${audit.user.image}`) : null
+  if (imgSrc) return <CustomAvatar src={imgSrc} sx={{ mr: 2.5, width: 38, height: 38 }} />
 
   return (
     <CustomAvatar
       color='primary'
       sx={{ mr: 2.5, width: 38, height: 38, fontWeight: 500, fontSize: theme => theme.typography.body1.fontSize }}
     >
-      {getInitials(user?.name ? `${user.name} ${user.lastName || ''}`.trim() : 'Sistema')}
+      {getInitials(actor.name)}
     </CustomAvatar>
   )
 }
@@ -55,15 +63,14 @@ export const buildAuditColumns = (
     field: 'userName',
     headerName: 'Usuario',
     renderCell: ({ row }) => {
-      const name = row.user ? `${row.user.name || ''} ${row.user.lastName || ''}`.trim() : null
-      const displayName = row.userName || name || (row.userId ? `ID: ${row.userId}` : 'Sistema')
-      const email = row.user?.email || '-'
+      const actor = resolveAuditActor(row)
+      const linkToUser = canViewUsers && actor.type === 'USER' && row.userId
 
       return (
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
-          {renderActorAvatar(row.user)}
-          <Box sx={{ display: 'flex', alignItems: 'flex-start', flexDirection: 'column' }}>
-            {canViewUsers && row.userId ? (
+          {renderActorAvatar(row, actor)}
+          <Box sx={{ display: 'flex', alignItems: 'flex-start', flexDirection: 'column', overflow: 'hidden' }}>
+            {linkToUser ? (
               <Typography
                 noWrap
                 component={Link}
@@ -75,15 +82,15 @@ export const buildAuditColumns = (
                   '&:hover': { color: 'primary.main' }
                 }}
               >
-                {displayName}
+                {actor.name}
               </Typography>
             ) : (
               <Typography noWrap sx={{ fontWeight: 500, color: 'text.secondary' }}>
-                {displayName}
+                {actor.name}
               </Typography>
             )}
             <Typography noWrap variant='body2' sx={{ color: 'text.disabled' }}>
-              {email}
+              {actor.subtitle}
             </Typography>
           </Box>
         </Box>
@@ -91,25 +98,44 @@ export const buildAuditColumns = (
     }
   },
   {
+    flex: 0.12,
+    minWidth: 130,
+    field: 'actorType',
+    headerName: 'Origen',
+    sortable: false,
+    renderCell: ({ row }) => {
+      const meta = actorTypeMeta[resolveActorType(row)]
+
+      return (
+        <CustomChip
+          rounded
+          size='small'
+          skin='light'
+          color={meta.color}
+          label={meta.label}
+          icon={<Icon icon={meta.icon} fontSize={16} />}
+          sx={{ fontWeight: 600 }}
+        />
+      )
+    }
+  },
+  {
     flex: 0.14,
     field: 'role',
-    minWidth: 150,
+    minWidth: 160,
     headerName: 'Rol',
+    sortable: false,
     renderCell: ({ row }) => {
-      const role = row.user?.role
-      const roleName = role?.name || 'Operador'
-      const roleSlug = role?.slug || 'user'
+      const actor = resolveAuditActor(row)
+      const meta = resolveRoleMeta(actor)
 
       return (
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
-          <CustomAvatar
-            sx={{ mr: 3, width: 30, height: 30 }}
-            color={userRoleObj[roleSlug]?.color || 'primary'}
-          >
-            <Icon icon={userRoleObj[roleSlug]?.icon || 'tabler:user'} />
+          <CustomAvatar skin='light' sx={{ mr: 3, width: 30, height: 30 }} color={meta.color}>
+            <Icon icon={meta.icon} fontSize={18} />
           </CustomAvatar>
           <Typography noWrap sx={{ color: 'text.secondary', textTransform: 'capitalize' }}>
-            {roleName}
+            {actor.roleName}
           </Typography>
         </Box>
       )

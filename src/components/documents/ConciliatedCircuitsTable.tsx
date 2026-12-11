@@ -11,16 +11,13 @@ import {
   TableRow,
   Typography
 } from '@mui/material'
-import toast from 'react-hot-toast'
 import Icon from 'src/@core/components/icon'
-import apiConnector from 'src/services/api.service'
 import { ConciliationGroupItem, DocumentItem } from 'src/store/apps/documents'
 import { DocumentErpExportOptions } from 'src/views/apps/documents/DocumentActionsCell'
 import ConciliatedCircuitRow from './ConciliatedCircuitRow'
-import DocumentBundleDownloadDialog, {
-  DocumentBundlePreviewInfo,
-  DocumentDownloadOption
-} from './DocumentBundleDownloadDialog'
+import DocumentBundleDownloadDialog from './DocumentBundleDownloadDialog'
+import { useConciliationBundleDownload } from './hooks/useConciliationBundleDownload'
+import { ConciliationLegColumn, DEFAULT_CONCILIATION_LEG_COLUMNS } from './conciliationLegColumns'
 
 export interface ConciliatedCircuitsTableProps {
   groups: ConciliationGroupItem[]
@@ -36,16 +33,26 @@ export interface ConciliatedCircuitsTableProps {
   onDeleteDoc?: (doc: DocumentItem) => void
   onExportToErp?: (doc: DocumentItem) => void
   erpExport?: DocumentErpExportOptions
+  /** Columnas por requisito de la conciliación elegida; por defecto OC + Remito + Factura. */
+  legColumns?: ConciliationLegColumn[]
+  /** Conciliación abierta: la descarga del legajo incluye exactamente sus comprobantes. */
+  conciliationTemplateId?: number
+  /** Vista "Por Aprobar": acción para aprobar cada legajo. */
+  onApprove?: (group: ConciliationGroupItem) => void
+  /** Mensaje cuando no hay legajos. */
+  emptyText?: string
 }
 
-const COLUMNS: Array<{ key: string; label: string; align?: 'left' | 'center' | 'right' }> = [
+type HeaderColumn = { key: string; label: string; align?: 'left' | 'center' | 'right' }
+
+const LEADING_COLUMNS: HeaderColumn[] = [
   { key: 'expand', label: '' },
   { key: 'date', label: 'Fecha conciliación' },
   { key: 'issuer', label: 'Emisor' },
-  { key: 'recipient', label: 'Receptor' },
-  { key: 'order', label: 'Nº de Orden' },
-  { key: 'delivery', label: 'Nº de Remito' },
-  { key: 'invoice', label: 'Nº de Factura' },
+  { key: 'recipient', label: 'Receptor' }
+]
+
+const TRAILING_COLUMNS: HeaderColumn[] = [
   { key: 'pdf', label: 'PDF', align: 'center' },
   { key: 'source', label: 'Origen' },
   { key: 'validated', label: 'Validado', align: 'center' },
@@ -65,51 +72,18 @@ export const ConciliatedCircuitsTable: React.FC<ConciliatedCircuitsTableProps> =
   onValidateDoc,
   onDeleteDoc,
   onExportToErp,
-  erpExport
+  erpExport,
+  legColumns = DEFAULT_CONCILIATION_LEG_COLUMNS,
+  conciliationTemplateId,
+  onApprove,
+  emptyText = 'No se encontraron legajos completos con los filtros actuales.'
 }) => {
+  const COLUMNS: HeaderColumn[] = [...LEADING_COLUMNS, ...legColumns, ...TRAILING_COLUMNS]
   const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({})
-  const [bundleDialogOpen, setBundleDialogOpen] = useState(false)
-  const [bundleInfo, setBundleInfo] = useState<DocumentBundlePreviewInfo | null>(null)
-  const [activeBundleDocId, setActiveBundleDocId] = useState<number | null>(null)
-  const [downloadingMode, setDownloadingMode] = useState<DocumentDownloadOption | null>(null)
+  const bundleDownload = useConciliationBundleDownload(conciliationTemplateId)
 
   const toggleRow = (circuitKey: string) => {
     setExpandedKeys(prev => ({ ...prev, [circuitKey]: !prev[circuitKey] }))
-  }
-
-  const handleOpenBundleDownload = async (group: ConciliationGroupItem) => {
-    try {
-      const info = await apiConnector.get<DocumentBundlePreviewInfo>(
-        `/documents/${group.primaryDocumentId}/download-bundle/info`
-      )
-      setActiveBundleDocId(group.primaryDocumentId)
-      setBundleInfo(info)
-      setBundleDialogOpen(true)
-    } catch {
-      toast.error('No se pudo preparar la descarga del legajo')
-    }
-  }
-
-  const handleSelectBundleMode = async (mode: DocumentDownloadOption) => {
-    if (!activeBundleDocId) return
-    setDownloadingMode(mode)
-    try {
-      if (mode === 'single') {
-        await apiConnector.downloadFile(
-          `/documents/${activeBundleDocId}/file`,
-          bundleInfo?.singleFileName || 'comprobante.pdf',
-          { download: '1' }
-        )
-      } else {
-        const fallback = mode === 'zip' ? bundleInfo?.zipFileName || 'legajo.zip' : bundleInfo?.mergedFileName || 'legajo.pdf'
-        await apiConnector.downloadFile(`/documents/${activeBundleDocId}/download-bundle`, fallback, { mode })
-      }
-      setBundleDialogOpen(false)
-    } catch {
-      toast.error('No se pudo completar la descarga del legajo')
-    } finally {
-      setDownloadingMode(null)
-    }
   }
 
   return (
@@ -145,7 +119,7 @@ export const ConciliatedCircuitsTable: React.FC<ConciliatedCircuitsTableProps> =
                 <TableCell colSpan={COLUMNS.length} align='center' sx={{ py: 8 }}>
                   <Icon icon='tabler:file-check' fontSize={36} />
                   <Typography variant='body2' color='text.secondary' sx={{ mt: 1 }}>
-                    No se encontraron legajos en Conciliación Completa con los filtros actuales.
+                    {emptyText}
                   </Typography>
                 </TableCell>
               </TableRow>
@@ -156,13 +130,15 @@ export const ConciliatedCircuitsTable: React.FC<ConciliatedCircuitsTableProps> =
                   group={group}
                   expanded={Boolean(expandedKeys[group.circuitKey])}
                   onToggleExpand={() => toggleRow(group.circuitKey)}
-                  onDownloadBundle={handleOpenBundleDownload}
+                  onDownloadBundle={bundleDownload.openForGroup}
                   onPreviewDoc={onPreviewDoc}
                   onViewLinks={onViewLinks}
                   onValidateDoc={onValidateDoc}
                   onDeleteDoc={onDeleteDoc}
                   onExportToErp={onExportToErp}
                   erpExport={erpExport}
+                  legColumns={legColumns}
+                  onApprove={onApprove}
                 />
               ))
             )}
@@ -183,11 +159,11 @@ export const ConciliatedCircuitsTable: React.FC<ConciliatedCircuitsTableProps> =
       />
 
       <DocumentBundleDownloadDialog
-        open={bundleDialogOpen}
-        bundleInfo={bundleInfo}
-        downloadingMode={downloadingMode}
-        onClose={() => setBundleDialogOpen(false)}
-        onSelectMode={handleSelectBundleMode}
+        open={bundleDownload.dialogOpen}
+        bundleInfo={bundleDownload.bundleInfo}
+        downloadingMode={bundleDownload.downloadingMode}
+        onClose={bundleDownload.closeDialog}
+        onSelectMode={bundleDownload.selectMode}
       />
     </Box>
   )

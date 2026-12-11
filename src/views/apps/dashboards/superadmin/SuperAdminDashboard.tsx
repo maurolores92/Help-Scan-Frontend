@@ -19,7 +19,7 @@ import apiConnector from 'src/services/api.service'
 import SuperAdminKpiCards, { SuperAdminPlatformMetrics } from './SuperAdminKpiCards'
 import {
   formatArsCurrency,
-  formatFilesQuotaRatio,
+  formatPagesQuotaRatio,
   formatStorageQuotaMbRatio,
   formatUsersQuotaRatio,
   resolveCompanyBillingDisplay
@@ -150,7 +150,7 @@ export const SuperAdminDashboard: React.FC = () => {
         <Card>
           <CardHeader
             title='Planes y Consumo de Límites por Compañía'
-            subheader='Resumen de cupos vigentes, valor por documento procesado y total mensual a cobrar por empresa'
+            subheader='Resumen de cupos vigentes, hojas cargadas en el mes y total mensual a cobrar por empresa'
           />
           <TableContainer>
             <Table size='small'>
@@ -159,9 +159,8 @@ export const SuperAdminDashboard: React.FC = () => {
                   <TableCell>Empresa</TableCell>
                   <TableCell>Plan Asignado</TableCell>
                   <TableCell>Cupo de Usuarios</TableCell>
-                  <TableCell>Archivos</TableCell>
+                  <TableCell>Hojas del Mes</TableCell>
                   <TableCell>Storage</TableCell>
-                  <TableCell>Valor por Doc. Procesado</TableCell>
                   <TableCell>Total a Cobrar (Mes)</TableCell>
                   <TableCell align='right'>Acción</TableCell>
                 </TableRow>
@@ -169,7 +168,7 @@ export const SuperAdminDashboard: React.FC = () => {
               <TableBody>
                 {companies.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={8} align='center' sx={{ py: 6 }}>
+                    <TableCell colSpan={7} align='center' sx={{ py: 6 }}>
                       <Typography variant='body2' color='text.secondary'>
                         No hay compañías registradas aún.
                       </Typography>
@@ -204,7 +203,7 @@ export const SuperAdminDashboard: React.FC = () => {
                         </TableCell>
                         <TableCell>
                           <Typography variant='body2'>
-                            {formatFilesQuotaRatio(q)}
+                            {formatPagesQuotaRatio(q)}
                           </Typography>
                         </TableCell>
                         <TableCell>
@@ -213,19 +212,11 @@ export const SuperAdminDashboard: React.FC = () => {
                           </Typography>
                         </TableCell>
                         <TableCell>
-                          <Typography variant='body2' sx={{ fontWeight: 600 }}>
-                            {formatArsCurrency(billing.unitPriceArs)} / doc
-                          </Typography>
-                          <Typography variant='caption' color='text.secondary'>
-                            {billing.processedCount} proc. ({formatArsCurrency(billing.additionalCostArs)})
-                          </Typography>
-                        </TableCell>
-                        <TableCell>
                           <Typography variant='body2' color='primary.main' sx={{ fontWeight: 700 }}>
                             {formatArsCurrency(billing.totalToChargeArs)}
                           </Typography>
                           <Typography variant='caption' color='text.secondary'>
-                            Plan {formatArsCurrency(billing.planBasePriceArs)} + Proc. {formatArsCurrency(billing.additionalCostArs)}
+                            Abono del plan
                           </Typography>
                         </TableCell>
                         <TableCell align='right'>

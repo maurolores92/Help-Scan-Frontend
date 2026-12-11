@@ -50,6 +50,15 @@ const navigation = (): VerticalNavItemsType => {
       action: 'read',
       subject: 'documents'
     },
+
+    // ==========================================
+    // 3. CLIENTES Y PROVEEDORES (EXCLUSIVO COMPAÑÍAS)
+    // ==========================================
+    {
+      sectionTitle: 'CLIENTES Y PROVEEDORES',
+      action: 'read',
+      subject: 'clients'
+    },
     {
       title: 'Clientes',
       icon: 'tabler:address-book',
@@ -66,7 +75,7 @@ const navigation = (): VerticalNavItemsType => {
     },
 
     // ==========================================
-    // 3. CANALES DE INGRESO (EXCLUSIVO COMPAÑÍAS)
+    // 4. CANALES DE INGRESO (EXCLUSIVO COMPAÑÍAS)
     // ==========================================
     {
       sectionTitle: 'CANALES DE INGRESO',
@@ -103,7 +112,7 @@ const navigation = (): VerticalNavItemsType => {
     },
 
     // ==========================================
-    // 3. PLATAFORMA (EXCLUSIVO SUPER ADMIN)
+    // 5. PLATAFORMA (EXCLUSIVO SUPER ADMIN)
     // ==========================================
     {
       sectionTitle: 'PLATAFORMA',
@@ -154,7 +163,7 @@ const navigation = (): VerticalNavItemsType => {
     },
 
     // ==========================================
-    // 4. ADMINISTRACIÓN DE COMPAÑÍA & AUDITORÍA
+    // 6. ADMINISTRACIÓN DE COMPAÑÍA & AUDITORÍA
     // ==========================================
     {
       sectionTitle: 'ADMINISTRACIÓN',
@@ -181,6 +190,13 @@ const navigation = (): VerticalNavItemsType => {
       path: '/company-profile',
       action: 'read',
       subject: 'company_profile'
+    },
+    {
+      title: 'Conciliaciones',
+      icon: 'tabler:git-merge',
+      path: '/conciliations',
+      action: 'read',
+      subject: 'conciliation_templates'
     },
     {
       title: 'Auditoría',

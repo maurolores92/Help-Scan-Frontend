@@ -32,17 +32,18 @@ export const formatUsersQuotaRatio = (
   return `${current}/${max}`
 }
 
-export const formatFilesQuotaRatio = (
+/** Hojas cargadas en el mes contra el tope mensual del plan. */
+export const formatPagesQuotaRatio = (
   quota?: CompanyQuotaSummaryType | null
 ): string => {
-  const docs = quota?.documents
-  const current = docs?.current ?? quota?.activeDocumentsCount ?? 0
-  const max = docs?.max ?? null
+  const pages = quota?.pages
+  const current = (pages?.current ?? 0).toLocaleString('es-AR')
+  const max = pages?.max ?? null
   if (max === null || max === undefined) {
     return `${current} / Sin límite`
   }
 
-  return `${current}/${max}`
+  return `${current}/${max.toLocaleString('es-AR')}`
 }
 
 export const formatStorageQuotaMbRatio = (
@@ -58,25 +59,13 @@ export const formatStorageQuotaMbRatio = (
   return `${current} MB/${formatCompactNumber(max)} MB`
 }
 
+/** Facturación del mes: el abono del plan (al llegar al tope de hojas se bloquea la carga, sin adicionales). */
 export const resolveCompanyBillingDisplay = (company: any) => {
   const billing = company?.quotaSummary?.processingBilling
-  const unitPriceArs = Number(
-    billing?.unitPriceArs ?? company?.plan?.pricePerProcessedDocumentArs ?? 0
-  )
-  const processedCount = Number(billing?.processedCount ?? 0)
-  const additionalCostArs = Number(
-    billing?.additionalCostArs ?? (processedCount * unitPriceArs).toFixed(2)
-  )
   const planBasePriceArs = Number(billing?.planBasePriceArs ?? 0)
-  const totalToChargeArs = Number(
-    billing?.totalToChargeArs ?? (planBasePriceArs + additionalCostArs).toFixed(2)
-  )
 
   return {
-    unitPriceArs,
-    processedCount,
-    additionalCostArs,
     planBasePriceArs,
-    totalToChargeArs
+    totalToChargeArs: Number(billing?.totalToChargeArs ?? planBasePriceArs)
   }
 }

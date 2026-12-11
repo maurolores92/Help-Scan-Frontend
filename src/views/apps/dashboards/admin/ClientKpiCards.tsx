@@ -52,18 +52,16 @@ export const ClientKpiCards: React.FC<ClientKpiCardsProps> = ({ quota, loading =
   }
 
   // Métricas calculadas
-  const totalProcessed =
-    quota?.totalDocumentsProcessed ?? quota?.processingBilling?.processedCount ?? 0
-  const processedThisMonth =
-    quota?.processingBilling?.processedCount ?? quota?.aiQueries?.aiDocumentsProcessed ?? 0
-  const unitPriceArs = Number(quota?.processingBilling?.unitPriceArs ?? 0)
-  const additionalCostArs = Number(quota?.processingBilling?.additionalCostArs ?? 0)
+  // Lo procesado se cuenta en hojas: el plan limita las hojas cargadas por mes.
+  const pagesThisMonth = quota?.pages?.current ?? 0
+  const pagesMax = quota?.pages?.max ?? null
+  const pagesPercentage = Math.min(100, Math.max(0, quota?.pages?.percentage ?? 0))
+  const totalPages = quota?.totalPagesUploaded ?? 0
 
   const usersCurrent = quota?.users?.current ?? 0
   const usersMax = quota?.users?.max
 
   const storedFilesCount = quota?.activeDocumentsCount ?? quota?.documents?.current ?? 0
-  const storedFilesMax = quota?.documents?.max ?? null
   const storageMbCurrent = Number(quota?.storageMb?.current ?? 0)
   const storageMbMax = quota?.storageMb?.max ?? null
   const storagePercentage = Math.min(100, Math.max(0, quota?.storageMb?.percentage ?? 0))
@@ -71,23 +69,19 @@ export const ClientKpiCards: React.FC<ClientKpiCardsProps> = ({ quota, loading =
   const ftpPrintersCount = quota?.activeFtpDevicesCount ?? 0
   const ftpActive = ftpPrintersCount > 0
 
-  const processedSubtitle =
-    unitPriceArs > 0
-      ? `Ciclo actual: ${processedThisMonth.toLocaleString('es-AR')} docs (+ $${additionalCostArs.toLocaleString('es-AR')} ARS)`
-      : `Ciclo actual: ${processedThisMonth.toLocaleString('es-AR')} docs • No baja al eliminar`
-
   const kpis = [
     {
-      title: 'Documentos Procesados',
-      value: totalProcessed.toLocaleString('es-AR'),
-      subtitle: processedSubtitle,
+      title: 'Hojas Procesadas (Mes)',
+      value: pagesThisMonth.toLocaleString('es-AR'),
+      subtitle: `${pagesMax ? `de ${pagesMax.toLocaleString('es-AR')} del plan` : 'Sin límite'} • Histórico: ${totalPages.toLocaleString('es-AR')}`,
       helperText:
-        'Contador permanente de documentos procesados por el sistema. Nunca disminuye al eliminar archivos.',
-      icon: 'tabler:files',
+        'Hojas cargadas este mes (un PDF de 100 hojas suma 100). No bajan al eliminar archivos; al llegar al tope se bloquea la carga hasta el próximo mes.',
+      icon: 'tabler:file-stack',
       color: 'primary' as const,
-      badge: 'Permanente',
-      badgeColor: 'primary' as const,
-      showProgress: false
+      badge: pagesMax ? `${pagesPercentage}%` : 'Ilimitado',
+      badgeColor: pagesPercentage > 85 ? ('error' as const) : ('primary' as const),
+      showProgress: Boolean(pagesMax),
+      progressValue: pagesPercentage
     },
     {
       title: 'Usuarios Creados',
@@ -103,9 +97,9 @@ export const ClientKpiCards: React.FC<ClientKpiCardsProps> = ({ quota, loading =
     {
       title: 'Espacio en Servidor',
       value: formatStorageMb(storageMbCurrent),
-      subtitle: `Archivos guardados: ${storedFilesCount.toLocaleString('es-AR')}${
-        storedFilesMax ? ` / ${storedFilesMax.toLocaleString('es-AR')}` : ''
-      } • ${storageMbMax ? `Máx. ${formatStorageMb(storageMbMax)}` : 'Ilimitado'}`,
+      subtitle: `Archivos guardados: ${storedFilesCount.toLocaleString('es-AR')} • ${
+        storageMbMax ? `Máx. ${formatStorageMb(storageMbMax)}` : 'Ilimitado'
+      }`,
       helperText:
         'Almacenamiento binario y cantidad de archivos guardados actualmente en la bóveda (se libera al eliminar).',
       icon: 'tabler:database',

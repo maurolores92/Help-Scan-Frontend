@@ -3,8 +3,6 @@ import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
 import Collapse from '@mui/material/Collapse'
-import Button from '@mui/material/Button'
-import Typography from '@mui/material/Typography'
 import Chip from '@mui/material/Chip'
 import { DataGrid } from '@mui/x-data-grid'
 import Icon from 'src/@core/components/icon'
@@ -12,13 +10,15 @@ import ConfirmActionDialog from 'src/components/common/ConfirmActionDialog'
 import DocumentDropzone from 'src/components/documents/DocumentDropzone'
 import PdfViewerModal from 'src/components/documents/PdfViewerModal'
 import DocumentValidationModal from 'src/components/documents/DocumentValidationModal'
-import ConciliatedCircuitsTable from 'src/components/documents/ConciliatedCircuitsTable'
-import DocumentStatsHeader from './DocumentStatsHeader'
+import ConciliationTemplateButtons from './ConciliationTemplateButtons'
+import DocumentsConciliationSection from './DocumentsConciliationSection'
+import DocumentsBulkSelectionBar from './DocumentsBulkSelectionBar'
 import DocumentFilterToolbar from './DocumentFilterToolbar'
 import DocumentQuotaBanner from './DocumentQuotaBanner'
 import { buildDocumentsColumns } from './DocumentsListColumns'
 import { useDocumentsManager } from './hooks/useDocumentsManager'
 import { useErpExportFlow } from './hooks/useErpExportFlow'
+import { useConciliationTemplateSelection } from './hooks/useConciliationTemplateSelection'
 import { DocumentDirectionView } from './documentDirectionViews'
 import ErpExportFlow from 'src/components/documents/erp-export/ErpExportFlow'
 
@@ -28,10 +28,10 @@ interface DocumentsListViewProps {
 }
 
 export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
+  const conciliationSelection = useConciliationTemplateSelection(view?.circuitScope)
   const {
     data,
     facets,
-    circuitSummary,
     uploaders,
     total,
     loading,
@@ -93,7 +93,12 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
     handleValidate,
     handleReject,
     handleExport
-  } = useDocumentsManager(view?.fiscalDirection, view?.circuitScope)
+  } = useDocumentsManager(
+    view?.fiscalDirection,
+    view?.circuitScope,
+    conciliationSelection.selectedTemplateId,
+    conciliationSelection.pendingApproval
+  )
   const erpFlow = useErpExportFlow()
   const { canExport, erpLabel, startExport } = erpFlow
   const [previewInitialTab, setPreviewInitialTab] = useState<'pdf' | 'extracted' | 'links' | 'ocr'>('pdf')
@@ -125,7 +130,6 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
 
   return (
     <Box>
-      <DocumentStatsHeader documents={data} total={total} />
       <DocumentQuotaBanner quota={myQuota} />
 
       <Card>
@@ -155,7 +159,23 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
           }}
           facets={facets}
           showPurchaseCircuitFilter={showConciliation}
-          circuitSummary={circuitSummary}
+          conciliationButtons={
+            <ConciliationTemplateButtons
+              summaries={conciliationSelection.summaries}
+              activeTemplateId={isCompleteConciliationView ? conciliationSelection.selectedTemplateId : undefined}
+              activePendingApproval={conciliationSelection.pendingApproval}
+              onToggle={(templateId, isPendingApproval) => {
+                const isOpen =
+                  isCompleteConciliationView &&
+                  templateId === conciliationSelection.selectedTemplateId &&
+                  isPendingApproval === conciliationSelection.pendingApproval
+                conciliationSelection.selectTemplate(templateId, isPendingApproval)
+                setDocumentType(isOpen ? '' : 'circuito_completo')
+                setPage(0)
+                setSelectedRowIds([])
+              }}
+            />
+          }
           circuitStatus={circuitStatus}
           onCircuitStatusChange={val => {
             setCircuitStatus(val)
@@ -224,86 +244,35 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
         )}
 
         {/* Barra de acción cuando hay documentos seleccionados */}
-        {!isCompleteConciliationView && selectedRowIds.length > 0 && (
-          <Box
-            sx={{
-              mx: 4,
-              mb: 3,
-              p: 2,
-              px: 3,
-              borderRadius: 1,
-              bgcolor: theme =>
-                theme.palette.mode === 'light' ? 'rgba(234, 84, 85, 0.08)' : 'rgba(234, 84, 85, 0.16)',
-              border: 1,
-              borderColor: 'error.main',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: 2
-            }}
-          >
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <Chip
-                label={selectedRowIds.length}
-                color='error'
-                size='small'
-                sx={{ fontWeight: 700 }}
-              />
-              <Typography variant='body2' sx={{ fontWeight: 600, color: 'error.main' }}>
-                {selectedRowIds.length === 1
-                  ? 'documento seleccionado para acción masiva'
-                  : 'documentos seleccionados para acción masiva'}
-              </Typography>
-            </Box>
-
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <Button
-                size='small'
-                variant='outlined'
-                color='secondary'
-                onClick={() => setSelectedRowIds([])}
-              >
-                Deseleccionar
-              </Button>
-              <Button
-                size='small'
-                variant='contained'
-                color='error'
-                startIcon={<Icon icon='tabler:trash' />}
-                onClick={() => setIsBulkDeleteOpen(true)}
-                sx={{ fontWeight: 600 }}
-              >
-                Eliminar Seleccionados ({selectedRowIds.length})
-              </Button>
-            </Box>
-          </Box>
+        {!isCompleteConciliationView && (
+          <DocumentsBulkSelectionBar
+            selectedCount={selectedRowIds.length}
+            onClear={() => setSelectedRowIds([])}
+            onDelete={() => setIsBulkDeleteOpen(true)}
+          />
         )}
 
         {isCompleteConciliationView ? (
-          <ConciliatedCircuitsTable
+          <DocumentsConciliationSection
+            selection={conciliationSelection}
             groups={conciliations}
             total={conciliationsTotal}
             loading={conciliationsLoading}
             page={page}
             pageSize={pageSize}
-            rowsPerPageOptions={[10, 25, 50]}
             onPageChange={(nextPage, nextPageSize) => {
               setPage(nextPage)
               setPageSize(nextPageSize)
             }}
-            onPreviewDoc={doc => {
-              setPreviewInitialTab('pdf')
-              setPreviewDoc(doc)
-            }}
-            onViewLinks={doc => {
-              setPreviewInitialTab('links')
+            onPreview={(doc, tab) => {
+              setPreviewInitialTab(tab)
               setPreviewDoc(doc)
             }}
             onValidateDoc={doc => setValidatingDoc(doc)}
             onDeleteDoc={doc => setDocToDelete(doc)}
             onExportToErp={startExport}
             erpExport={{ enabled: canExport, erpLabel }}
+            onReload={loadData}
           />
         ) : (
           <DataGrid

@@ -151,10 +151,10 @@ export const buildDocumentsColumns = (
       }
     },
     {
-      field: 'purchaseCircuit',
+      field: 'conciliations',
       headerName: options?.showPurchaseCircuitColumn ? 'Conciliación' : 'Asociación',
-      width: 152,
-      minWidth: 140,
+      width: 180,
+      minWidth: 150,
       align: 'center',
       headerAlign: 'center',
       sortable: false,
@@ -164,7 +164,7 @@ export const buildDocumentsColumns = (
           purchaseOrderNumber={row.purchaseOrderNumber}
           linkedSummary={row.linkedSummary}
           linkedCount={row.linkedCount}
-          purchaseCircuit={row.purchaseCircuit}
+          conciliations={row.conciliations}
           showCircuitStatus={Boolean(options?.showPurchaseCircuitColumn)}
           onClick={() => handlers.onViewLinks?.(row)}
         />

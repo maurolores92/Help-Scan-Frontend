@@ -13,7 +13,7 @@ import Icon from 'src/@core/components/icon'
 import StatusChip from 'src/components/common/StatusChip'
 import {
   formatArsCurrency,
-  formatFilesQuotaRatio,
+  formatPagesQuotaRatio,
   formatStorageQuotaMbRatio,
   formatUsersQuotaRatio,
   resolveCompanyBillingDisplay
@@ -199,30 +199,10 @@ export const buildCompaniesColumns = (handlers: {
           {formatStorageQuotaMbRatio(row.quotaSummary)}
         </Typography>
         <Typography variant='caption' color='text.secondary'>
-          Archivos: {formatFilesQuotaRatio(row.quotaSummary)}
+          Hojas del mes: {formatPagesQuotaRatio(row.quotaSummary)}
         </Typography>
       </Box>
     )
-  },
-  {
-    flex: 0.17,
-    minWidth: 170,
-    field: 'pricePerDoc',
-    headerName: 'Valor por Doc. Procesado',
-    renderCell: ({ row }) => {
-      const billing = resolveCompanyBillingDisplay(row)
-
-      return (
-        <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-          <Typography variant='body2' sx={{ fontWeight: 600 }}>
-            {formatArsCurrency(billing.unitPriceArs)} / doc
-          </Typography>
-          <Typography variant='caption' color='text.secondary'>
-            {billing.processedCount} proc. ({formatArsCurrency(billing.additionalCostArs)})
-          </Typography>
-        </Box>
-      )
-    }
   },
   {
     flex: 0.19,
@@ -238,8 +218,7 @@ export const buildCompaniesColumns = (handlers: {
             {formatArsCurrency(billing.totalToChargeArs)}
           </Typography>
           <Typography variant='caption' color='text.secondary'>
-            Plan {formatArsCurrency(billing.planBasePriceArs)} + Proc.{' '}
-            {formatArsCurrency(billing.additionalCostArs)}
+            Abono del plan
           </Typography>
         </Box>
       )

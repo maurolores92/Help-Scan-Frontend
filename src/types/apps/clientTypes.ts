@@ -2,7 +2,7 @@ import {
   CompactLinkedDocSummary,
   DocumentBalanceSummary,
   DocumentUserRef,
-  PurchaseCircuitSummary,
+  DocumentConciliationMembership,
   SourceImputationSummary
 } from 'src/store/apps/documents'
 
@@ -46,6 +46,7 @@ export interface ClientItem {
   isActive: boolean
   isCustomer?: boolean
   isSupplier?: boolean
+  isCarrier?: boolean
   documentsCount?: number
   documents?: ClientLinkedDocumentSummary[]
   createdAt: string
@@ -76,6 +77,7 @@ export interface ClientFormPayload {
   isActive?: boolean
   isCustomer?: boolean
   isSupplier?: boolean
+  isCarrier?: boolean
 }
 
 export interface FetchClientsParams {
@@ -83,6 +85,7 @@ export interface FetchClientsParams {
   limit?: number
   search?: string
   isActive?: string
+  isCarrier?: string
   role?: 'customer' | 'supplier'
 }
 
@@ -120,7 +123,7 @@ export interface ClientDocumentItem {
   clientRole: ClientDocumentRole
   linkedCount?: number
   linkedSummary?: CompactLinkedDocSummary[]
-  purchaseCircuit?: PurchaseCircuitSummary
+  conciliations?: DocumentConciliationMembership[]
   balanceSummary?: DocumentBalanceSummary
   imputationSummary?: SourceImputationSummary
   createdAt: string

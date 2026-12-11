@@ -150,7 +150,7 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
               control={control}
               render={({ field }) => (
                 <TextField {...field} select fullWidth label='Color Distintivo'>
-                  <MenuItem value='primary'>Verde Principal (HelpScan Admin)</MenuItem>
+                  <MenuItem value='primary'>Teal Principal (HelpScan Salud)</MenuItem>
                   <MenuItem value='info'>Celeste Info</MenuItem>
                   <MenuItem value='success'>Verde Corporativo</MenuItem>
                   <MenuItem value='warning'>Ámbar Destacado</MenuItem>
@@ -190,8 +190,8 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
           <Grid size={{ xs: 12, sm: 6 }}>
             <PlanQuotaLimitField
               name='maxDocuments'
-              label='Máx. Archivos Almacenados'
-              helperText='Límite de archivos guardados (libera cupo al eliminar)'
+              label='Hojas por Mes'
+              helperText='Hojas cargadas por mes; al llegar al tope se bloquea la carga'
               defaultNumericValue={1000}
               control={control}
               errorMessage={errors.maxDocuments?.message}
@@ -207,29 +207,8 @@ export const PlanFormDrawer: React.FC<PlanFormDrawerProps> = ({ open, onClose, e
                   ? 'Ilimitado'
                   : `${formatStorageMb(autoStorageMb)} (${autoStorageMb.toLocaleString('es-AR')} MB)`
               }
-              helperText='Base binaria (1 GB = 1.024 MB • ~1 MB por archivo)'
+              helperText='Base binaria (1 GB = 1.024 MB • ~1 MB por hoja del cupo mensual)'
               slotProps={{ input: { readOnly: true } }}
-            />
-          </Grid>
-
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Controller
-              name='pricePerProcessedDocumentArs'
-              control={control}
-              render={({ field }) => (
-                <TextField
-                  {...field}
-                  fullWidth
-                  type='number'
-                  label='Precio por Doc. Procesado (ARS)'
-                  error={Boolean(errors.pricePerProcessedDocumentArs)}
-                  helperText={
-                    errors.pricePerProcessedDocumentArs?.message ||
-                    'Adicional al abono mensual (contador nunca se resta)'
-                  }
-                  slotProps={{ htmlInput: { min: 0, step: '0.01' } }}
-                />
-              )}
             />
           </Grid>
 

@@ -136,7 +136,7 @@ export const CompanyPlanLimitsSection: React.FC<CompanyPlanLimitsSectionProps> =
                   size='small'
                   color='primary'
                   variant='outlined'
-                  label={`Archivos: ${activePlan.maxDocuments ?? activePlan.maxPages ?? 'Ilimitado'}`}
+                  label={`Hojas/mes: ${activePlan.maxPages ?? activePlan.maxDocuments ?? 'Ilimitado'}`}
                 />
                 <Chip
                   size='small'
@@ -153,14 +153,6 @@ export const CompanyPlanLimitsSection: React.FC<CompanyPlanLimitsSectionProps> =
                       : 'Ilimitado'
                   }`}
                 />
-                {Number(activePlan.pricePerProcessedDocumentArs || 0) > 0 && (
-                  <Chip
-                    size='small'
-                    color='info'
-                    variant='outlined'
-                    label={`+$${Number(activePlan.pricePerProcessedDocumentArs).toLocaleString('es-AR')} ARS / doc`}
-                  />
-                )}
               </Box>
             </Grid>
           )}
@@ -179,8 +171,8 @@ export const CompanyPlanLimitsSection: React.FC<CompanyPlanLimitsSectionProps> =
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <PlanQuotaLimitField
                   name='maxDocuments'
-                  label='Máx. Archivos Almacenados'
-                  helperText='Libera cupo al eliminar'
+                  label='Hojas por Mes'
+                  helperText='Al llegar al tope se bloquea la carga'
                   defaultNumericValue={activePlan?.maxDocuments ?? activePlan?.maxPages ?? 1000}
                   control={control}
                   errorMessage={errors?.maxDocuments?.message}

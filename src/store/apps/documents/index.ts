@@ -42,23 +42,21 @@ export interface DocumentBalanceSummary {
   derivedPaymentStatus: DocumentPaymentStatus
 }
 
-export type PurchaseCircuitRole = 'orden_compra' | 'remito' | 'factura'
-export type PurchaseCircuitStatus = 'COMPLETE' | 'INCOMPLETE' | 'NOT_APPLICABLE'
+export type ConciliationMembershipStatus = 'COMPLETE' | 'INCOMPLETE'
 
-export interface PurchaseCircuitDocRef {
-  id: number
-  role: PurchaseCircuitRole
-  documentNumber?: string | null
-  documentDate?: string | null
-}
-
-export interface PurchaseCircuitSummary {
-  status: PurchaseCircuitStatus
-  hasOrder: boolean
-  hasDelivery: boolean
-  hasInvoice: boolean
-  missing: PurchaseCircuitRole[]
-  circuitDocs: PurchaseCircuitDocRef[]
+/** Conciliación (plantilla) en la que participa un documento, con su estado y lo que falta. */
+export interface DocumentConciliationMembership {
+  templateId: number
+  templateName: string
+  isDefault: boolean
+  circuitKey: string
+  status: ConciliationMembershipStatus
+  missing: string[]
+  legs: Array<{
+    key: string
+    label: string
+    documents: Array<{ id: number; documentNumber: string | null }>
+  }>
 }
 
 export interface CompactLinkedDocSummary {
@@ -342,7 +340,7 @@ export interface DocumentItem {
   imputationSummary?: SourceImputationSummary
   linkedCount?: number
   linkedSummary?: CompactLinkedDocSummary[]
-  purchaseCircuit?: PurchaseCircuitSummary
+  conciliations?: DocumentConciliationMembership[]
   createdAt: string
   updatedAt: string
 }
@@ -390,7 +388,15 @@ export interface ConciliationGroupItem {
     invoices: ConciliationLegDocRef[]
     extras: ConciliationLegDocRef[]
   }
+  /** Una entrada por requisito de la conciliación evaluada (columnas dinámicas del listado). */
+  requirementLegs?: ConciliationRequirementLeg[]
   documents: DocumentItem[]
+}
+
+export interface ConciliationRequirementLeg {
+  key: string
+  label: string
+  documents: ConciliationLegDocRef[]
 }
 
 export interface DocumentTypeFacet {
@@ -473,6 +479,11 @@ export interface FetchDocumentParams {
   fiscalDirection?: DocumentFiscalDirection | ''
   circuitScope?: 'purchases' | 'sales'
   circuitStatus?: 'COMPLETE' | 'INCOMPLETE' | ''
+  conciliationTemplateId?: number
+  /** Vista "Por Aprobar": legajos de Ventas completos sin validación humana. */
+  conciliationApproval?: 'PENDING'
+  /** Listado general: oculta los documentos que ya forman una conciliación completa. */
+  excludeCompleteConciliations?: boolean
   paymentStatus?: string
   dueFilter?: string
   source?: string
@@ -525,13 +536,16 @@ export const fetchCompleteConciliations = createAsyncThunk(
 
 export const fetchDocumentFacets = createAsyncThunk(
   'documents/fetchDocumentFacets',
-  async (arg?: number | { companyId?: number; circuitScope?: 'purchases' | 'sales' }) => {
+  async (
+    arg?: number | { companyId?: number; circuitScope?: 'purchases' | 'sales'; excludeCompleteConciliations?: boolean }
+  ) => {
     const params: Record<string, any> = {}
     if (typeof arg === 'number') {
       params.companyId = arg
     } else if (arg && typeof arg === 'object') {
       if (arg.companyId) params.companyId = arg.companyId
       if (arg.circuitScope) params.circuitScope = arg.circuitScope
+      if (arg.excludeCompleteConciliations) params.excludeCompleteConciliations = true
     }
     const response: any = await apiConnector.get('/documents/facets', params)
 

@@ -12,6 +12,7 @@ import channels from 'src/store/apps/channels'
 import clients from 'src/store/apps/clients'
 import demoRequests from 'src/store/apps/demoRequests'
 import security from 'src/store/apps/security'
+import conciliationTemplates from 'src/store/apps/conciliationTemplates'
 
 export const store = configureStore({
   reducer: {
@@ -24,7 +25,8 @@ export const store = configureStore({
     channels,
     clients,
     demoRequests,
-    security
+    security,
+    conciliationTemplates
   },
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({

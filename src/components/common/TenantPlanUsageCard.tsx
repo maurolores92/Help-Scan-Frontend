@@ -13,6 +13,7 @@ import { useAuth } from 'src/hooks/useAuth'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import { CompanyQuotaSummaryType } from 'src/types/apps/planTypes'
 import QuotaProgressBar, { formatStorageMb } from './QuotaProgressBar'
+import QuotaMetricBox from './QuotaMetricBox'
 
 interface TenantPlanUsageCardProps {
   companyId?: number
@@ -29,36 +30,32 @@ export const TenantPlanUsageCard: React.FC<TenantPlanUsageCardProps> = ({
 }) => {
   const { user } = useAuth()
   const ability = useContext(AbilityContext)
-  const [summary, setSummary] = useState<CompanyQuotaSummaryType | null>(initialSummary)
-  const [loading, setLoading] = useState<boolean>(!initialSummary)
+  // Consumo pedido a la API (solo si no se recibió por props), asociado a la compañía consultada.
+  const requestKey = String(companyId ?? '')
+  const [fetched, setFetched] = useState<{ key: string; summary: CompanyQuotaSummaryType | null } | null>(null)
 
   useEffect(() => {
-    if (initialSummary) {
-      setSummary(initialSummary)
-      setLoading(false)
-
-      return
-    }
+    if (initialSummary) return
 
     let mounted = true
-    setLoading(true)
     const params = companyId ? { companyId } : {}
     apiConnector
       .get<CompanyQuotaSummaryType>('/plans/my-quota', params)
       .then(res => {
-        if (mounted) setSummary(res)
+        if (mounted) setFetched({ key: requestKey, summary: res })
       })
       .catch(() => {
-        if (mounted) setSummary(null)
-      })
-      .finally(() => {
-        if (mounted) setLoading(false)
+        if (mounted) setFetched({ key: requestKey, summary: null })
       })
 
     return () => {
       mounted = false
     }
-  }, [companyId, initialSummary])
+  }, [companyId, initialSummary, requestKey])
+
+  const current = fetched?.key === requestKey ? fetched : null
+  const summary = initialSummary ?? current?.summary ?? null
+  const loading = !initialSummary && !current
 
   if (loading) {
     return (
@@ -82,10 +79,9 @@ export const TenantPlanUsageCard: React.FC<TenantPlanUsageCardProps> = ({
 
   const canSeeUsersQuota = isFullAdmin || Boolean(ability?.can('read', 'users'))
   const canSeeDocumentsQuota = isFullAdmin || Boolean(ability?.can('read', 'documents'))
-  const canSeeAiQuota =
-    isFullAdmin ||
-    Boolean(ability?.can('read', 'ai_queries')) ||
-    Boolean(ability?.can('QUERY_AI_DOCUMENTS', 'all'))
+  // El plan se mide en hojas cargadas por mes (planes viejos sin la métrica: se usa la de archivos).
+  const pages = summary.pages ?? summary.documents
+  const pagesPeriod = summary.processingBilling?.period || summary.aiQueries.period
 
   const badgeColor = (summary.plan?.badgeColor || 'primary') as
     | 'primary'
@@ -95,7 +91,7 @@ export const TenantPlanUsageCard: React.FC<TenantPlanUsageCardProps> = ({
     | 'warning'
     | 'error'
 
-  const hasVisibleMetrics = canSeeUsersQuota || canSeeDocumentsQuota || canSeeAiQuota
+  const hasVisibleMetrics = canSeeUsersQuota || canSeeDocumentsQuota
 
   return (
     <Card sx={{ height: '100%' }}>
@@ -129,125 +125,64 @@ export const TenantPlanUsageCard: React.FC<TenantPlanUsageCardProps> = ({
       {hasVisibleMetrics && (
         <CardContent>
           <Grid container spacing={4}>
-            {canSeeUsersQuota && (
+            {canSeeDocumentsQuota && (
               <Grid size={{ xs: 12, sm: 6 }}>
-                <Box sx={{ p: 3, borderRadius: 1.5, border: 1, borderColor: 'divider' }}>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-                    <Icon icon='tabler:users' fontSize={20} />
-                    <Typography variant='body2' sx={{ fontWeight: 600 }}>
-                      Usuarios Activos
-                    </Typography>
-                  </Box>
+                <QuotaMetricBox
+                  icon='tabler:file-stack'
+                  title='Hojas del mes'
+                  aside={
+                    pagesPeriod && (
+                      <Typography variant='caption' sx={{ color: 'text.disabled' }}>
+                        Ciclo {pagesPeriod}
+                      </Typography>
+                    )
+                  }
+                >
                   <QuotaProgressBar
-                    label='Usuarios habilitados'
-                    current={summary.users.current}
-                    max={summary.users.max}
+                    label='Hojas cargadas este mes (no se descuentan al borrar)'
+                    current={pages.current}
+                    max={pages.max}
                   />
-                </Box>
+                  <Typography variant='caption' sx={{ display: 'block', mt: 1, color: 'text.secondary' }}>
+                    Al llegar al tope no se aceptan más archivos hasta el próximo mes. Histórico:{' '}
+                    {(summary.totalPagesUploaded ?? 0).toLocaleString('es-AR')} hojas
+                  </Typography>
+                </QuotaMetricBox>
               </Grid>
             )}
 
             {canSeeDocumentsQuota && (
-              <>
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Box sx={{ p: 3, borderRadius: 1.5, border: 1, borderColor: 'divider' }}>
-                    <Box
-                      sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        mb: 1.5
-                      }}
-                    >
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                        <Icon icon='tabler:files' fontSize={20} />
-                        <Typography variant='body2' sx={{ fontWeight: 600 }}>
-                          Archivos Almacenados
-                        </Typography>
-                      </Box>
-                      {summary.activeDocumentsCount !== undefined && (
-                        <Chip
-                          size='small'
-                          variant='outlined'
-                          color='secondary'
-                          label={`En bóveda: ${summary.activeDocumentsCount}`}
-                          sx={{ fontSize: '0.72rem' }}
-                        />
-                      )}
-                    </Box>
-                    <QuotaProgressBar
-                      label='Archivos guardados actualmente (libera cupo al borrar)'
-                      current={summary.documents.current}
-                      max={summary.documents.max}
-                    />
-                  </Box>
-                </Grid>
-
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Box sx={{ p: 3, borderRadius: 1.5, border: 1, borderColor: 'divider' }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-                      <Icon icon='tabler:database' fontSize={20} />
-                      <Typography variant='body2' sx={{ fontWeight: 600 }}>
-                        Almacenamiento en Disco (Storage)
-                      </Typography>
-                    </Box>
-                    <QuotaProgressBar
-                      label='Espacio ocupado (base binaria)'
-                      current={summary.storageMb.current}
-                      max={summary.storageMb.max}
-                      formatValue={formatStorageMb}
-                    />
-                  </Box>
-                </Grid>
-              </>
-            )}
-
-            {canSeeAiQuota && (
               <Grid size={{ xs: 12, sm: 6 }}>
-                <Box sx={{ p: 3, borderRadius: 1.5, border: 1, borderColor: 'divider', height: '100%' }}>
-                  <Box
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      mb: 1.5
-                    }}
-                  >
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                      <Icon icon='tabler:file-dollar' fontSize={20} />
-                      <Typography variant='body2' sx={{ fontWeight: 600 }}>
-                        Documentos Procesados (Adicional)
-                      </Typography>
-                    </Box>
-                    {(summary.processingBilling?.period || summary.aiQueries.period) && (
-                      <Typography variant='caption' sx={{ color: 'text.disabled' }}>
-                        Ciclo {summary.processingBilling?.period || summary.aiQueries.period}
-                      </Typography>
-                    )}
-                  </Box>
-                  <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', mb: 1 }}>
-                    <Typography variant='h5' sx={{ fontWeight: 700 }}>
-                      {summary.processingBilling?.processedCount ?? summary.aiQueries.aiDocumentsProcessed ?? 0}{' '}
-                      <Typography component='span' variant='body2' color='text.secondary'>
-                        procesados este mes
-                      </Typography>
-                    </Typography>
-                    {Number(summary.processingBilling?.unitPriceArs || 0) > 0 && (
+                <QuotaMetricBox
+                  icon='tabler:database'
+                  title='Almacenamiento en Disco'
+                  aside={
+                    summary.activeDocumentsCount !== undefined && (
                       <Chip
                         size='small'
-                        color='primary'
                         variant='outlined'
-                        label={`+ $ ${Number(summary.processingBilling?.additionalCostArs || 0).toLocaleString('es-AR')} ARS`}
-                        sx={{ fontWeight: 700 }}
+                        color='secondary'
+                        label={`${summary.activeDocumentsCount} archivos`}
+                        sx={{ fontSize: '0.72rem' }}
                       />
-                    )}
-                  </Box>
-                  <Typography variant='caption' sx={{ display: 'block', color: 'text.secondary' }}>
-                    {Number(summary.processingBilling?.unitPriceArs || 0) > 0
-                      ? `Tarifa: $${Number(summary.processingBilling?.unitPriceArs || 0).toLocaleString('es-AR')} ARS por doc. • Histórico acumulado: ${summary.totalDocumentsProcessed ?? 0} (no se resta al eliminar)`
-                      : `Histórico acumulado: ${summary.totalDocumentsProcessed ?? 0} docs (no se resta al eliminar)`}
-                  </Typography>
-                </Box>
+                    )
+                  }
+                >
+                  <QuotaProgressBar
+                    label='Espacio ocupado (base binaria)'
+                    current={summary.storageMb.current}
+                    max={summary.storageMb.max}
+                    formatValue={formatStorageMb}
+                  />
+                </QuotaMetricBox>
+              </Grid>
+            )}
+
+            {canSeeUsersQuota && (
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <QuotaMetricBox icon='tabler:users' title='Usuarios Activos'>
+                  <QuotaProgressBar label='Usuarios habilitados' current={summary.users.current} max={summary.users.max} />
+                </QuotaMetricBox>
               </Grid>
             )}
           </Grid>

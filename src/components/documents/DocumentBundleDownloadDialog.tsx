@@ -32,6 +32,8 @@ export interface DocumentBundlePreviewInfo {
   documentId: number
   hasAssociations: boolean
   isCompleteConciliation: boolean
+  /** Nombres de las conciliaciones que el comprobante tiene completas. */
+  completedConciliations?: string[]
   totalDocuments: number
   singleFileName: string
   mergedFileName: string
@@ -121,16 +123,17 @@ export const DocumentBundleDownloadDialog: React.FC<DocumentBundleDownloadDialog
               Descargar comprobantes asociados
             </Typography>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 0.5, flexWrap: 'wrap' }}>
-              {bundleInfo?.isCompleteConciliation && (
+              {(bundleInfo?.completedConciliations ?? []).map(name => (
                 <Chip
+                  key={name}
                   size='small'
                   color='success'
                   variant='outlined'
                   icon={<Icon icon='tabler:circle-check' fontSize={14} />}
-                  label='Conciliación Completa'
+                  label={`${name} completa`}
                   sx={{ height: 22, '& .MuiChip-label': { fontSize: '0.72rem', fontWeight: 600 } }}
                 />
-              )}
+              ))}
               <Typography variant='caption' sx={{ color: 'text.secondary' }}>
                 {bundleInfo?.totalDocuments || 0} comprobantes en el circuito ({associatedCount}{' '}
                 {associatedCount === 1 ? 'asociado' : 'asociados'})

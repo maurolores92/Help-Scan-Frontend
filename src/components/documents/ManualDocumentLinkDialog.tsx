@@ -53,6 +53,7 @@ const LINK_TYPE_OPTIONS = [
   { value: 'DEBIT_NOTE_ADJUSTMENT', label: 'Nota de Débito → Factura' },
   { value: 'PAYMENT_IMPUTATION', label: 'Imputación de Pago / Cobro (Recibo / OP → Factura)' },
   { value: 'PAYMENT_EXECUTION', label: 'Medio de Pago de Orden / Recibo' },
+  { value: 'FREIGHT_TRANSPORT', label: 'Flete / Transporte (Factura de transporte → Remito / Factura)' },
   { value: 'GENERAL_RELATED', label: 'Relación Documental General' }
 ]
 

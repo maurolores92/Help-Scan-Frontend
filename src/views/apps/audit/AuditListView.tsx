@@ -2,35 +2,30 @@ import React, { useState, useEffect, useCallback, useContext, useMemo } from 're
 import Card from '@mui/material/Card'
 import Grid from '@mui/material/Grid'
 import { DataGrid } from '@mui/x-data-grid'
-import MenuItem from '@mui/material/MenuItem'
 import CardHeader from '@mui/material/CardHeader'
 import CardContent from '@mui/material/CardContent'
-import Select from '@mui/material/Select'
-import InputLabel from '@mui/material/InputLabel'
-import FormControl from '@mui/material/FormControl'
-import Button from '@mui/material/Button'
-import Icon from 'src/@core/components/icon'
 import useApi from 'src/hooks/useApi'
 import { useAuth } from 'src/hooks/useAuth'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import AuditDetailModal from './components/AuditDetailModal'
+import AuditFiltersBar from './components/AuditFiltersBar'
 import { buildAuditColumns } from './components/AuditListColumns'
-import TableSearchInput from 'src/components/common/TableSearchInput'
+import { useAuditActors } from './hooks/useAuditActors'
+import { AuditFilters, EMPTY_AUDIT_FILTERS } from './utils/auditFilterOptions'
 
-const TENANT_CATEGORY_OPTIONS = [
-  { value: '', label: 'Todas las categorías' },
-  { value: 'Document', label: 'Documentos PDF' },
-  { value: 'User', label: 'Usuarios' },
-  { value: 'Role', label: 'Roles' }
-]
+/** Convierte los filtros de la UI en los parámetros que espera `GET /audit`. */
+const buildAuditQueryParams = (filters: AuditFilters) => {
+  const params: Record<string, string> = {}
+  if (filters.search) params.search = filters.search
+  if (filters.action) params.action = filters.action
+  if (filters.entity) params.entity = filters.entity
+  if (filters.actorType) params.actorType = filters.actorType
+  if (filters.userId) params.userId = filters.userId
+  if (filters.dateFrom) params.dateFrom = filters.dateFrom
+  if (filters.dateTo) params.dateTo = filters.dateTo
 
-const PLATFORM_CATEGORY_OPTIONS = [
-  { value: '', label: 'Todas las categorías' },
-  { value: 'Company', label: 'Empresas' },
-  { value: 'Plan', label: 'Planes y Cupos' },
-  { value: 'Permission', label: 'Permisos' },
-  { value: 'Notification', label: 'Notificaciones' }
-]
+  return params
+}
 
 const AuditListView = ({ companyId }: { companyId?: number }) => {
   const { user } = useAuth()
@@ -44,26 +39,32 @@ const AuditListView = ({ companyId }: { companyId?: number }) => {
   const [loading, setLoading] = useState<boolean>(true)
 
   const [paginationModel, setPaginationModel] = useState({ page: 0, pageSize: 10 })
-  const [searchFilter, setSearchFilter] = useState<string>('')
-  const [actionFilter, setActionFilter] = useState<string>('')
-  const [categoryFilter, setCategoryFilter] = useState<string>('')
+  const [filters, setFilters] = useState<AuditFilters>(EMPTY_AUDIT_FILTERS)
 
   const [detailModalOpen, setDetailModalOpen] = useState<boolean>(false)
   const [selectedAudit, setSelectedAudit] = useState<any | null>(null)
 
   const api = useApi('audit')
-  const categoryOptions = isSuperAdmin ? PLATFORM_CATEGORY_OPTIONS : TENANT_CATEGORY_OPTIONS
+  const actors = useAuditActors()
+
+  const updateFilters = useCallback((patch: Partial<AuditFilters>) => {
+    setFilters(prev => ({ ...prev, ...patch }))
+    setPaginationModel(prev => ({ ...prev, page: 0 }))
+  }, [])
+
+  const clearFilters = useCallback(() => {
+    setFilters(EMPTY_AUDIT_FILTERS)
+    setPaginationModel(prev => ({ ...prev, page: 0 }))
+  }, [])
 
   const fetchAudits = useCallback(async () => {
     setLoading(true)
     try {
-      const params: any = {
+      const params: Record<string, string | number> = {
+        ...buildAuditQueryParams(filters),
         limit: paginationModel.pageSize,
         offset: paginationModel.page * paginationModel.pageSize
       }
-      if (actionFilter) params.action = actionFilter
-      if (categoryFilter) params.entity = categoryFilter
-      if (searchFilter) params.search = searchFilter
       if (isSuperAdmin && companyId) params.companyId = companyId
 
       const response: any = await api.getAll(params)
@@ -79,7 +80,7 @@ const AuditListView = ({ companyId }: { companyId?: number }) => {
     } finally {
       setLoading(false)
     }
-  }, [api, paginationModel, actionFilter, categoryFilter, searchFilter, companyId, isSuperAdmin])
+  }, [api, paginationModel, filters, companyId, isSuperAdmin])
 
   useEffect(() => {
     fetchAudits()
@@ -103,93 +104,17 @@ const AuditListView = ({ companyId }: { companyId?: number }) => {
             subheader={
               isSuperAdmin
                 ? 'Registro trazable de empresas, planes, permisos y eventos globales'
-                : 'Movimientos exclusivos realizados por los usuarios de su empresa'
+                : 'Quién validó, eliminó, creó o asoció cada registro, y qué hizo Helpscan AI de forma automática'
             }
           />
           <CardContent>
-            <Grid container spacing={6} sx={{ alignItems: 'center' }}>
-              <Grid size={{ lg: 3, sm: 6, xs: 12 }}>
-                <TableSearchInput
-                  fullWidth
-                  label='Buscar'
-                  placeholder='Usuario, descripción, ID...'
-                  value={searchFilter}
-                  onChange={val => {
-                    setSearchFilter(val)
-                    setPaginationModel(prev => ({ ...prev, page: 0 }))
-                  }}
-                />
-              </Grid>
-              <Grid size={{ lg: 3, sm: 6, xs: 12 }}>
-                <FormControl fullWidth size='small'>
-                  <InputLabel id='action-select'>Acción</InputLabel>
-                  <Select
-                    fullWidth
-                    value={actionFilter}
-                    id='select-action'
-                    label='Acción'
-                    labelId='action-select'
-                    onChange={e => {
-                      setActionFilter(e.target.value)
-                      setPaginationModel(prev => ({ ...prev, page: 0 }))
-                    }}
-                  >
-                    <MenuItem value=''>Todas las acciones</MenuItem>
-                    <MenuItem value='CREATE'>Creación (CREATE)</MenuItem>
-                    <MenuItem value='UPDATE'>Modificación (UPDATE)</MenuItem>
-                    <MenuItem value='DELETE'>Eliminación (DELETE)</MenuItem>
-                    {!isSuperAdmin && <MenuItem value='UPLOAD'>Carga de PDF (UPLOAD)</MenuItem>}
-                    {!isSuperAdmin && (
-                      <MenuItem value='PROCESS_DOCUMENT'>Extracción IA (PROCESS_DOCUMENT)</MenuItem>
-                    )}
-                    {!isSuperAdmin && <MenuItem value='AI_QUERY'>Consulta IA (AI_QUERY)</MenuItem>}
-                    <MenuItem value='STATUS_CHANGE'>Cambio de Estado</MenuItem>
-                    <MenuItem value='LOGIN'>Inicio de Sesión (LOGIN)</MenuItem>
-                    <MenuItem value='LOGOUT'>Cierre de Sesión (LOGOUT)</MenuItem>
-                  </Select>
-                </FormControl>
-              </Grid>
-              <Grid size={{ lg: 3, sm: 6, xs: 12 }}>
-                <FormControl fullWidth size='small'>
-                  <InputLabel id='category-select'>Categoría</InputLabel>
-                  <Select
-                    fullWidth
-                    value={categoryFilter}
-                    id='select-category'
-                    label='Categoría'
-                    labelId='category-select'
-                    onChange={e => {
-                      setCategoryFilter(e.target.value)
-                      setPaginationModel(prev => ({ ...prev, page: 0 }))
-                    }}
-                  >
-                    {categoryOptions.map(cat => (
-                      <MenuItem key={cat.value} value={cat.value}>
-                        {cat.label}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </Grid>
-              {(searchFilter || actionFilter || categoryFilter) && (
-                <Grid size={{ lg: 3, sm: 6, xs: 12 }}>
-                  <Button
-                    variant='tonal'
-                    color='secondary'
-                    size='small'
-                    startIcon={<Icon icon='tabler:filter-off' />}
-                    onClick={() => {
-                      setSearchFilter('')
-                      setActionFilter('')
-                      setCategoryFilter('')
-                      setPaginationModel(prev => ({ ...prev, page: 0 }))
-                    }}
-                  >
-                    Limpiar Filtros
-                  </Button>
-                </Grid>
-              )}
-            </Grid>
+            <AuditFiltersBar
+              filters={filters}
+              isSuperAdmin={isSuperAdmin}
+              actors={actors}
+              onChange={updateFilters}
+              onClear={clearFilters}
+            />
           </CardContent>
         </Card>
       </Grid>

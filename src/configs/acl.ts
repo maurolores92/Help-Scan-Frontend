@@ -34,6 +34,7 @@ const TENANT_ONLY_SUBJECTS = [
   'users_menu',
   'roles',
   'company_profile',
+  'conciliation_templates',
   'admin_section',
   'ai_queries'
 ]
@@ -207,6 +208,13 @@ const defineRulesFor = (
       can('manage', 'telegram_inbox')
       can('read', 'channels_section')
     }
+    if (permission === 'VIEW_CONCILIATION_TEMPLATES' || permission === 'MANAGE_CONCILIATION_TEMPLATES') {
+      can('read', 'conciliation_templates')
+      can('read', 'admin_section')
+    }
+    if (permission === 'MANAGE_CONCILIATION_TEMPLATES') {
+      can('manage', 'conciliation_templates')
+    }
     if (permission === 'VIEW_COMPANY_PROFILE') {
       can('read', 'company_profile')
       can('read', 'admin_section')
@@ -224,7 +232,7 @@ const defineRulesFor = (
     const hasMod = (modId: string) => enabledModules.includes(modId)
 
     if (!hasMod('documents')) {
-      restrictSubjects(cannot, ['documents', 'documents_erp', 'clients'])
+      restrictSubjects(cannot, ['documents', 'documents_erp', 'clients', 'conciliation_templates'])
     }
     if (!hasMod('sftp')) {
       restrictSubjects(cannot, ['ftp_devices'])

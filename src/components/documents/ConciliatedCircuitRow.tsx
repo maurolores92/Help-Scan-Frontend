@@ -15,8 +15,11 @@ import { alpha } from '@mui/material/styles'
 import Icon from 'src/@core/components/icon'
 import StatusChip from 'src/components/common/StatusChip'
 import DocumentReviewCell from 'src/components/documents/validation/DocumentReviewCell'
-import ReviewOutcomeIndicator from 'src/components/documents/validation/ReviewOutcomeIndicator'
-import { ConciliationGroupItem, ConciliationLegDocRef, DocumentItem } from 'src/store/apps/documents'
+import { ConciliationGroupItem, DocumentItem } from 'src/store/apps/documents'
+import ConciliationLegCell from './ConciliationLegCell'
+import ConciliationValidationCell from './conciliated-row/ConciliationValidationCell'
+import ConciliationRowActionsCell from './conciliated-row/ConciliationRowActionsCell'
+import { ConciliationLegColumn, resolveRequirementLegs } from './conciliationLegColumns'
 import DocumentActionsCell, {
   DocumentActionHandlers,
   DocumentErpExportOptions
@@ -33,6 +36,9 @@ interface ConciliatedCircuitRowProps {
   onDeleteDoc?: (doc: DocumentItem) => void
   onExportToErp?: (doc: DocumentItem) => void
   erpExport?: DocumentErpExportOptions
+  legColumns: ConciliationLegColumn[]
+  /** Vista "Por Aprobar": muestra el botón para aprobar el legajo. */
+  onApprove?: (group: ConciliationGroupItem) => void
 }
 
 const DOC_TYPE_LABELS: Record<string, string> = {
@@ -67,51 +73,8 @@ const formatShortDate = (iso?: string | null) => {
   return dt.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })
 }
 
-const renderLegNumbersCell = (
-  refs: ConciliationLegDocRef[],
-  options?: { includeLetter?: boolean }
-) => {
-  if (!refs.length) {
-    return (
-      <Typography variant='caption' color='text.disabled'>
-        —
-      </Typography>
-    )
-  }
-
-  const formatRef = (ref: ConciliationLegDocRef) => {
-    const num = ref.documentNumber || `#${ref.id}`
-
-    return options?.includeLetter && ref.documentLetter ? `${ref.documentLetter.toUpperCase()} ${num}` : num
-  }
-
-  const firstText = formatRef(refs[0])
-  const extraCount = refs.length - 1
-  const tooltipText = refs.map(r => `${formatRef(r)}${r.documentDate ? ` (${r.documentDate})` : ''}`).join('\n')
-
-  return (
-    <Tooltip title={<span style={{ whiteSpace: 'pre-line' }}>{tooltipText}</span>}>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6, minWidth: 0 }}>
-        <Typography
-          variant='body2'
-          noWrap
-          sx={{ fontWeight: 600, fontFamily: 'monospace', fontSize: '0.8rem', color: 'text.primary' }}
-        >
-          {firstText}
-        </Typography>
-        {extraCount > 0 && (
-          <Chip
-            size='small'
-            label={`+${extraCount}`}
-            color='primary'
-            variant='outlined'
-            sx={{ height: 18, '& .MuiChip-label': { px: 0.6, fontSize: '0.66rem', fontWeight: 700 } }}
-          />
-        )}
-      </Box>
-    </Tooltip>
-  )
-}
+/** Columnas fijas de la fila (expandir, fecha, emisor, receptor, PDF, origen, validado, acciones). */
+const FIXED_COLUMNS_COUNT = 8
 
 export const ConciliatedCircuitRow: React.FC<ConciliatedCircuitRowProps> = ({
   group,
@@ -123,8 +86,11 @@ export const ConciliatedCircuitRow: React.FC<ConciliatedCircuitRowProps> = ({
   onValidateDoc,
   onDeleteDoc,
   onExportToErp,
-  erpExport
+  erpExport,
+  legColumns,
+  onApprove
 }) => {
+  const legsByKey = new Map(resolveRequirementLegs(group).map(leg => [leg.key, leg.documents]))
   const primaryDoc =
     group.documents.find(d => d.id === group.primaryDocumentId) || group.documents[0]
 
@@ -211,16 +177,12 @@ export const ConciliatedCircuitRow: React.FC<ConciliatedCircuitRowProps> = ({
           )}
         </TableCell>
 
-        {/* Nº de Orden */}
-        <TableCell sx={{ maxWidth: 145 }}>{renderLegNumbersCell(group.legs.orders)}</TableCell>
-
-        {/* Nº de Remito */}
-        <TableCell sx={{ maxWidth: 155 }}>{renderLegNumbersCell(group.legs.deliveries)}</TableCell>
-
-        {/* Nº de Factura */}
-        <TableCell sx={{ maxWidth: 165 }}>
-          {renderLegNumbersCell(group.legs.invoices, { includeLetter: true })}
-        </TableCell>
+        {/* Un número de comprobante por requisito de la conciliación */}
+        {legColumns.map(column => (
+          <TableCell key={column.key} sx={{ maxWidth: 165 }}>
+            <ConciliationLegCell refs={legsByKey.get(column.key) ?? []} />
+          </TableCell>
+        ))}
 
         {/* PDF */}
         <TableCell align='center' sx={{ width: 68 }}>
@@ -277,60 +239,22 @@ export const ConciliatedCircuitRow: React.FC<ConciliatedCircuitRowProps> = ({
           )}
         </TableCell>
 
-        {/* Validado */}
-        <TableCell align='center' sx={{ width: 92 }}>
-          {group.allValidated ? (
-            <ReviewOutcomeIndicator
-              outcome='validated'
-              reviewerName={group.latestValidatorLabel || null}
-              tooltip={
-                group.latestValidatedAt
-                  ? `Todos los comprobantes validados (${group.validatedCount}/${group.totalCount}) · Última validación: ${new Date(group.latestValidatedAt).toLocaleString('es-AR')}${group.latestValidatorLabel ? ` por ${group.latestValidatorLabel}` : ''}`
-                  : `Todos los comprobantes validados (${group.validatedCount}/${group.totalCount})`
-              }
-            />
-          ) : (
-            <Tooltip
-              title={`${group.validatedCount} de ${group.totalCount} comprobantes validados. Expandí la fila para validar los pendientes.`}
-            >
-              <Chip
-                size='small'
-                color={group.validatedCount > 0 ? 'warning' : 'default'}
-                variant='outlined'
-                label={`${group.validatedCount}/${group.totalCount}`}
-                sx={{ height: 22, fontSize: '0.7rem', fontWeight: 700 }}
-              />
-            </Tooltip>
-          )}
-        </TableCell>
+        <ConciliationValidationCell group={group} />
 
-        {/* Acciones */}
-        <TableCell align='center' sx={{ whiteSpace: 'nowrap', width: 130 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.35 }}>
-            <Tooltip title='Descargar legajo completo (PDF unido o .zip)'>
-              <IconButton size='small' color='primary' onClick={() => onDownloadBundle(group)}>
-                <Icon icon='tabler:download' fontSize={19} />
-              </IconButton>
-            </Tooltip>
-            {primaryDoc && onViewLinks && (
-              <Tooltip title='Ver asociaciones del circuito'>
-                <IconButton size='small' color='success' onClick={() => onViewLinks(primaryDoc)}>
-                  <Icon icon='tabler:link' fontSize={19} />
-                </IconButton>
-              </Tooltip>
-            )}
-            <Tooltip title={expanded ? 'Ocultar comprobantes' : 'Desplegar comprobantes'}>
-              <IconButton size='small' color='secondary' onClick={onToggleExpand}>
-                <Icon icon={expanded ? 'tabler:eye-off' : 'tabler:list-details'} fontSize={19} />
-              </IconButton>
-            </Tooltip>
-          </Box>
-        </TableCell>
+        <ConciliationRowActionsCell
+          group={group}
+          primaryDoc={primaryDoc}
+          expanded={expanded}
+          onToggleExpand={onToggleExpand}
+          onDownloadBundle={onDownloadBundle}
+          onViewLinks={onViewLinks}
+          onApprove={onApprove}
+        />
       </TableRow>
 
       {/* Fila expandida con todos los comprobantes del legajo */}
       <TableRow>
-        <TableCell colSpan={11} sx={{ py: 0, px: 0, borderBottom: expanded ? undefined : 'none' }}>
+        <TableCell colSpan={FIXED_COLUMNS_COUNT + legColumns.length} sx={{ py: 0, px: 0, borderBottom: expanded ? undefined : 'none' }}>
           <Collapse in={expanded} timeout='auto' unmountOnExit>
             <Box
               sx={theme => ({

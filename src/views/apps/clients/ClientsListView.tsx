@@ -5,14 +5,7 @@ import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
-import Chip from '@mui/material/Chip'
-import IconButton from '@mui/material/IconButton'
-import InputAdornment from '@mui/material/InputAdornment'
-import MenuItem from '@mui/material/MenuItem'
-import TextField from '@mui/material/TextField'
-import Tooltip from '@mui/material/Tooltip'
-import Typography from '@mui/material/Typography'
-import { DataGrid, GridColDef } from '@mui/x-data-grid'
+import { DataGrid } from '@mui/x-data-grid'
 import toast from 'react-hot-toast'
 import Icon from 'src/@core/components/icon'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
@@ -31,6 +24,8 @@ import { ClientFormPayload, ClientItem } from 'src/types/apps/clientTypes'
 import ClientFormDialog from './ClientFormDialog'
 import { COUNTERPARTY_ROLES, CounterpartyRole } from './counterpartyRoles'
 import ClientDocumentsDialog from './ClientDocumentsDialog'
+import ClientsFilterBar from './components/ClientsFilterBar'
+import { buildClientListColumns } from './components/clientListColumns'
 
 /** `role`: cartera a mostrar (clientes o proveedores); misma entidad, distinta marca. */
 interface ClientsListViewProps {
@@ -51,6 +46,7 @@ export const ClientsListView = ({ role = 'customer' }: ClientsListViewProps) => 
   const [searchInput, setSearchInput] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
+  const [carrierFilter, setCarrierFilter] = useState('')
   const [page, setPage] = useState(0)
   const [pageSize, setPageSize] = useState(10)
 
@@ -81,10 +77,11 @@ export const ClientsListView = ({ role = 'customer' }: ClientsListViewProps) => 
         limit: pageSize,
         search: debouncedSearch,
         isActive: statusFilter,
+        isCarrier: role === 'supplier' ? carrierFilter : undefined,
         role
       })
     )
-  }, [dispatch, page, pageSize, debouncedSearch, statusFilter, role])
+  }, [dispatch, page, pageSize, debouncedSearch, statusFilter, carrierFilter, role])
 
   useEffect(() => {
     loadClients()
@@ -162,157 +159,20 @@ export const ClientsListView = ({ role = 'customer' }: ClientsListViewProps) => 
     }
   }
 
-  const columns: GridColDef[] = useMemo(
-    () => [
-      {
-        field: 'name',
-        headerName: `${singularCap} / Razón Social`,
-        flex: 0.25,
-        minWidth: 220,
-        renderCell: ({ row }: { row: ClientItem }) => (
-          <Box sx={{ overflow: 'hidden' }}>
-            <Typography variant='body2' noWrap sx={{ fontWeight: 600 }}>
-              {row.name}
-            </Typography>
-            <Typography variant='caption' noWrap sx={{ display: 'block', color: 'text.secondary' }}>
-              {[row.tradeName, row.taxCondition, row.erpCode ? `Cód: ${row.erpCode}` : '']
-                .filter(Boolean)
-                .join(' · ') || 'Sin categoría fiscal'}
-            </Typography>
-          </Box>
-        )
-      },
-      {
-        field: 'taxId',
-        headerName: 'Identificación Fiscal',
-        flex: 0.16,
-        minWidth: 165,
-        renderCell: ({ row }: { row: ClientItem }) => (
-          <Box sx={{ overflow: 'hidden' }}>
-            {row.taxId ? (
-              <Typography variant='body2' noWrap sx={{ fontWeight: 600, fontFamily: 'monospace' }}>
-                {row.taxIdType ? `${row.taxIdType}: ` : ''}
-                {row.taxId}
-              </Typography>
-            ) : (
-              <Chip
-                size='small'
-                color='warning'
-                variant='outlined'
-                label='CUIT/CUIL pendiente'
-                sx={{ height: 22, fontSize: '0.7rem', fontWeight: 600 }}
-              />
-            )}
-            {row.iibbNumber && (
-              <Typography variant='caption' noWrap sx={{ display: 'block', color: 'text.secondary' }}>
-                IIBB: {row.iibbNumber}
-              </Typography>
-            )}
-          </Box>
-        )
-      },
-      {
-        field: 'email',
-        headerName: 'Contacto / Domicilio',
-        flex: 0.24,
-        minWidth: 205,
-        renderCell: ({ row }: { row: ClientItem }) => {
-          const contactLine = row.email || row.contactName || row.phone || '—'
-          const locationLine = [row.city, row.province].filter(Boolean).join(', ')
-          const subLine = [row.phone && row.email ? row.phone : '', locationLine].filter(Boolean).join(' · ')
-
-          return (
-            <Box sx={{ overflow: 'hidden' }}>
-              <Typography variant='body2' noWrap>
-                {contactLine}
-              </Typography>
-              {subLine && (
-                <Typography variant='caption' noWrap sx={{ display: 'block', color: 'text.secondary' }}>
-                  {subLine}
-                </Typography>
-              )}
-            </Box>
-          )
-        }
-      },
-      {
-        field: 'documentsCount',
-        headerName: 'Documentos',
-        flex: 0.12,
-        minWidth: 120,
-        align: 'center',
-        headerAlign: 'center',
-        renderCell: ({ row }: { row: ClientItem }) => {
-          const count = row.documentsCount ?? 0
-
-          return (
-            <Chip
-              size='small'
-              color={count > 0 ? 'primary' : 'default'}
-              variant='outlined'
-              label={`${count} PDF${count === 1 ? '' : 's'}`}
-              onClick={() => handleViewDocuments(row)}
-              sx={{ cursor: 'pointer', fontWeight: 600 }}
-            />
-          )
-        }
-      },
-      {
-        field: 'isActive',
-        headerName: 'Estado',
-        width: 110,
-        align: 'center',
-        headerAlign: 'center',
-        renderCell: ({ row }: { row: ClientItem }) => (
-          <Chip
-            size='small'
-            color={row.isActive ? 'success' : 'secondary'}
-            label={row.isActive ? 'Activo' : 'Inactivo'}
-          />
-        )
-      },
-      {
-        field: 'actions',
-        headerName: 'Acciones',
-        width: 195,
-        sortable: false,
-        renderCell: ({ row }: { row: ClientItem }) => (
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.4 }}>
-            <Tooltip title={`Ver detalle del ${roleConfig.singular}`}>
-              <IconButton size='small' color='primary' onClick={() => router.push(`${roleConfig.basePath}/${row.id}`)}>
-                <Icon icon='tabler:eye' fontSize={19} />
-              </IconButton>
-            </Tooltip>
-            {canUpdate && (
-              <Tooltip title='Asociar documentos pendientes por CUIL'>
-                <IconButton
-                  size='small'
-                  color='info'
-                  disabled={syncingClientId === row.id}
-                  onClick={() => handleSyncDocuments(row.id)}
-                >
-                  <Icon icon='tabler:link' fontSize={19} />
-                </IconButton>
-              </Tooltip>
-            )}
-            {canUpdate && (
-              <Tooltip title={`Editar ${roleConfig.singular}`}>
-                <IconButton size='small' color='secondary' onClick={() => handleOpenEdit(row)}>
-                  <Icon icon='tabler:edit' fontSize={19} />
-                </IconButton>
-              </Tooltip>
-            )}
-            {canDelete && (
-              <Tooltip title={`Eliminar ${roleConfig.singular}`}>
-                <IconButton size='small' color='error' onClick={() => setClientToDelete(row)}>
-                  <Icon icon='tabler:trash' fontSize={19} />
-                </IconButton>
-              </Tooltip>
-            )}
-          </Box>
-        )
-      }
-    ],
+  const columns = useMemo(
+    () =>
+      buildClientListColumns({
+        roleConfig,
+        singularCap,
+        canUpdate,
+        canDelete,
+        syncingClientId,
+        onViewDetail: row => router.push(`${roleConfig.basePath}/${row.id}`),
+        onViewDocuments: handleViewDocuments,
+        onSyncDocuments: handleSyncDocuments,
+        onEdit: handleOpenEdit,
+        onDelete: setClientToDelete
+      }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [canUpdate, canDelete, syncingClientId, roleConfig, singularCap]
   )
@@ -337,45 +197,24 @@ export const ClientsListView = ({ role = 'customer' }: ClientsListViewProps) => 
           }
         />
 
-        <Box sx={{ px: 4, pb: 3, display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}>
-          <TextField
-            size='small'
-            placeholder='Buscar por razón social, CUIT/CUIL, email o teléfono...'
-            value={searchInput}
-            onChange={e => setSearchInput(e.target.value)}
-            slotProps={{ input: {
-              startAdornment: (
-                <InputAdornment position='start'>
-                  <Icon icon='tabler:search' fontSize={18} />
-                </InputAdornment>
-              ),
-              endAdornment: searchInput ? (
-                <InputAdornment position='end'>
-                  <IconButton size='small' onClick={() => setSearchInput('')}>
-                    <Icon icon='tabler:x' fontSize={16} />
-                  </IconButton>
-                </InputAdornment>
-              ) : undefined
-            } }}
-            sx={{ flex: 1, minWidth: 260 }}
-          />
-
-          <TextField
-            select
-            size='small'
-            sx={{ minWidth: 160 }}
-            label='Estado'
-            value={statusFilter}
-            onChange={e => {
-              setStatusFilter(e.target.value)
-              setPage(0)
-            }}
-          >
-            <MenuItem value=''>Todos</MenuItem>
-            <MenuItem value='true'>Activos</MenuItem>
-            <MenuItem value='false'>Inactivos</MenuItem>
-          </TextField>
-        </Box>
+        <ClientsFilterBar
+          search={searchInput}
+          onSearchChange={setSearchInput}
+          statusFilter={statusFilter}
+          onStatusChange={value => {
+            setStatusFilter(value)
+            setPage(0)
+          }}
+          carrierFilter={carrierFilter}
+          onCarrierChange={
+            role === 'supplier'
+              ? value => {
+                  setCarrierFilter(value)
+                  setPage(0)
+                }
+              : undefined
+          }
+        />
 
         <DataGrid
           rowHeight={56}

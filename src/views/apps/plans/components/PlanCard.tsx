@@ -97,11 +97,11 @@ export const PlanCard: React.FC<PlanCardProps> = ({ plan, onEdit, onDelete }) =>
 
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <Icon icon='tabler:files' fontSize={19} />
-              <Typography variant='body2'>Archivos almacenados en nube</Typography>
+              <Icon icon='tabler:file-stack' fontSize={19} />
+              <Typography variant='body2'>Hojas por mes</Typography>
             </Box>
             <Typography variant='body2' sx={{ fontWeight: 600 }}>
-              {renderLimitText(plan.maxDocuments ?? plan.maxPages ?? null, 'archivos')}
+              {renderLimitText(plan.maxPages ?? plan.maxDocuments ?? null, 'hojas')}
             </Typography>
           </Box>
 
@@ -116,17 +116,6 @@ export const PlanCard: React.FC<PlanCardProps> = ({ plan, onEdit, onDelete }) =>
                 'MB',
                 formatStorageMb
               )}
-            </Typography>
-          </Box>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <Icon icon='tabler:file-dollar' fontSize={19} />
-              <Typography variant='body2'>Valor por documento procesado</Typography>
-            </Box>
-            <Typography variant='body2' sx={{ fontWeight: 600, color: Number(plan.pricePerProcessedDocumentArs || 0) > 0 ? 'primary.main' : 'text.secondary' }}>
-              {Number(plan.pricePerProcessedDocumentArs || 0) > 0
-                ? `+ $ ${Number(plan.pricePerProcessedDocumentArs).toLocaleString('es-AR')} ARS / doc`
-                : 'Sin adicional'}
             </Typography>
           </Box>
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

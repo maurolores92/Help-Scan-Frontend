@@ -14,6 +14,7 @@ import { CompanyQuotaSummaryType } from 'src/types/apps/planTypes'
 // ** Custom Dashboard Components
 import WelcomeCard from './WelcomeCard'
 import ClientKpiCards from './ClientKpiCards'
+import ConciliationKpiCard from './ConciliationKpiCard'
 
 export const AdminDashboard = () => {
   const { user } = useAuth()
@@ -22,7 +23,6 @@ export const AdminDashboard = () => {
 
   useEffect(() => {
     let isMounted = true
-    setLoading(true)
 
     // Consultamos la cuota y métricas acumuladas de la compañía
     apiConnector
@@ -62,6 +62,9 @@ export const AdminDashboard = () => {
           - Impresoras FTP + estado de canales automáticos
       */}
       <ClientKpiCards quota={quota} loading={loading} />
+
+      {/* 3. Conciliaciones: legajos completos vs. circuitos en curso por tipo de conciliación */}
+      <ConciliationKpiCard />
     </Grid>
   )
 }

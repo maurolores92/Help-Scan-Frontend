@@ -25,7 +25,8 @@ interface DocumentFilterToolbarProps {
   onDocumentTypeChange: (value: string) => void
   facets: DocumentTypeFacet[]
   showPurchaseCircuitFilter?: boolean
-  circuitSummary?: { complete: number; incomplete: number }
+  /** Botones de las conciliaciones configuradas (uno por cada conciliación activa). */
+  conciliationButtons?: React.ReactNode
   circuitStatus?: '' | 'COMPLETE' | 'INCOMPLETE'
   onCircuitStatusChange?: (value: '' | 'COMPLETE' | 'INCOMPLETE') => void
   purchaseOrderNumber?: string
@@ -86,7 +87,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
   onDocumentTypeChange,
   facets,
   showPurchaseCircuitFilter = false,
-  circuitSummary,
+  conciliationButtons,
   circuitStatus = '',
   onCircuitStatusChange,
   purchaseOrderNumber = '',
@@ -185,21 +186,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
               )
             })}
 
-            {showPurchaseCircuitFilter && (
-              <Button
-                size='small'
-                variant={documentType === 'circuito_completo' ? 'contained' : 'outlined'}
-                color='success'
-                onClick={() => {
-                  const nextSelected = documentType !== 'circuito_completo'
-                  onDocumentTypeChange(nextSelected ? 'circuito_completo' : '')
-                  onCircuitStatusChange?.('')
-                }}
-                startIcon={<Icon icon='tabler:circle-check' fontSize={16} />}
-              >
-                Conciliación Completa ({circuitSummary?.complete ?? 0})
-              </Button>
-            )}
+            {showPurchaseCircuitFilter && conciliationButtons}
           </Box>
         </Box>
       )}
