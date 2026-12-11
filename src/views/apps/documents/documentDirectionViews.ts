@@ -1,6 +1,6 @@
 import { DocumentFiscalDirection } from 'src/store/apps/documents'
 
-export type DocumentDirectionViewKey = 'purchases' | 'sales' | 'unclassified'
+export type DocumentDirectionViewKey = 'purchases' | 'sales'
 
 export interface DocumentDirectionView {
   key: DocumentDirectionViewKey
@@ -34,14 +34,5 @@ export const DOCUMENT_DIRECTION_VIEWS: Record<DocumentDirectionViewKey, Document
     subheader: 'Comprobantes emitidos a clientes y órdenes de compra recibidas de clientes',
     icon: 'tabler:receipt',
     path: '/documents/sales'
-  },
-  unclassified: {
-    key: 'unclassified',
-    fiscalDirection: 'UNKNOWN',
-    title: 'Sin Clasificar',
-    subheader:
-      'Comprobantes en los que no se pudo determinar si los emitiste o los recibiste. Abrí cada uno con "Revisar y Validar" y elegí la Operación.',
-    icon: 'tabler:help-hexagon',
-    path: '/documents/unclassified'
   }
 }

@@ -21,7 +21,7 @@ import { useDocumentsRealtimeSync } from './useDocumentsRealtimeSync'
 /**
  * Orquesta la Bóveda: filtros, carga del listado (o de los legajos de una conciliación),
  * modales, tiempo real y acciones sobre documentos.
- * @param lockedFiscalDirection Operación fija de la vista (Compras / Ventas / Sin clasificar); no se puede limpiar.
+ * @param lockedFiscalDirection Operación fija de la vista (Compras / Ventas); no se puede limpiar.
  */
 export const useDocumentsManager = (
   lockedFiscalDirection?: DocumentFiscalDirection,

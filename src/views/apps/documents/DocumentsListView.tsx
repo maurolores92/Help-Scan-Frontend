@@ -22,7 +22,7 @@ import { useConciliationTemplateSelection } from './hooks/useConciliationTemplat
 import { DocumentDirectionView } from './documentDirectionViews'
 import ErpExportFlow from 'src/components/documents/erp-export/ErpExportFlow'
 
-/** `view`: vista filtrada por Operación (Compras / Ventas / Sin clasificar). Sin valor: todos los documentos. */
+/** `view`: vista filtrada por Operación (Compras / Ventas). Sin valor: todos los documentos. */
 interface DocumentsListViewProps {
   view?: DocumentDirectionView
 }
@@ -102,7 +102,6 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
   const erpFlow = useErpExportFlow()
   const { canExport, erpLabel, startExport } = erpFlow
   const [previewInitialTab, setPreviewInitialTab] = useState<'pdf' | 'extracted' | 'links' | 'ocr'>('pdf')
-  const showConciliation = view?.key !== 'unclassified'
   const isCompleteConciliationView =
     circuitStatus === 'COMPLETE' || documentType === 'circuito_completo'
 
@@ -123,9 +122,9 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
           onExportToErp: startExport
         },
         { enabled: canExport, erpLabel },
-        { showPurchaseCircuitColumn: showConciliation }
+        { showPurchaseCircuitColumn: true }
       ),
-    [canExport, erpLabel, showConciliation, setDocToDelete, setPreviewDoc, setValidatingDoc, startExport]
+    [canExport, erpLabel, setDocToDelete, setPreviewDoc, setValidatingDoc, startExport]
   )
 
   return (
@@ -158,7 +157,7 @@ export const DocumentsListView = ({ view }: DocumentsListViewProps) => {
             setSelectedRowIds([])
           }}
           facets={facets}
-          showPurchaseCircuitFilter={showConciliation}
+          showPurchaseCircuitFilter
           conciliationButtons={
             <ConciliationTemplateButtons
               summaries={conciliationSelection.summaries}

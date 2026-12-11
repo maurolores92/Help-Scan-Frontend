@@ -43,13 +43,6 @@ const navigation = (): VerticalNavItemsType => {
       action: 'read',
       subject: 'documents'
     },
-    {
-      title: 'Sin Clasificar',
-      icon: 'tabler:help-hexagon',
-      path: '/documents/unclassified',
-      action: 'read',
-      subject: 'documents'
-    },
 
     // ==========================================
     // 3. CLIENTES Y PROVEEDORES (EXCLUSIVO COMPAÑÍAS)

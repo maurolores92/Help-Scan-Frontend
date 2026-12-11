@@ -363,7 +363,7 @@ export const DocumentFilterToolbar: React.FC<DocumentFilterToolbarProps> = ({
             <MenuItem value=''>Todas</MenuItem>
             <MenuItem value='EMITTED'>Emitidos</MenuItem>
             <MenuItem value='RECEIVED'>Recibidos</MenuItem>
-            <MenuItem value='UNKNOWN'>Sin definir</MenuItem>
+            <MenuItem value='UNKNOWN'>Sin clasificar</MenuItem>
           </TextField>
         </Box>
 
