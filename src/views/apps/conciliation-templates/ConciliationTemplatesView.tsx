@@ -11,6 +11,7 @@ import ConfirmActionDialog from 'src/components/common/ConfirmActionDialog'
 import { AbilityContext } from 'src/layouts/components/acl/Can'
 import ConciliationTemplateCard from './components/ConciliationTemplateCard'
 import ConciliationTemplateFormDialog from './components/ConciliationTemplateFormDialog'
+import ConciliationTemplatesEmptyState from './components/ConciliationTemplatesEmptyState'
 import { useConciliationTemplates } from './hooks/useConciliationTemplates'
 
 /** Configuración → Conciliaciones: tipos de "conciliación completa" que define cada empresa. */
@@ -60,6 +61,12 @@ const ConciliationTemplatesView = () => {
       {loading && templates.length === 0 && (
         <Grid size={{ xs: 12 }} sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
           <CircularProgress />
+        </Grid>
+      )}
+
+      {!loading && templates.length === 0 && (
+        <Grid size={{ xs: 12 }}>
+          <ConciliationTemplatesEmptyState canManage={canManage} onCreate={openCreate} />
         </Grid>
       )}
 

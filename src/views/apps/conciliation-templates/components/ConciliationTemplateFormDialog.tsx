@@ -82,19 +82,17 @@ const ConciliationTemplateFormDialog = ({ open, template, submitting, onClose, o
             control={control}
             render={({ field }) => <TextField {...field} fullWidth multiline minRows={2} label='Descripción (opcional)' />}
           />
-          <CircuitScopeField control={control} disabled={Boolean(template?.isDefault)} />
-          {!template?.isDefault && (
-            <Controller
-              name='isActive'
-              control={control}
-              render={({ field }) => (
-                <FormControlLabel
-                  control={<Switch checked={field.value} onChange={e => field.onChange(e.target.checked)} />}
-                  label='Activa (aparece para elegir en Documentos)'
-                />
-              )}
-            />
-          )}
+          <CircuitScopeField control={control} />
+          <Controller
+            name='isActive'
+            control={control}
+            render={({ field }) => (
+              <FormControlLabel
+                control={<Switch checked={field.value} onChange={e => field.onChange(e.target.checked)} />}
+                label='Activa (aparece para elegir en Documentos)'
+              />
+            )}
+          />
 
           <Box>
             <Typography variant='subtitle1' sx={{ fontWeight: 700 }}>

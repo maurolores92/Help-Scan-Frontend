@@ -8,7 +8,6 @@ import { ConciliationLegColumn } from 'src/components/documents/conciliationLegC
 export interface ConciliationTemplateSummary {
   templateId: number
   name: string
-  isDefault: boolean
   /** Legajos completos y aprobados. */
   completeCount: number
   /** Legajos de Ventas completos que todavía no validó una persona ("Por Aprobar"). */
@@ -19,7 +18,7 @@ const DEFAULT_SUMMARY_PATH = '/documents/conciliations/summary'
 
 /**
  * Conciliaciones activas de la empresa con su cantidad de legajos, y la elegida para la vista
- * de legajos (por defecto, la precargada), ya sea aprobados o "Por Aprobar". `circuitScope` limita
+ * de legajos (por defecto, la primera), ya sea aprobados o "Por Aprobar". `circuitScope` limita
  * a las conciliaciones de Compras o de Ventas; `summaryPath` permite contar solo los legajos de un
  * cliente/proveedor (`/clients/:id/conciliations/summary`).
  */
@@ -63,7 +62,7 @@ export const useConciliationTemplateSelection = (
     [allTemplates, circuitScope]
   )
   const selectedTemplate =
-    templates.find(template => template.id === selectedId) ?? templates.find(template => template.isDefault) ?? templates[0]
+    templates.find(template => template.id === selectedId) ?? templates[0]
 
   const legColumns: ConciliationLegColumn[] | undefined = selectedTemplate?.requirements.map((req, index) => ({
     key: req.key ?? `r${index + 1}`,

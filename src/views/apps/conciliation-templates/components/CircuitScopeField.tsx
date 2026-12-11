@@ -10,17 +10,15 @@ import { ConciliationTemplateFormValues } from '../utils/conciliationTemplateFor
 
 interface Props {
   control: Control<ConciliationTemplateFormValues>
-  /** La conciliación precargada siempre es de Compras. */
-  disabled?: boolean
 }
 
 /** Módulo de la conciliación: define dónde se ve (Proveedores o Clientes) y si requiere aprobación. */
-const CircuitScopeField = ({ control, disabled = false }: Props) => (
+const CircuitScopeField = ({ control }: Props) => (
   <Controller
     name='circuitScope'
     control={control}
     render={({ field, fieldState }) => (
-      <FormControl error={Boolean(fieldState.error)} disabled={disabled}>
+      <FormControl error={Boolean(fieldState.error)}>
         <FormLabel id='circuit-scope-label'>Módulo</FormLabel>
         <RadioGroup row aria-labelledby='circuit-scope-label' {...field}>
           <FormControlLabel value='purchases' control={<Radio />} label='Compras (se ve en Proveedores)' />

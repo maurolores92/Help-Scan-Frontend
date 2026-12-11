@@ -50,7 +50,6 @@ const ConciliationTemplateCard = ({ template, canManage, onEdit, onDelete }: Pro
               color={template.circuitScope === 'sales' ? 'success' : 'info'}
               label={CONCILIATION_CIRCUIT_SCOPE_LABELS[template.circuitScope ?? 'purchases']}
             />
-            {template.isDefault && <CustomChip rounded size='small' skin='light' color='primary' label='Precargada' />}
             {!template.isActive && <CustomChip rounded size='small' skin='light' color='secondary' label='Inactiva' />}
           </Box>
         </Box>
@@ -61,18 +60,16 @@ const ConciliationTemplateCard = ({ template, canManage, onEdit, onDelete }: Pro
                 <Icon icon='tabler:edit' fontSize={20} />
               </IconButton>
             </Tooltip>
-            {!template.isDefault && (
-              <Tooltip title='Eliminar'>
-                <IconButton
-                  size='small'
-                  color='error'
-                  onClick={() => onDelete(template)}
-                  aria-label={`Eliminar ${template.name}`}
-                >
-                  <Icon icon='tabler:trash' fontSize={20} />
-                </IconButton>
-              </Tooltip>
-            )}
+            <Tooltip title='Eliminar'>
+              <IconButton
+                size='small'
+                color='error'
+                onClick={() => onDelete(template)}
+                aria-label={`Eliminar ${template.name}`}
+              >
+                <Icon icon='tabler:trash' fontSize={20} />
+              </IconButton>
+            </Tooltip>
           </Box>
         )}
       </Box>

@@ -39,7 +39,6 @@ export interface ConciliationTemplate {
   circuitScope: ConciliationCircuitScope
   requirements: ConciliationRequirement[]
   isActive: boolean
-  isDefault: boolean
   createdAt?: string
   updatedAt?: string
 }

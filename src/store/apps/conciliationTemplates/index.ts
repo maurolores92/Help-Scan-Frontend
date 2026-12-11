@@ -37,7 +37,7 @@ export const deleteConciliationTemplate = createAsyncThunk('conciliationTemplate
 })
 
 const sortTemplates = (templates: ConciliationTemplate[]) =>
-  [...templates].sort((a, b) => Number(b.isDefault) - Number(a.isDefault) || a.name.localeCompare(b.name))
+  [...templates].sort((a, b) => a.name.localeCompare(b.name))
 
 const conciliationTemplatesSlice = createSlice({
   name: 'conciliationTemplates',

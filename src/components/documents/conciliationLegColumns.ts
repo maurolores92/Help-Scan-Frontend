@@ -5,7 +5,7 @@ export interface ConciliationLegColumn {
   label: string
 }
 
-/** Columnas del circuito clásico OC + Remito + Factura (equivalen a la "Conciliación de Compra" precargada). */
+/** Columnas del circuito clásico OC + Remito + Factura. */
 export const DEFAULT_CONCILIATION_LEG_COLUMNS: ConciliationLegColumn[] = [
   { key: 'r1', label: 'Nº de Orden' },
   { key: 'r2', label: 'Nº de Remito' },

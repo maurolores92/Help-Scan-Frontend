@@ -48,7 +48,6 @@ export type ConciliationMembershipStatus = 'COMPLETE' | 'INCOMPLETE'
 export interface DocumentConciliationMembership {
   templateId: number
   templateName: string
-  isDefault: boolean
   circuitKey: string
   status: ConciliationMembershipStatus
   missing: string[]
